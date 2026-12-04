@@ -5227,4 +5227,39 @@ class AppLocalizationsSv extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Ditt hushåll har ännu ingen receptåtgärd av typen ”$type”.';
   }
+
+  @override
+  String get importParseAfterTitle => 'Tolka receptingredienser efter import';
+
+  @override
+  String get importParseAfterHint =>
+      'Öppnar ingredienstolken direkt efter importen. AI-import sparar ingredienser bara som text i anteckningen.';
+
+  @override
+  String get selectDocument => 'Dokument';
+
+  @override
+  String get documentTooLarge => 'Filen är för stor (max 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Den här filtypen stöds inte. Tillåtna: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Ladda alternativt upp foton eller ett dokument med ett recept (PDF, Word, ODT, text). Mealie läser dokumentet direkt. Om receptet sträcker sig över flera sidor eller filer lägger du bara till flera — de analyseras tillsammans av AI.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Måltidsplanen ändrades under tiden och har laddats om. Försök igen.';
+
+  @override
+  String get mealplanReorderFailed => 'Ordningen kunde inte ändras';
+
+  @override
+  String get aiEnrichNonAiImports => 'Berika importer utan AI';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Använder AI för att förbättra recept som importerats utan AI, till exempel genom att koppla ingredienser till steg och föreslå taggar';
 }

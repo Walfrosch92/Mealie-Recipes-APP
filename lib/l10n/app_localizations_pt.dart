@@ -5253,4 +5253,40 @@ class AppLocalizationsPt extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Sua casa ainda não tem nenhuma ação de receita do tipo “$type”.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Interpretar os ingredientes da receita após importar';
+
+  @override
+  String get importParseAfterHint =>
+      'Abre o interpretador de ingredientes logo após a importação. A importação com IA salva os ingredientes apenas como texto na nota.';
+
+  @override
+  String get selectDocument => 'Documento';
+
+  @override
+  String get documentTooLarge => 'O arquivo é muito grande (máx. 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Este tipo de arquivo não é compatível. Permitidos: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Alternativamente, faça upload de fotos ou de um documento de uma receita (PDF, Word, ODT, texto). O Mealie lê o documento diretamente. Se a receita ocupar várias páginas ou arquivos, adicione vários — eles são analisados juntos por IA.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'O planejamento de refeições foi alterado nesse meio-tempo e foi recarregado. Tente novamente.';
+
+  @override
+  String get mealplanReorderFailed => 'Não foi possível alterar a ordem';
+
+  @override
+  String get aiEnrichNonAiImports => 'Enriquecer importações sem IA';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Usa IA para melhorar receitas importadas sem ela, como vincular ingredientes às etapas e sugerir tags';
 }

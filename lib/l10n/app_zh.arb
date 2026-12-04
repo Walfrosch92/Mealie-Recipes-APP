@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "跳过时",
   "recipeMatchActionNone": "无",
   "recipeMatchActionsHint": "每次将食谱放到托盘上或跳过时，Mealie 都会执行所选操作。5 秒内撤销即可取消。",
-  "recipeMatchActionsNoPost": "你的家庭还没有“{type}”类型的食谱操作。"
+  "recipeMatchActionsNoPost": "你的家庭还没有“{type}”类型的食谱操作。",
+  "importParseAfterTitle": "导入后解析食材",
+  "importParseAfterHint": "导入后立即打开食材解析器。AI 导入只会把食材以文本形式保存在备注中。",
+  "selectDocument": "文档",
+  "documentTooLarge": "文件过大（最大 10 MB）。",
+  "documentUnsupported": "不支持此文件类型。允许：PDF、Word（DOCX）、ODT、RTF、TXT、Markdown、HTML。",
+  "uploadOpenAIHintDocuments": "也可以上传食谱的照片或文档（PDF、Word、ODT、文本）。Mealie 会直接读取文档。如果食谱有多页或多个文件，添加多个即可 — AI 会一起分析。",
+  "mealplanReorderConflict": "膳食计划在此期间已更改并已重新加载。请重试。",
+  "mealplanReorderFailed": "无法更改顺序",
+  "aiEnrichNonAiImports": "使用 AI 丰富非 AI 导入",
+  "aiEnrichNonAiImportsDescription": "使用 AI 改进未通过 AI 导入的食谱，例如将食材关联到步骤并建议标签"
 }

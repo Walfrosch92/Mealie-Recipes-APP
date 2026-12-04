@@ -30,6 +30,7 @@ const Set<String> kDevicePrefsKeys = {
   'importOrganizers',
   'importStreamPhotos',
   'importVideoAi',
+  'importParseAfter',
   'importPreset',
   'showRecipeImages',
   'enableLogging',

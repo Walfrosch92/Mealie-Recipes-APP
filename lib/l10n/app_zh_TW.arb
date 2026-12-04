@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "略過時",
   "recipeMatchActionNone": "無",
   "recipeMatchActionsHint": "每次將食譜放到托盤上或略過時，Mealie 都會執行所選動作。5 秒內復原即可取消。",
-  "recipeMatchActionsNoPost": "你的家庭還沒有「{type}」類型的食譜動作。"
+  "recipeMatchActionsNoPost": "你的家庭還沒有「{type}」類型的食譜動作。",
+  "importParseAfterTitle": "匯入後解析食譜食材",
+  "importParseAfterHint": "匯入後立即開啟食材解析器。AI 匯入只會將食材以文字形式儲存在備註中。",
+  "selectDocument": "文件",
+  "documentTooLarge": "檔案過大（最大 10 MB）。",
+  "documentUnsupported": "不支援此檔案類型。允許：PDF、Word（DOCX）、ODT、RTF、TXT、Markdown、HTML。",
+  "uploadOpenAIHintDocuments": "也可以上傳食譜的照片或文件（PDF、Word、ODT、文字）。Mealie 會直接讀取文件。如果食譜有多頁或多個檔案，新增多個即可 — AI 會一起分析。",
+  "mealplanReorderConflict": "餐點計畫在此期間已變更並已重新載入。請再試一次。",
+  "mealplanReorderFailed": "無法變更順序",
+  "aiEnrichNonAiImports": "使用 AI 豐富非 AI 匯入",
+  "aiEnrichNonAiImportsDescription": "使用 AI 改善未透過 AI 匯入的食譜，例如將食材連結到步驟並建議標籤"
 }

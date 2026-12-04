@@ -5250,4 +5250,40 @@ class AppLocalizationsDe extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Dein Haushalt hat noch keine Rezept-Aktion vom Typ „$type“.';
   }
+
+  @override
+  String get importParseAfterTitle => 'Zutaten nach dem Import analysieren';
+
+  @override
+  String get importParseAfterHint =>
+      'Öffnet direkt nach dem Import den Zutaten-Parser. Der KI-Import legt Zutaten nur als Text in der Notiz an.';
+
+  @override
+  String get selectDocument => 'Dokument';
+
+  @override
+  String get documentTooLarge => 'Die Datei ist zu groß (max. 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Dieser Dateityp wird nicht unterstützt. Erlaubt: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Alternativ kannst du Fotos oder ein Dokument eines Rezepts hochladen (PDF, Word, ODT, Text). Mealie liest das Dokument direkt. Geht das Rezept über mehrere Seiten oder Dateien, füge einfach mehrere hinzu — sie werden zusammen per KI analysiert.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Der Essensplan wurde zwischenzeitlich geändert und neu geladen. Bitte versuche es noch einmal.';
+
+  @override
+  String get mealplanReorderFailed =>
+      'Reihenfolge konnte nicht geändert werden';
+
+  @override
+  String get aiEnrichNonAiImports => 'Importe ohne KI anreichern';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Verbessert ohne KI importierte Rezepte mithilfe von KI, z. B. durch das Verknüpfen von Zutaten mit Schritten und das Vorschlagen von Schlagwörtern';
 }

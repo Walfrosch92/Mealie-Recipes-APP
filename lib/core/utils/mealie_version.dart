@@ -41,3 +41,11 @@ final mealie330Provider = Provider<bool>(
 /// den Rezept-Antworten (nur noch `performTime`).
 final mealie331Provider = Provider<bool>(
     (ref) => mealieVersionAtLeast(ref.watch(serverVersionProvider), 3, 31));
+
+/// Mealie ≥ 3.32: KI-Import nimmt Dokumente direkt an (`documents`: PDF,
+/// Word, ODT, RTF, TXT, Markdown, HTML — der Server liest den Text bzw. bei
+/// Scans die eingebetteten Seitenbilder), Essensplan-Einträge haben eine
+/// gespeicherte Reihenfolge (`position`, PUT /households/mealplans/reorder),
+/// Gruppen-Einstellung „Nicht-KI-Importe mit KI anreichern".
+final mealie332Provider = Provider<bool>(
+    (ref) => mealieVersionAtLeast(ref.watch(serverVersionProvider), 3, 32));

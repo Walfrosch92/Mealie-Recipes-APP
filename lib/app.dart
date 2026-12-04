@@ -206,7 +206,12 @@ final _routerProvider = Provider<GoRouter>((ref) {
                   path: ':slug/edit',
                   parentNavigatorKey: _rootNavigatorKey,
                   pageBuilder: (ctx, state) => _animatedPage(state,
-                      RecipeEditScreen(slug: state.pathParameters['slug']!)),
+                      RecipeEditScreen(
+                          slug: state.pathParameters['slug']!,
+                          // ?parse=1: nach einem Import direkt den
+                          // Zutaten-Parser öffnen (wie Mealies ?parse=true).
+                          openParser:
+                              state.uri.queryParameters['parse'] == '1')),
                 ),
               ],
             ),

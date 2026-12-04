@@ -1776,7 +1776,7 @@ class _MealEntryCard extends ConsumerWidget {
     ));
     const gap = EdgeInsets.only(bottom: 10);
     if (onDragStarted == null) return Padding(padding: gap, child: swipeable);
-    return LayoutBuilder(
+    final draggable = LayoutBuilder(
       builder: (ctx, box) => LongPressDraggable<MealplanEntry>(
         data: entry,
         hapticFeedbackOnStart: true,
@@ -1807,6 +1807,52 @@ class _MealEntryCard extends ConsumerWidget {
         child: Padding(padding: gap, child: swipeable),
       ),
     );
+    // Mealie ≥ 3.32: Mahlzeit innerhalb desselben Tages (bzw. derselben
+    // Woche) auf eine andere Karte ziehen → Reihenfolge wird gespeichert.
+    // Andere Tage lehnt die Karte ab; dann greift das Tages-Ablageziel
+    // darunter (Verschieben wie bisher).
+    if (!ref.watch(mealie332Provider)) return draggable;
+    return DragTarget<MealplanEntry>(
+      onWillAcceptWithDetails: (d) =>
+          d.data.id != entry.id &&
+          d.data.date == entry.date &&
+          d.data.isWeekEntry == entry.isWeekEntry,
+      onAcceptWithDetails: (d) => _reorderOnto(context, ref, d.data),
+      builder: (ctx, candidates, _) => Stack(
+        children: [
+          draggable,
+          if (candidates.isNotEmpty)
+            Positioned.fill(
+              bottom: 10,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppTokens.accent.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(AppTokens.rLg),
+                    border: Border.all(color: AppTokens.accent, width: 2),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _reorderOnto(
+      BuildContext context, WidgetRef ref, MealplanEntry dragged) async {
+    final l = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    HapticFeedback.mediumImpact();
+    try {
+      await ref.read(mealplanProvider.notifier).reorderOnto(dragged, entry);
+    } on MealplanReorderConflict {
+      messenger.showSnackBar(
+          SnackBar(content: Text(l.mealplanReorderConflict)));
+    } catch (e) {
+      messenger.showSnackBar(
+          SnackBar(content: Text(userErrorMessage(e, l.mealplanReorderFailed))));
+    }
   }
 
   Widget _slotBadge(Color accent) => Container(

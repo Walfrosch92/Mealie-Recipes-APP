@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "Ved spring over",
   "recipeMatchActionNone": "Ingen",
   "recipeMatchActionsHint": "Mealie udfører den valgte handling, hver gang du lægger en opskrift på bakken eller springer den over. Fortryd inden for 5 sekunder annullerer den.",
-  "recipeMatchActionsNoPost": "Din husstand har endnu ingen opskriftshandling af typen “{type}”."
+  "recipeMatchActionsNoPost": "Din husstand har endnu ingen opskriftshandling af typen “{type}”.",
+  "importParseAfterTitle": "Fortolk opskrift ingredienser efter import",
+  "importParseAfterHint": "Åbner ingrediens-fortolkeren lige efter importen. AI-import gemmer ingredienser kun som tekst i noten.",
+  "selectDocument": "Dokument",
+  "documentTooLarge": "Filen er for stor (maks. 10 MB).",
+  "documentUnsupported": "Denne filtype understøttes ikke. Tilladt: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Upload alternativt fotos eller et dokument af en opskrift (PDF, Word, ODT, tekst). Mealie læser dokumentet direkte. Hvis opskriften fylder flere sider eller filer, tilføjer du bare flere — de analyseres samlet af AI.",
+  "mealplanReorderConflict": "Madplanen er blevet ændret i mellemtiden og er genindlæst. Prøv igen.",
+  "mealplanReorderFailed": "Rækkefølgen kunne ikke ændres",
+  "aiEnrichNonAiImports": "Berig ikke-AI-importerede opskrifter",
+  "aiEnrichNonAiImportsDescription": "Benytter AI til at forbedre opskrifter, der er importeret uden AI, såsom ved at linke ingredienser til tilberedningsskridt og foreslå mærkater"
 }

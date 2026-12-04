@@ -5235,4 +5235,41 @@ class AppLocalizationsTr extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Hanenizde henüz “$type” türünde bir tarif eylemi yok.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'İçe aktarmadan sonra tarif malzemelerini ayrıştır';
+
+  @override
+  String get importParseAfterHint =>
+      'İçe aktarmanın hemen ardından malzeme ayrıştırıcısını açar. Yapay zekâ ile içe aktarma malzemeleri yalnızca not alanında metin olarak kaydeder.';
+
+  @override
+  String get selectDocument => 'Belge';
+
+  @override
+  String get documentTooLarge => 'Dosya çok büyük (en fazla 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Bu dosya türü desteklenmiyor. İzin verilenler: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Ya da bir tarifin fotoğraflarını veya belgesini yükleyin (PDF, Word, ODT, metin). Mealie belgeyi doğrudan okur. Tarif birkaç sayfa veya dosyaysa birden fazla ekleyin — yapay zekâ bunları birlikte analiz eder.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Yemek planı bu arada değişti ve yeniden yüklendi. Lütfen tekrar deneyin.';
+
+  @override
+  String get mealplanReorderFailed => 'Sıralama değiştirilemedi';
+
+  @override
+  String get aiEnrichNonAiImports =>
+      'Yapay zekâ olmadan yapılan içe aktarmaları zenginleştir';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Yapay zekâ olmadan içe aktarılan tarifleri yapay zekâ ile iyileştirir; örneğin malzemeleri adımlara bağlar ve etiket önerir';
 }

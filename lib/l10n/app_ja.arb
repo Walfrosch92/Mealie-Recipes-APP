@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "スキップ時",
   "recipeMatchActionNone": "なし",
   "recipeMatchActionsHint": "レシピをトレイに置くかスキップするたびに、Mealie が選択したアクションを実行します。5 秒以内に元に戻すと取り消されます。",
-  "recipeMatchActionsNoPost": "世帯にはまだ「{type}」タイプのレシピアクションがありません。"
+  "recipeMatchActionsNoPost": "世帯にはまだ「{type}」タイプのレシピアクションがありません。",
+  "importParseAfterTitle": "インポート後にレシピの材料を解析",
+  "importParseAfterHint": "インポート直後に材料パーサーを開きます。AIインポートでは材料がメモ欄のテキストとしてのみ保存されます。",
+  "selectDocument": "ドキュメント",
+  "documentTooLarge": "ファイルが大きすぎます（最大 10 MB）。",
+  "documentUnsupported": "このファイル形式には対応していません。対応形式：PDF、Word（DOCX）、ODT、RTF、TXT、Markdown、HTML。",
+  "uploadOpenAIHintDocuments": "レシピの写真やドキュメント（PDF、Word、ODT、テキスト）をアップロードすることもできます。Mealie がドキュメントを直接読み取ります。複数ページやファイルにわたる場合は複数追加してください — AI がまとめて解析します。",
+  "mealplanReorderConflict": "献立表が他で変更されたため再読み込みしました。もう一度お試しください。",
+  "mealplanReorderFailed": "並び順を変更できませんでした",
+  "aiEnrichNonAiImports": "AIを使用せずにインポートしたレシピを補完",
+  "aiEnrichNonAiImportsDescription": "AIを使用せずに取り込んだレシピに、材料と調理手順の関連付けやタグの提案などの機能を追加します。"
 }

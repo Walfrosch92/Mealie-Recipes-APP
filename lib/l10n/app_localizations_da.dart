@@ -5237,4 +5237,40 @@ class AppLocalizationsDa extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Din husstand har endnu ingen opskriftshandling af typen “$type”.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Fortolk opskrift ingredienser efter import';
+
+  @override
+  String get importParseAfterHint =>
+      'Åbner ingrediens-fortolkeren lige efter importen. AI-import gemmer ingredienser kun som tekst i noten.';
+
+  @override
+  String get selectDocument => 'Dokument';
+
+  @override
+  String get documentTooLarge => 'Filen er for stor (maks. 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Denne filtype understøttes ikke. Tilladt: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Upload alternativt fotos eller et dokument af en opskrift (PDF, Word, ODT, tekst). Mealie læser dokumentet direkte. Hvis opskriften fylder flere sider eller filer, tilføjer du bare flere — de analyseres samlet af AI.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Madplanen er blevet ændret i mellemtiden og er genindlæst. Prøv igen.';
+
+  @override
+  String get mealplanReorderFailed => 'Rækkefølgen kunne ikke ændres';
+
+  @override
+  String get aiEnrichNonAiImports => 'Berig ikke-AI-importerede opskrifter';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Benytter AI til at forbedre opskrifter, der er importeret uden AI, såsom ved at linke ingredienser til tilberedningsskridt og foreslå mærkater';
 }

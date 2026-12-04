@@ -30,6 +30,7 @@ const _kImportTranslate = 'importTranslate';
 const _kImportOrganizers = 'importOrganizers';
 const _kImportStreamPhotos = 'importStreamPhotos';
 const _kImportVideoAi = 'importVideoAi';
+const _kImportParseAfter = 'importParseAfter';
 const _kImportPreset = 'importPreset';
 const _kShowRecipeImages = 'showRecipeImages';
 const _kTabletSidebar = 'tabletSidebar';
@@ -201,6 +202,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       importTranslate: _prefs.getBool(_kImportTranslate) ?? true,
       importStreamPhotos: _prefs.getBool(_kImportStreamPhotos) ?? true,
       importVideoAi: _prefs.getBool(_kImportVideoAi) ?? true,
+      importParseAfter: _prefs.getBool(_kImportParseAfter) ?? true,
       importPreset: switch (_prefs.getString(_kImportPreset)) {
         final v? when const ['fast', 'thorough', 'custom'].contains(v) => v,
         _ => 'thorough',
@@ -322,6 +324,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       _prefs.setString(_kImportOrganizers, next.importOrganizers),
       _prefs.setBool(_kImportStreamPhotos, next.importStreamPhotos),
       _prefs.setBool(_kImportVideoAi, next.importVideoAi),
+      _prefs.setBool(_kImportParseAfter, next.importParseAfter),
       _prefs.setString(_kImportPreset, next.importPreset),
       _prefs.setBool(_kShowRecipeImages, next.showRecipeImages),
       _prefs.setBool(_kTabletSidebar, next.tabletSidebar),

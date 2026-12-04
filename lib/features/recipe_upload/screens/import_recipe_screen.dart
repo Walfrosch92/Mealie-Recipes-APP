@@ -34,7 +34,9 @@ import '../widgets/import_progress_panel.dart';
 // Behaviour 1:1 to iOS:
 //  - URL / Image / PDF upload all show a success alert + reset form (stay on screen)
 //  - errors show an error alert
-//  - PDF is rendered to an image (first page) before upload (iOS PDFKit equivalent)
+//  - PDF is rendered to an image before upload (iOS PDFKit equivalent) —
+//    only for Mealie < 3.32; from 3.32 on the original document is uploaded
+//    and read by the server (no conversion step).
 // ---------------------------------------------------------------------------
 
 class ImportRecipeScreen extends ConsumerStatefulWidget {
@@ -153,6 +155,23 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
   bool get _isBusy => _state != _UploadState.idle;
   bool get _canAddPages => !_isBusy && _pages.length < _maxPages;
 
+  /// Dokument-Endungen, die Mealie ≥ 3.32 beim KI-Import selbst liest
+  /// (`document_text_extraction.py`). Alles andere in `_pages` ist ein Bild.
+  static const _documentExtensions = [
+    'pdf', 'docx', 'odt', 'rtf', 'txt', 'md', 'html'
+  ];
+
+  static String _extOf(File f) {
+    final name = f.path.split(Platform.pathSeparator).last;
+    final dot = name.lastIndexOf('.');
+    return dot == -1 ? '' : name.substring(dot + 1).toLowerCase();
+  }
+
+  static bool _isDocument(File f) => _documentExtensions.contains(_extOf(f));
+
+  /// Index des ersten Bildes — wird das Hauptbild (Dokumente liefern keins).
+  int get _mainImageIndex => _pages.indexWhere((f) => !_isDocument(f));
+
   @override
   void initState() {
     super.initState();
@@ -196,15 +215,37 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
   // Holt das frisch importierte Rezept (1 Request) und pflegt es über
   // upsertOne in Liste + File-Cache ein — ersetzt den früheren Voll-
   // refresh(), der nach jedem Import ALLE Rezepte neu lud.
-  Future<void> _registerNewRecipe(String recipeId) async {
+  Future<RecipeDetail?> _registerNewRecipe(String recipeId) async {
     try {
       final detail =
           await ref.read(apiServiceProvider).fetchRecipeDetail(recipeId);
       await ref.read(recipesProvider.notifier).upsertOne(detail);
+      return detail;
     } catch (_) {
       // Import war erfolgreich, nur das Nachladen scheiterte — das Rezept
       // kommt spätestens mit dem nächsten Warm-Start-Reconcile in die Liste.
+      return null;
     }
+  }
+
+  /// Abschluss eines Imports. Wie Mealies „Zutaten nach dem Import parsen"
+  /// (Standard AN): Hat das neue Rezept ungeparste Zutaten (nur Text in der
+  /// Notiz — so legt der KI-Import sie an), direkt den Editor mit dem
+  /// Zutaten-Parser öffnen statt des Erfolgsdialogs.
+  void _finishImport(RecipeDetail? detail, String recipeId) {
+    final parseAfter =
+        ref.read(settingsProvider).valueOrNull?.importParseAfter ?? true;
+    final unparsed = detail != null &&
+        detail.recipeIngredient.any((i) =>
+            i.referencedRecipe == null &&
+            (i.food?.name?.trim() ?? '').isEmpty &&
+            (i.note?.trim() ?? '').isNotEmpty);
+    if (parseAfter && unparsed && mounted && recipeId.isNotEmpty) {
+      _resetForm();
+      context.push('/recipes/$recipeId/edit?parse=1');
+      return;
+    }
+    _showSuccess(recipeId);
   }
 
   // ── URL Import ──────────────────────────────────────────────────────────
@@ -235,7 +276,7 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
       // Nur das NEUE Rezept in Liste + File-Cache einpflegen statt per
       // Voll-refresh() alle Rezepte neu zu laden (150+ Requests pro Import).
       await ref.read(recipesProvider.notifier).upsertOne(detail);
-      _showSuccess(detail.id);
+      _finishImport(detail, detail.id);
     } catch (e) {
       // Übersetzte Server-Meldung („KI nicht aktiviert" …) statt der rohen
       // DioException, sofern vorhanden.
@@ -324,12 +365,38 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
     _addPages(picked.map((x) => File(x.path)).toList());
   }
 
-  // ── PDF ─────────────────────────────────────────────────────────────────
-  // Mirrors iOS: PDF → Bild. Das gerenderte Bild wandert als EINE Seite in
-  // die Auswahl und kann dort mit Fotos kombiniert werden.
+  // ── PDF / Dokument ──────────────────────────────────────────────────────
+  // Mealie ≥ 3.32: das Dokument (PDF, Word, ODT, RTF, TXT, Markdown, HTML)
+  // kommt unverändert in die Auswahl und geht als `documents` an den Server,
+  // der den Text bzw. bei eingescannten PDFs die Seitenbilder ausliest —
+  // genauer als ein gerendertes Bild und ohne Seitenlimit der App.
+  // Ältere Server: Mirrors iOS: PDF → Bild. Das gerenderte Bild wandert als
+  // EINE Seite in die Auswahl und kann dort mit Fotos kombiniert werden.
+
+  Future<void> _addDocument() async {
+    if (!_canAddPages) return;
+    final picked = await FilePicker.pickFile(
+        type: FileType.custom, allowedExtensions: _documentExtensions);
+    if (!mounted || picked == null) return;
+    final path = picked.path;
+    if (path == null) return;
+    final size = picked.lengthSync() ?? await picked.length() ?? 0;
+    if (!mounted) return;
+    if (size > _maxFileSize) {
+      _showError(AppLocalizations.of(context)!.documentTooLarge);
+      return;
+    }
+    final file = File(path);
+    if (!_isDocument(file)) {
+      _showError(AppLocalizations.of(context)!.documentUnsupported);
+      return;
+    }
+    _addPages([file]);
+  }
 
   Future<void> _addPageFromPdf() async {
     if (!_canAddPages) return;
+    if (ref.read(mealie332Provider)) return _addDocument();
     final picked = await FilePicker.pickFile(
         type: FileType.custom, allowedExtensions: ['pdf']);
     if (!mounted || picked == null) return;
@@ -364,14 +431,16 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
     if (_pages.isEmpty || _isBusy) return;
     _begin(_ImportKind.pages);
     try {
-      final recipeId = await ref
-          .read(apiServiceProvider)
-          .importRecipeFromImages(List<File>.of(_pages),
-              onProgress: _onAiProgress);
+      // Dokumente (nur Mealie ≥ 3.32 in der Auswahl) gehen getrennt von den
+      // Fotos als `documents` mit; die Reihenfolge je Art bleibt erhalten.
+      final recipeId = await ref.read(apiServiceProvider).importRecipeFromImages(
+          [for (final f in _pages) if (!_isDocument(f)) f],
+          documents: [for (final f in _pages) if (_isDocument(f)) f],
+          onProgress: _onAiProgress);
       if (recipeId.isEmpty) throw Exception('No recipe returned');
-      await _registerNewRecipe(recipeId);
+      final detail = await _registerNewRecipe(recipeId);
       if (mounted) setState(() => _pages.clear());
-      _showSuccess(recipeId);
+      _finishImport(detail, recipeId);
     } catch (e) {
       // Auswahl BEWUSST stehen lassen: nach einem Fehlschlag (Timeout, fehlender
       // KI-Key, Server offline) kann direkt neu gesendet werden, ohne alle
@@ -487,7 +556,7 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
       final slug = await api.importRecipeFromHtmlOrJson(data.trim());
       final detail = await api.fetchRecipeDetail(slug);
       await ref.read(recipesProvider.notifier).upsertOne(detail);
-      _showSuccess(detail.id);
+      _finishImport(detail, detail.id);
     } catch (e) {
       _showError(userErrorMessage(e));
     } finally {
@@ -636,7 +705,8 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
   }
 
   Widget _pageTile(AppLocalizations l, int index) {
-    final isMain = index == 0;
+    final isDoc = _isDocument(_pages[index]);
+    final isMain = index == _mainImageIndex;
     return Padding(
       // ObjectKey statt ValueKey(path): wird dasselbe Foto zweimal gewählt,
       // liefert der Picker denselben Pfad — zwei gleiche Keys lassen die
@@ -650,15 +720,18 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(AppTokens.rSm),
-              child: Image.file(
-                _pages[index],
-                width: 88,
-                height: 118,
-                fit: BoxFit.cover,
-                // Vorschaugröße dekodieren statt des vollen 2048-px-Fotos —
-                // sonst liegen bei 10 Seiten dutzende MB Bitmap im RAM.
-                cacheWidth: 264,
-              ),
+              child: isDoc
+                  ? _documentTile(_pages[index])
+                  : Image.file(
+                      _pages[index],
+                      width: 88,
+                      height: 118,
+                      fit: BoxFit.cover,
+                      // Vorschaugröße dekodieren statt des vollen 2048-px-
+                      // Fotos — sonst liegen bei 10 Seiten dutzende MB
+                      // Bitmap im RAM.
+                      cacheWidth: 264,
+                    ),
             ),
             // Erste Seite klar als Hauptbild markieren, der Rest nummeriert.
             Positioned(
@@ -672,7 +745,11 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                   borderRadius: BorderRadius.circular(AppTokens.rXs),
                 ),
                 child: Text(
-                  isMain ? l.mainImageBadge : '${index + 1}',
+                  isMain
+                      ? l.mainImageBadge
+                      : (isDoc
+                          ? _extOf(_pages[index]).toUpperCase()
+                          : '${index + 1}'),
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 10,
@@ -709,9 +786,40 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
     );
   }
 
+  /// Vorschau-Kachel für ein Dokument (kein Bild): Symbol + Dateiname.
+  Widget _documentTile(File f) {
+    final name = f.path.split(Platform.pathSeparator).last;
+    return Container(
+      width: 88,
+      height: 118,
+      color: context.appCard,
+      padding: const EdgeInsets.fromLTRB(6, 14, 6, 26),
+      child: Column(
+        children: [
+          Icon(
+              _extOf(f) == 'pdf'
+                  ? Icons.picture_as_pdf_rounded
+                  : Icons.description_rounded,
+              color: AppTokens.accentDeep,
+              size: 34),
+          const SizedBox(height: 6),
+          Expanded(
+            child: Text(name,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: context.appFgSub, fontSize: 10, height: 1.2)),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final v332 = ref.watch(mealie332Provider);
     final streamPhotos =
         ref.watch(settingsProvider).valueOrNull?.useImportStreamPhotos ?? true;
     return Scaffold(
@@ -851,7 +959,10 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.3)),
                       const SizedBox(height: 8),
-                      Text(l.uploadOpenAIHint,
+                      Text(
+                          v332
+                              ? l.uploadOpenAIHintDocuments
+                              : l.uploadOpenAIHint,
                           style:
                               TextStyle(color: context.appFgSub, fontSize: 14)),
                       const SizedBox(height: 16),
@@ -881,8 +992,10 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                           const SizedBox(width: 10),
                           Expanded(
                             child: _UploadButton(
-                              icon: Icons.picture_as_pdf_rounded,
-                              label: l.selectPdf,
+                              icon: v332
+                                  ? Icons.description_rounded
+                                  : Icons.picture_as_pdf_rounded,
+                              label: v332 ? l.selectDocument : l.selectPdf,
                               onTap: _canAddPages ? _addPageFromPdf : null,
                             ),
                           ),

@@ -5066,4 +5066,38 @@ class AppLocalizationsKo extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return '가구에 아직 \'$type\' 유형의 레시피 작업이 없습니다.';
   }
+
+  @override
+  String get importParseAfterTitle => '가져오기 후 레시피 재료 추출';
+
+  @override
+  String get importParseAfterHint =>
+      '가져오기 직후 재료 파서를 엽니다. AI 가져오기는 재료를 메모의 텍스트로만 저장합니다.';
+
+  @override
+  String get selectDocument => '문서';
+
+  @override
+  String get documentTooLarge => '파일이 너무 커요 (최대 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      '지원하지 않는 파일 형식이에요. 허용: PDF, Word(DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      '레시피 사진이나 문서(PDF, Word, ODT, 텍스트)를 올릴 수도 있어요. Mealie가 문서를 직접 읽어요. 여러 페이지나 파일이라면 여러 개를 추가하세요 — AI가 함께 분석해요.';
+
+  @override
+  String get mealplanReorderConflict => '그사이 식단이 변경되어 다시 불러왔어요. 다시 시도해 주세요.';
+
+  @override
+  String get mealplanReorderFailed => '순서를 변경하지 못했어요';
+
+  @override
+  String get aiEnrichNonAiImports => 'AI 없이 가져온 레시피 보강';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'AI 없이 가져온 레시피를 AI로 개선해요. 예: 재료를 단계에 연결하고 태그를 제안';
 }

@@ -1521,5 +1521,15 @@
   "recipeMatchActionOnSkip": "En passant",
   "recipeMatchActionNone": "Aucune",
   "recipeMatchActionsHint": "Mealie exécute l’action choisie chaque fois que vous posez une recette sur le plateau ou la passez. Annuler dans les 5 secondes l’interrompt.",
-  "recipeMatchActionsNoPost": "Votre foyer n’a pas encore d’action de recette de type « {type} »."
+  "recipeMatchActionsNoPost": "Votre foyer n’a pas encore d’action de recette de type « {type} ».",
+  "importParseAfterTitle": "Analyser les ingrédients de la recette après l'import",
+  "importParseAfterHint": "Ouvre l'analyseur d'ingrédients juste après l'import. L'import par IA enregistre les ingrédients uniquement comme texte dans la note.",
+  "selectDocument": "Document",
+  "documentTooLarge": "Le fichier est trop volumineux (max 10 Mo).",
+  "documentUnsupported": "Ce type de fichier n'est pas pris en charge. Autorisés : PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Vous pouvez également téléverser des photos ou un document d'une recette (PDF, Word, ODT, texte). Mealie lit le document directement. Si la recette s'étend sur plusieurs pages ou fichiers, ajoutez-en plusieurs : ils sont analysés ensemble par l'IA.",
+  "mealplanReorderConflict": "Le menu a été modifié entre-temps et a été rechargé. Veuillez réessayer.",
+  "mealplanReorderFailed": "Impossible de modifier l'ordre",
+  "aiEnrichNonAiImports": "Enrichir les importations non créées avec l'IA",
+  "aiEnrichNonAiImportsDescription": "Utilise l'IA pour améliorer les recettes importées sans elle, comme lier des ingrédients à des étapes et suggérer des étiquettes"
 }

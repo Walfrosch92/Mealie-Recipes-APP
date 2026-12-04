@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "Ved hopping",
   "recipeMatchActionNone": "Ingen",
   "recipeMatchActionsHint": "Mealie kjører den valgte handlingen hver gang du legger en oppskrift på brettet eller hopper over den. Angre innen 5 sekunder avbryter den.",
-  "recipeMatchActionsNoPost": "Husholdningen din har ingen oppskriftshandling av typen «{type}» ennå."
+  "recipeMatchActionsNoPost": "Husholdningen din har ingen oppskriftshandling av typen «{type}» ennå.",
+  "importParseAfterTitle": "Analyser oppskriftens ingredienser etter at importen er fullført",
+  "importParseAfterHint": "Åpner ingrediens-analysen rett etter importen. KI-import lagrer ingredienser bare som tekst i notatet.",
+  "selectDocument": "Dokument",
+  "documentTooLarge": "Filen er for stor (maks 10 MB).",
+  "documentUnsupported": "Denne filtypen støttes ikke. Tillatt: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Du kan også laste opp bilder eller et dokument av en oppskrift (PDF, Word, ODT, tekst). Mealie leser dokumentet direkte. Går oppskriften over flere sider eller filer, legger du bare til flere — de analyseres samlet av KI.",
+  "mealplanReorderConflict": "Måltidsplanen ble endret i mellomtiden og er lastet inn på nytt. Prøv igjen.",
+  "mealplanReorderFailed": "Kunne ikke endre rekkefølgen",
+  "aiEnrichNonAiImports": "Berik importer uten KI",
+  "aiEnrichNonAiImportsDescription": "Bruker KI til å forbedre oppskrifter som er importert uten KI, for eksempel ved å koble ingredienser til trinn og foreslå stikkord"
 }

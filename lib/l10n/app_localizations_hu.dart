@@ -5238,4 +5238,40 @@ class AppLocalizationsHu extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'A háztartásodnak még nincs „$type” típusú receptművelete.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Recept összetevőinek elemzése importálás után';
+
+  @override
+  String get importParseAfterHint =>
+      'Az importálás után azonnal megnyitja az összetevő-elemzőt. A MI-importálás az összetevőket csak szövegként menti a megjegyzésbe.';
+
+  @override
+  String get selectDocument => 'Dokumentum';
+
+  @override
+  String get documentTooLarge => 'A fájl túl nagy (max. 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Ez a fájltípus nem támogatott. Engedélyezett: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Vagy tölts fel fényképeket vagy egy dokumentumot a receptről (PDF, Word, ODT, szöveg). A Mealie közvetlenül olvassa a dokumentumot. Ha a recept több oldalas vagy több fájlból áll, adj hozzá többet — a mesterséges intelligencia együtt elemzi őket.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Az étkezési terv közben megváltozott, és újratöltöttük. Próbáld újra.';
+
+  @override
+  String get mealplanReorderFailed => 'Nem sikerült módosítani a sorrendet';
+
+  @override
+  String get aiEnrichNonAiImports => 'Nem MI-alapú importálások gazdagítása';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'MI segítségével javítja a nélküle importált recepteket, például összekapcsolja a hozzávalókat a lépésekkel és címkéket javasol';
 }

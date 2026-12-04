@@ -5007,6 +5007,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return '你的家庭还没有“$type”类型的食谱操作。';
   }
+
+  @override
+  String get importParseAfterTitle => '导入后解析食材';
+
+  @override
+  String get importParseAfterHint => '导入后立即打开食材解析器。AI 导入只会把食材以文本形式保存在备注中。';
+
+  @override
+  String get selectDocument => '文档';
+
+  @override
+  String get documentTooLarge => '文件过大（最大 10 MB）。';
+
+  @override
+  String get documentUnsupported =>
+      '不支持此文件类型。允许：PDF、Word（DOCX）、ODT、RTF、TXT、Markdown、HTML。';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      '也可以上传食谱的照片或文档（PDF、Word、ODT、文本）。Mealie 会直接读取文档。如果食谱有多页或多个文件，添加多个即可 — AI 会一起分析。';
+
+  @override
+  String get mealplanReorderConflict => '膳食计划在此期间已更改并已重新加载。请重试。';
+
+  @override
+  String get mealplanReorderFailed => '无法更改顺序';
+
+  @override
+  String get aiEnrichNonAiImports => '使用 AI 丰富非 AI 导入';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      '使用 AI 改进未通过 AI 导入的食谱，例如将食材关联到步骤并建议标签';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10016,4 +10049,37 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String recipeMatchActionsNoPost(String type) {
     return '你的家庭還沒有「$type」類型的食譜動作。';
   }
+
+  @override
+  String get importParseAfterTitle => '匯入後解析食譜食材';
+
+  @override
+  String get importParseAfterHint => '匯入後立即開啟食材解析器。AI 匯入只會將食材以文字形式儲存在備註中。';
+
+  @override
+  String get selectDocument => '文件';
+
+  @override
+  String get documentTooLarge => '檔案過大（最大 10 MB）。';
+
+  @override
+  String get documentUnsupported =>
+      '不支援此檔案類型。允許：PDF、Word（DOCX）、ODT、RTF、TXT、Markdown、HTML。';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      '也可以上傳食譜的照片或文件（PDF、Word、ODT、文字）。Mealie 會直接讀取文件。如果食譜有多頁或多個檔案，新增多個即可 — AI 會一起分析。';
+
+  @override
+  String get mealplanReorderConflict => '餐點計畫在此期間已變更並已重新載入。請再試一次。';
+
+  @override
+  String get mealplanReorderFailed => '無法變更順序';
+
+  @override
+  String get aiEnrichNonAiImports => '使用 AI 豐富非 AI 匯入';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      '使用 AI 改善未透過 AI 匯入的食譜，例如將食材連結到步驟並建議標籤';
 }

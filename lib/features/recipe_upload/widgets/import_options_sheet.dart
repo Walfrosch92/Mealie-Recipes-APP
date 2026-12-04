@@ -148,6 +148,23 @@ class _ImportOptionsSheet extends ConsumerWidget {
               const SizedBox(height: 8),
               _CustomOptions(settings: settings, onSave: save),
             ],
+
+            // ── Nach dem Import parsen (gilt für jede Voreinstellung) ──
+            const SizedBox(height: 8),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              activeTrackColor: AppTokens.accent,
+              secondary: const Icon(Icons.auto_fix_high,
+                  color: AppTokens.accentDeep),
+              title: Text(l.importParseAfterTitle),
+              subtitle: Text(l.importParseAfterHint,
+                  style: TextStyle(color: context.appFgSub, fontSize: 13)),
+              value: settings.importParseAfter,
+              onChanged: (v) {
+                HapticFeedback.selectionClick();
+                save(settings.copyWith(importParseAfter: v));
+              },
+            ),
           ],
         ),
       ),

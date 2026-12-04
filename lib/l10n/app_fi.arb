@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "Kun ohitat",
   "recipeMatchActionNone": "Ei mitään",
   "recipeMatchActionsHint": "Mealie suorittaa valitun toiminnon aina, kun laitat reseptin tarjottimelle tai ohitat sen. Kumoa 5 sekunnin sisällä peruu sen.",
-  "recipeMatchActionsNoPost": "Kotitaloudellasi ei ole vielä tyypin ”{type}” reseptitoimintoa."
+  "recipeMatchActionsNoPost": "Kotitaloudellasi ei ole vielä tyypin ”{type}” reseptitoimintoa.",
+  "importParseAfterTitle": "Jäsennä reseptin ainesosat tuonnin jälkeen",
+  "importParseAfterHint": "Avaa ainesosien jäsentimen heti tuonnin jälkeen. Tekoälytuonti tallentaa ainesosat vain tekstinä muistiinpanoon.",
+  "selectDocument": "Asiakirja",
+  "documentTooLarge": "Tiedosto on liian suuri (enint. 10 Mt).",
+  "documentUnsupported": "Tätä tiedostotyyppiä ei tueta. Sallitut: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Voit myös ladata kuvia tai reseptin asiakirjan (PDF, Word, ODT, teksti). Mealie lukee asiakirjan suoraan. Jos resepti on usealla sivulla tai useassa tiedostossa, lisää vain useampi — tekoäly analysoi ne yhdessä.",
+  "mealplanReorderConflict": "Ateriasuunnitelma muuttui sillä välin ja ladattiin uudelleen. Yritä uudelleen.",
+  "mealplanReorderFailed": "Järjestystä ei voitu muuttaa",
+  "aiEnrichNonAiImports": "Rikasta muut kuin tekoälytuonnit",
+  "aiEnrichNonAiImportsDescription": "Parantaa ilman tekoälyä tuotuja reseptejä tekoälyllä, esimerkiksi linkittämällä ainesosat vaiheisiin ja ehdottamalla tunnisteita"
 }

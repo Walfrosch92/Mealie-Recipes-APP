@@ -5236,4 +5236,40 @@ class AppLocalizationsFi extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Kotitaloudellasi ei ole vielä tyypin ”$type” reseptitoimintoa.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Jäsennä reseptin ainesosat tuonnin jälkeen';
+
+  @override
+  String get importParseAfterHint =>
+      'Avaa ainesosien jäsentimen heti tuonnin jälkeen. Tekoälytuonti tallentaa ainesosat vain tekstinä muistiinpanoon.';
+
+  @override
+  String get selectDocument => 'Asiakirja';
+
+  @override
+  String get documentTooLarge => 'Tiedosto on liian suuri (enint. 10 Mt).';
+
+  @override
+  String get documentUnsupported =>
+      'Tätä tiedostotyyppiä ei tueta. Sallitut: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Voit myös ladata kuvia tai reseptin asiakirjan (PDF, Word, ODT, teksti). Mealie lukee asiakirjan suoraan. Jos resepti on usealla sivulla tai useassa tiedostossa, lisää vain useampi — tekoäly analysoi ne yhdessä.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Ateriasuunnitelma muuttui sillä välin ja ladattiin uudelleen. Yritä uudelleen.';
+
+  @override
+  String get mealplanReorderFailed => 'Järjestystä ei voitu muuttaa';
+
+  @override
+  String get aiEnrichNonAiImports => 'Rikasta muut kuin tekoälytuonnit';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Parantaa ilman tekoälyä tuotuja reseptejä tekoälyllä, esimerkiksi linkittämällä ainesosat vaiheisiin ja ehdottamalla tunnisteita';
 }

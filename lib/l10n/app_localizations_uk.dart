@@ -5293,4 +5293,40 @@ class AppLocalizationsUk extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'У вашому домогосподарстві ще немає дії рецепта типу «$type».';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Розпізнавання інгредієнтів рецепту після імпорту';
+
+  @override
+  String get importParseAfterHint =>
+      'Одразу після імпорту відкриває розпізнавання інгредієнтів. Імпорт з ШІ зберігає інгредієнти лише як текст у примітці.';
+
+  @override
+  String get selectDocument => 'Документ';
+
+  @override
+  String get documentTooLarge => 'Файл завеликий (макс. 10 МБ).';
+
+  @override
+  String get documentUnsupported =>
+      'Цей тип файлу не підтримується. Дозволено: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Або завантажте фото чи документ із рецептом (PDF, Word, ODT, текст). Mealie читає документ напряму. Якщо рецепт займає кілька сторінок або файлів, просто додайте кілька — ШІ проаналізує їх разом.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'План харчування тим часом змінився й був перезавантажений. Спробуйте ще раз.';
+
+  @override
+  String get mealplanReorderFailed => 'Не вдалося змінити порядок';
+
+  @override
+  String get aiEnrichNonAiImports => 'Збагачувати імпорт без ШІ';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Використовує ШІ для покращення рецептів, імпортованих без нього, наприклад пов\'язує інгредієнти з кроками та пропонує теги';
 }

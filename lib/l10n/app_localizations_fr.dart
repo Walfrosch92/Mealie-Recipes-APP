@@ -5276,6 +5276,43 @@ class AppLocalizationsFr extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Votre foyer n’a pas encore d’action de recette de type « $type ».';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Analyser les ingrédients de la recette après l\'import';
+
+  @override
+  String get importParseAfterHint =>
+      'Ouvre l\'analyseur d\'ingrédients juste après l\'import. L\'import par IA enregistre les ingrédients uniquement comme texte dans la note.';
+
+  @override
+  String get selectDocument => 'Document';
+
+  @override
+  String get documentTooLarge => 'Le fichier est trop volumineux (max 10 Mo).';
+
+  @override
+  String get documentUnsupported =>
+      'Ce type de fichier n\'est pas pris en charge. Autorisés : PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Vous pouvez également téléverser des photos ou un document d\'une recette (PDF, Word, ODT, texte). Mealie lit le document directement. Si la recette s\'étend sur plusieurs pages ou fichiers, ajoutez-en plusieurs : ils sont analysés ensemble par l\'IA.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Le menu a été modifié entre-temps et a été rechargé. Veuillez réessayer.';
+
+  @override
+  String get mealplanReorderFailed => 'Impossible de modifier l\'ordre';
+
+  @override
+  String get aiEnrichNonAiImports =>
+      'Enrichir les importations non créées avec l\'IA';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Utilise l\'IA pour améliorer les recettes importées sans elle, comme lier des ingrédients à des étapes et suggérer des étiquettes';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -5583,4 +5620,12 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   @override
   String get updateGithubUnavailable =>
       'GitHub ne répond pas pour le moment. Réessaie dans quelques minutes.';
+
+  @override
+  String get importParseAfterTitle =>
+      'Analyser les ingrédients de la recette après l\'import';
+
+  @override
+  String get importParseAfterHint =>
+      'Ouvre l\'analyseur d\'ingrédients juste après l\'import. L\'import par IA enregistre les ingrédients uniquement comme texte dans la note.';
 }

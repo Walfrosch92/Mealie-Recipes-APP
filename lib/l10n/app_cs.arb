@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "Při přeskočení",
   "recipeMatchActionNone": "Žádná",
   "recipeMatchActionsHint": "Mealie provede zvolenou akci pokaždé, když recept položíte na tác nebo ho přeskočíte. Zpět do 5 sekund ji zruší.",
-  "recipeMatchActionsNoPost": "Vaše domácnost zatím nemá žádnou akci receptu typu „{type}“."
+  "recipeMatchActionsNoPost": "Vaše domácnost zatím nemá žádnou akci receptu typu „{type}“.",
+  "importParseAfterTitle": "Po importu analyzovat ingredience receptu",
+  "importParseAfterHint": "Hned po importu otevře analyzátor ingrediencí. Import pomocí AI ukládá ingredience jen jako text v poznámce.",
+  "selectDocument": "Dokument",
+  "documentTooLarge": "Soubor je příliš velký (max. 10 MB).",
+  "documentUnsupported": "Tento typ souboru není podporován. Povoleno: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Případně nahrajte fotky nebo dokument receptu (PDF, Word, ODT, text). Mealie dokument přečte přímo. Pokud má recept více stránek nebo souborů, přidejte jich prostě víc — AI je zanalyzuje společně.",
+  "mealplanReorderConflict": "Jídelníček se mezitím změnil a byl znovu načten. Zkuste to prosím znovu.",
+  "mealplanReorderFailed": "Pořadí se nepodařilo změnit",
+  "aiEnrichNonAiImports": "Obohatit importy bez AI",
+  "aiEnrichNonAiImportsDescription": "Pomocí AI vylepšuje recepty importované bez ní, například propojením ingrediencí s kroky a návrhem štítků"
 }

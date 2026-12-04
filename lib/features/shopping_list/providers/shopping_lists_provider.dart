@@ -178,6 +178,35 @@ class ShoppingListsNotifier extends AsyncNotifier<List<Map<String, dynamic>>> {
   /// speichert sie pro Liste). [list] null = keine Liste.
   Future<void> select(Map<String, dynamic>? list) => _select(ref, list);
 
+  bool _ensuring = false;
+
+  /// Keine Liste aktiv → erste Liste vom Server übernehmen. Gab es beim
+  /// Setup noch keine Liste (frischer Mealie-Server), blieb die Auswahl
+  /// dauerhaft leer: die Einkaufsliste lud nichts und „Hinzufügen" tat
+  /// kommentarlos nichts — auch nachdem in der Webapp Listen angelegt
+  /// wurden. Nur bei LEERER Auswahl; eine gewählte Liste wird nie ersetzt.
+  /// Fehler (offline, kein Token) → still, beim nächsten Laden erneut.
+  Future<void> ensureActiveList() async {
+    if (_ensuring) return;
+    _ensuring = true;
+    try {
+      final s = await ref.read(settingsProvider.future);
+      if (s.shoppingListId.isNotEmpty || s.apiToken.isEmpty) return;
+      final lists = await _fetch(ref.read(apiServiceProvider));
+      state = AsyncData(lists);
+      if (lists.isEmpty) return;
+      // Inzwischen anderweitig gewählt (Einstellungen/Wechsel-Sheet)?
+      final now = ref.read(settingsProvider).valueOrNull;
+      if (now == null || now.shoppingListId.isNotEmpty) return;
+      LogManager.shared.log(
+          '🛒 Keine Einkaufsliste gewählt → „${shoppingListName(lists.first)}" übernommen');
+      await select(lists.first);
+    } catch (_) {
+    } finally {
+      _ensuring = false;
+    }
+  }
+
   /// Nach dem Ziehen einer Kategorie in der Einkaufsliste: dieselbe
   /// Reihenfolge (Namen) auch in Mealie für die aktive Liste speichern
   /// (Webapp zeigt sie dann genauso). Liest dafür IMMER den aktuellen

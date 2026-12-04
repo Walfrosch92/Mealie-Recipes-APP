@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "Geçerken",
   "recipeMatchActionNone": "Yok",
   "recipeMatchActionsHint": "Mealie, bir tarifi tepsiye koyduğunuzda veya geçtiğinizde seçilen eylemi her seferinde çalıştırır. 5 saniye içinde Geri al onu iptal eder.",
-  "recipeMatchActionsNoPost": "Hanenizde henüz “{type}” türünde bir tarif eylemi yok."
+  "recipeMatchActionsNoPost": "Hanenizde henüz “{type}” türünde bir tarif eylemi yok.",
+  "importParseAfterTitle": "İçe aktarmadan sonra tarif malzemelerini ayrıştır",
+  "importParseAfterHint": "İçe aktarmanın hemen ardından malzeme ayrıştırıcısını açar. Yapay zekâ ile içe aktarma malzemeleri yalnızca not alanında metin olarak kaydeder.",
+  "selectDocument": "Belge",
+  "documentTooLarge": "Dosya çok büyük (en fazla 10 MB).",
+  "documentUnsupported": "Bu dosya türü desteklenmiyor. İzin verilenler: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Ya da bir tarifin fotoğraflarını veya belgesini yükleyin (PDF, Word, ODT, metin). Mealie belgeyi doğrudan okur. Tarif birkaç sayfa veya dosyaysa birden fazla ekleyin — yapay zekâ bunları birlikte analiz eder.",
+  "mealplanReorderConflict": "Yemek planı bu arada değişti ve yeniden yüklendi. Lütfen tekrar deneyin.",
+  "mealplanReorderFailed": "Sıralama değiştirilemedi",
+  "aiEnrichNonAiImports": "Yapay zekâ olmadan yapılan içe aktarmaları zenginleştir",
+  "aiEnrichNonAiImportsDescription": "Yapay zekâ olmadan içe aktarılan tarifleri yapay zekâ ile iyileştirir; örneğin malzemeleri adımlara bağlar ve etiket önerir"
 }

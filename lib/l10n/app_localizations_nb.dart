@@ -5240,4 +5240,40 @@ class AppLocalizationsNb extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Husholdningen din har ingen oppskriftshandling av typen «$type» ennå.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Analyser oppskriftens ingredienser etter at importen er fullført';
+
+  @override
+  String get importParseAfterHint =>
+      'Åpner ingrediens-analysen rett etter importen. KI-import lagrer ingredienser bare som tekst i notatet.';
+
+  @override
+  String get selectDocument => 'Dokument';
+
+  @override
+  String get documentTooLarge => 'Filen er for stor (maks 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Denne filtypen støttes ikke. Tillatt: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Du kan også laste opp bilder eller et dokument av en oppskrift (PDF, Word, ODT, tekst). Mealie leser dokumentet direkte. Går oppskriften over flere sider eller filer, legger du bare til flere — de analyseres samlet av KI.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Måltidsplanen ble endret i mellomtiden og er lastet inn på nytt. Prøv igjen.';
+
+  @override
+  String get mealplanReorderFailed => 'Kunne ikke endre rekkefølgen';
+
+  @override
+  String get aiEnrichNonAiImports => 'Berik importer uten KI';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Bruker KI til å forbedre oppskrifter som er importert uten KI, for eksempel ved å koble ingredienser til trinn og foreslå stikkord';
 }

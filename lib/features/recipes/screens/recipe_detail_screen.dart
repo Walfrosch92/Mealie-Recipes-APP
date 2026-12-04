@@ -1086,7 +1086,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       useSafeArea: true,
       context: context,
       isScrollControlled: true,
-      builder: (_) => _PlanSheet(recipe: recipe),
+      // Issue #54: gewählte Portionsgröße in den Essensplan übernehmen.
+      builder: (_) => _PlanSheet(recipe: recipe, scale: _multiplier),
     );
   }
 
@@ -2243,7 +2244,10 @@ class _SendSheet extends ConsumerWidget {
 
 class _PlanSheet extends ConsumerStatefulWidget {
   final RecipeDetail recipe;
-  const _PlanSheet({required this.recipe});
+
+  /// Aktuell im Rezept gewählter Portionen-Faktor (1 = Original).
+  final double scale;
+  const _PlanSheet({required this.recipe, this.scale = 1});
 
   @override
   ConsumerState<_PlanSheet> createState() => _PlanSheetState();
@@ -2367,6 +2371,13 @@ class _PlanSheetState extends ConsumerState<_PlanSheet> {
                       recipeId: widget.recipe.id,
                       title: widget.recipe.name,
                       week: week,
+                      // Issue #54: Mealie ≥ 3.29 speichert Portionen pro
+                      // Eintrag; das Rezept selbst bleibt unverändert.
+                      recipeScale: ref.read(mealie329Provider) &&
+                              widget.scale > 0 &&
+                              widget.scale != 1
+                          ? widget.scale
+                          : null,
                     );
               } catch (e) {
                 // Vorher unbehandelt: offline passierte beim Tippen nichts.

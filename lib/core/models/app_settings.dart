@@ -73,6 +73,12 @@ class AppSettings {
   /// Legt nur die Vorbelegung des KI-Schalters fest.
   final bool importVideoAi;
 
+  /// Nach einem Import (Link, Foto/PDF, Einfügen) direkt den Editor mit dem
+  /// Zutaten-Parser öffnen, sofern ungeparste Zutaten da sind — wie Mealies
+  /// „Zutaten nach dem Import parsen" (dort ebenfalls Standard AN). Der
+  /// KI-Import legt Zutaten nur als Text (Notiz) an.
+  final bool importParseAfter;
+
   /// Voreinstellung des KI-Imports (Zahnrad, #45): 'fast' (so wenig
   /// KI-Schritte wie möglich), 'thorough' (voller KI-Import, Standard) oder
   /// 'custom' (die einzelnen Schalter oben gelten). Die Rohwerte
@@ -173,6 +179,7 @@ class AppSettings {
     this.importOrganizers = 'create',
     this.importStreamPhotos = true,
     this.importVideoAi = true,
+    this.importParseAfter = true,
     this.importPreset = 'thorough',
     this.showRecipeImages = true,
     this.tabletSidebar = true,
@@ -303,6 +310,7 @@ class AppSettings {
     String? importOrganizers,
     bool? importStreamPhotos,
     bool? importVideoAi,
+    bool? importParseAfter,
     String? importPreset,
     bool? showRecipeImages,
     bool? tabletSidebar,
@@ -350,6 +358,7 @@ class AppSettings {
       importOrganizers: importOrganizers ?? this.importOrganizers,
       importStreamPhotos: importStreamPhotos ?? this.importStreamPhotos,
       importVideoAi: importVideoAi ?? this.importVideoAi,
+      importParseAfter: importParseAfter ?? this.importParseAfter,
       importPreset: importPreset ?? this.importPreset,
       showRecipeImages: showRecipeImages ?? this.showRecipeImages,
       tabletSidebar: tabletSidebar ?? this.tabletSidebar,

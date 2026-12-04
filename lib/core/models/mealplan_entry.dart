@@ -38,6 +38,11 @@ class MealplanEntry {
   /// `null` = normaler Eintrag für einen Tag.
   final String? endDate;
 
+  /// Mealie ≥ 3.32: gespeicherte Reihenfolge innerhalb des Tages bzw. der
+  /// Woche (0 = oben). `null` = älterer Server bzw. alter Cache. Nur lesen —
+  /// geändert wird sie über PUT /households/mealplans/reorder.
+  final int? position;
+
   bool get isWeekEntry => (endDate ?? '').isNotEmpty;
 
   const MealplanEntry({
@@ -53,6 +58,7 @@ class MealplanEntry {
     this.recipeId,
     this.recipeScale,
     this.endDate,
+    this.position,
   });
 
   factory MealplanEntry.fromJson(Map<String, dynamic> json) =>
@@ -89,6 +95,10 @@ class MealplanEntryCreate {
   /// Mealie ≥ 3.30: Wochen-Eintrag (`date` = Wochenbeginn, `endDate` = +6).
   final String? endDate;
 
+  /// Mealie ≥ 3.29: Portionen-Faktor des Eintrags (Issue #54 — die im
+  /// Rezept gewählte Portionsgröße wird beim Planen übernommen).
+  final double? recipeScale;
+
   const MealplanEntryCreate({
     required this.date,
     required this.entryType,
@@ -96,6 +106,7 @@ class MealplanEntryCreate {
     this.text,
     this.recipeId,
     this.endDate,
+    this.recipeScale,
   });
 
   factory MealplanEntryCreate.fromJson(Map<String, dynamic> json) =>

@@ -56,7 +56,12 @@ import '../../../core/utils/search_match.dart' show normalizeForSearch;
 
 class RecipeEditScreen extends ConsumerStatefulWidget {
   final String slug;
-  const RecipeEditScreen({super.key, required this.slug});
+
+  /// Nach dem Laden einmal den Zutaten-Parser öffnen, falls ungeparste
+  /// Zutaten da sind (Import mit „Zutaten nach dem Import parsen").
+  final bool openParser;
+  const RecipeEditScreen(
+      {super.key, required this.slug, this.openParser = false});
 
   @override
   ConsumerState<RecipeEditScreen> createState() => _RecipeEditScreenState();
@@ -108,6 +113,9 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
   bool _showOrganization = false;
   bool _showNutrition = false;
   bool _showSettings = false;
+
+  /// Parser nach dem Laden schon geöffnet ([RecipeEditScreen.openParser]).
+  bool _autoParseDone = false;
 
   @override
   void initState() {
@@ -165,6 +173,21 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
     } else if (_draft == null) {
       setState(() => _loadFailed = true);
     }
+    _maybeAutoParse();
+  }
+
+  /// Einmalig nach dem Laden (Server-Stand, sonst Cache): Zutatenbereich
+  /// aufklappen und den Parser öffnen — nur bei ungeparsten Zutaten.
+  void _maybeAutoParse() {
+    if (!widget.openParser || _autoParseDone || !mounted) return;
+    final d = _draft;
+    if (d == null) return;
+    _autoParseDone = true;
+    if (!d.ingredients.any((i) => i.isUnparsed)) return;
+    setState(() => _showIngredients = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _parseIngredients();
+    });
   }
 
   void _setDraft(RecipeDraft d) {

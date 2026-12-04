@@ -75,6 +75,23 @@ class _AiProvidersScreenState extends ConsumerState<AiProvidersScreen> {
     }
   }
 
+  /// Mealie ≥ 3.32: „Nicht-KI-Importe mit KI anreichern" (Gruppe).
+  Future<void> _setEnrich(bool on) async {
+    final l = AppLocalizations.of(context)!;
+    final s = _settings ?? const {};
+    await _guard(l.saveFailed, () async {
+      final updated =
+          await ref.read(apiServiceProvider).updateAiProviderSettings(
+                defaultId: s['defaultProviderId']?.toString(),
+                audioId: s['audioProviderId']?.toString(),
+                imageId: s['imageProviderId']?.toString(),
+                enrichNonAiImports: on,
+                current: _settings,
+              );
+      if (mounted) setState(() => _settings = updated);
+    });
+  }
+
   Future<void> _setSlot(String slot, String? id) async {
     final l = AppLocalizations.of(context)!;
     final s = _settings ?? const {};
@@ -196,6 +213,19 @@ class _AiProvidersScreenState extends ConsumerState<AiProvidersScreen> {
                   l.aiAudioProviderDescription),
               slot('imageProviderId', l.aiImageProvider,
                   l.aiImageProviderDescription),
+              // Mealie ≥ 3.32 (Feld fehlt auf älteren Servern).
+              if (s.containsKey('enrichNonAiImports'))
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  activeTrackColor: AppTokens.accent,
+                  value: s['enrichNonAiImports'] == true,
+                  onChanged: _busy ? null : _setEnrich,
+                  title: Text(l.aiEnrichNonAiImports,
+                      style: TextStyle(
+                          color: context.appFg, fontWeight: FontWeight.w600)),
+                  subtitle: Text(l.aiEnrichNonAiImportsDescription,
+                      style: TextStyle(color: context.appFgSub, fontSize: 13)),
+                ),
             ],
           ),
           // Mealie ≥ 3.30: eigene Anweisungen an die KI.

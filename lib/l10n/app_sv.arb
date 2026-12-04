@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "När du hoppar över",
   "recipeMatchActionNone": "Ingen",
   "recipeMatchActionsHint": "Mealie kör den valda åtgärden varje gång du lägger ett recept på brickan eller hoppar över det. Ångra inom 5 sekunder avbryter den.",
-  "recipeMatchActionsNoPost": "Ditt hushåll har ännu ingen receptåtgärd av typen ”{type}”."
+  "recipeMatchActionsNoPost": "Ditt hushåll har ännu ingen receptåtgärd av typen ”{type}”.",
+  "importParseAfterTitle": "Tolka receptingredienser efter import",
+  "importParseAfterHint": "Öppnar ingredienstolken direkt efter importen. AI-import sparar ingredienser bara som text i anteckningen.",
+  "selectDocument": "Dokument",
+  "documentTooLarge": "Filen är för stor (max 10 MB).",
+  "documentUnsupported": "Den här filtypen stöds inte. Tillåtna: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Ladda alternativt upp foton eller ett dokument med ett recept (PDF, Word, ODT, text). Mealie läser dokumentet direkt. Om receptet sträcker sig över flera sidor eller filer lägger du bara till flera — de analyseras tillsammans av AI.",
+  "mealplanReorderConflict": "Måltidsplanen ändrades under tiden och har laddats om. Försök igen.",
+  "mealplanReorderFailed": "Ordningen kunde inte ändras",
+  "aiEnrichNonAiImports": "Berika importer utan AI",
+  "aiEnrichNonAiImportsDescription": "Använder AI för att förbättra recept som importerats utan AI, till exempel genom att koppla ingredienser till steg och föreslå taggar"
 }

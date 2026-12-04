@@ -5292,4 +5292,39 @@ class AppLocalizationsSl extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Tvoje gospodinjstvo še nima dejanja recepta vrste »$type«.';
   }
+
+  @override
+  String get importParseAfterTitle => 'Razčlenitev sestavin recepta po uvozu';
+
+  @override
+  String get importParseAfterHint =>
+      'Takoj po uvozu odpre razčlenjevalnik sestavin. Uvoz z UI shrani sestavine le kot besedilo v opombi.';
+
+  @override
+  String get selectDocument => 'Dokument';
+
+  @override
+  String get documentTooLarge => 'Datoteka je prevelika (največ 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Ta vrsta datoteke ni podprta. Dovoljeno: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Lahko pa naložiš fotografije ali dokument recepta (PDF, Word, ODT, besedilo). Mealie dokument prebere neposredno. Če recept obsega več strani ali datotek, dodaj več — umetna inteligenca jih analizira skupaj.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Načrt obrokov se je medtem spremenil in je bil znova naložen. Poskusi znova.';
+
+  @override
+  String get mealplanReorderFailed => 'Vrstnega reda ni bilo mogoče spremeniti';
+
+  @override
+  String get aiEnrichNonAiImports => 'Obogatite uvoz brez umetne inteligence';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Uporablja umetno inteligenco za izboljšanje receptov, uvoženih brez nje – na primer s povezovanjem sestavin s koraki priprave in predlaganjem oznak';
 }

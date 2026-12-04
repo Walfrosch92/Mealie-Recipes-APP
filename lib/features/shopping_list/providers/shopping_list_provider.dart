@@ -277,8 +277,15 @@ class ShoppingListNotifier extends AsyncNotifier<List<ShoppingItem>> {
     final cacheMissing = ref.read(shoppingCacheMissingProvider.notifier);
     if (listId.isEmpty) {
       // Keine Liste ausgewählt: nichts abrufen, nichts cachen, den
-      // Online-/Offline-Status nicht anfassen.
+      // Online-/Offline-Status nicht anfassen. Gibt es auf dem Server
+      // Listen, die erste übernehmen (danach baut dieser Provider über
+      // _select neu auf und lädt sie).
       cacheMissing.state = false;
+      Future.microtask(() {
+        try {
+          return ref.read(shoppingListsProvider.notifier).ensureActiveList();
+        } catch (_) {/* Provider inzwischen verworfen */}
+      });
       return const [];
     }
     try {

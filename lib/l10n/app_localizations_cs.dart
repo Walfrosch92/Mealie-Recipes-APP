@@ -5285,4 +5285,40 @@ class AppLocalizationsCs extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Vaše domácnost zatím nemá žádnou akci receptu typu „$type“.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Po importu analyzovat ingredience receptu';
+
+  @override
+  String get importParseAfterHint =>
+      'Hned po importu otevře analyzátor ingrediencí. Import pomocí AI ukládá ingredience jen jako text v poznámce.';
+
+  @override
+  String get selectDocument => 'Dokument';
+
+  @override
+  String get documentTooLarge => 'Soubor je příliš velký (max. 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Tento typ souboru není podporován. Povoleno: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Případně nahrajte fotky nebo dokument receptu (PDF, Word, ODT, text). Mealie dokument přečte přímo. Pokud má recept více stránek nebo souborů, přidejte jich prostě víc — AI je zanalyzuje společně.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Jídelníček se mezitím změnil a byl znovu načten. Zkuste to prosím znovu.';
+
+  @override
+  String get mealplanReorderFailed => 'Pořadí se nepodařilo změnit';
+
+  @override
+  String get aiEnrichNonAiImports => 'Obohatit importy bez AI';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Pomocí AI vylepšuje recepty importované bez ní, například propojením ingrediencí s kroky a návrhem štítků';
 }

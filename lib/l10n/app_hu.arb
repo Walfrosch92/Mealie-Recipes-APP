@@ -1509,5 +1509,15 @@
   "recipeMatchActionOnSkip": "Kihagyáskor",
   "recipeMatchActionNone": "Nincs",
   "recipeMatchActionsHint": "A Mealie minden alkalommal lefuttatja a választott műveletet, amikor egy receptet a tálcára teszel vagy kihagysz. A visszavonás 5 másodpercen belül megszakítja.",
-  "recipeMatchActionsNoPost": "A háztartásodnak még nincs „{type}” típusú receptművelete."
+  "recipeMatchActionsNoPost": "A háztartásodnak még nincs „{type}” típusú receptművelete.",
+  "importParseAfterTitle": "Recept összetevőinek elemzése importálás után",
+  "importParseAfterHint": "Az importálás után azonnal megnyitja az összetevő-elemzőt. A MI-importálás az összetevőket csak szövegként menti a megjegyzésbe.",
+  "selectDocument": "Dokumentum",
+  "documentTooLarge": "A fájl túl nagy (max. 10 MB).",
+  "documentUnsupported": "Ez a fájltípus nem támogatott. Engedélyezett: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Vagy tölts fel fényképeket vagy egy dokumentumot a receptről (PDF, Word, ODT, szöveg). A Mealie közvetlenül olvassa a dokumentumot. Ha a recept több oldalas vagy több fájlból áll, adj hozzá többet — a mesterséges intelligencia együtt elemzi őket.",
+  "mealplanReorderConflict": "Az étkezési terv közben megváltozott, és újratöltöttük. Próbáld újra.",
+  "mealplanReorderFailed": "Nem sikerült módosítani a sorrendet",
+  "aiEnrichNonAiImports": "Nem MI-alapú importálások gazdagítása",
+  "aiEnrichNonAiImportsDescription": "MI segítségével javítja a nélküle importált recepteket, például összekapcsolja a hozzávalókat a lépésekkel és címkéket javasol"
 }

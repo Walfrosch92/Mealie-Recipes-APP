@@ -3364,5 +3364,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "importParseAfterTitle": "Parse recipe ingredients after import",
+  "importParseAfterHint": "Opens the ingredient parser right after the import. AI import saves ingredients as plain text in the note field.",
+  "selectDocument": "Document",
+  "documentTooLarge": "The file is too large (max 10 MB).",
+  "documentUnsupported": "This file type isn't supported. Allowed: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Alternatively upload photos or a document of a recipe (PDF, Word, ODT, text). Mealie reads the document directly. If the recipe spans several pages or files, just add several — they are analyzed together by AI.",
+  "mealplanReorderConflict": "The meal plan was changed in the meantime and has been reloaded. Please try again.",
+  "mealplanReorderFailed": "Could not change the order",
+  "aiEnrichNonAiImports": "Enrich Non-AI Imports",
+  "aiEnrichNonAiImportsDescription": "Uses AI to improve recipes imported without it, such as linking ingredients to steps and suggesting tags",
+  "@selectDocument": {},
+  "@documentTooLarge": {},
+  "@documentUnsupported": {},
+  "@uploadOpenAIHintDocuments": {},
+  "@mealplanReorderConflict": {},
+  "@mealplanReorderFailed": {},
+  "@aiEnrichNonAiImports": {},
+  "@aiEnrichNonAiImportsDescription": {}
 }

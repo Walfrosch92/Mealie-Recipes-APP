@@ -1521,5 +1521,15 @@
   "recipeMatchActionOnSkip": "Al omitir",
   "recipeMatchActionNone": "Ninguna",
   "recipeMatchActionsHint": "Mealie ejecuta la acción elegida cada vez que pones una receta en la bandeja o la omites. Deshacer en 5 segundos la cancela.",
-  "recipeMatchActionsNoPost": "Tu hogar aún no tiene ninguna acción de receta del tipo «{type}»."
+  "recipeMatchActionsNoPost": "Tu hogar aún no tiene ninguna acción de receta del tipo «{type}».",
+  "importParseAfterTitle": "Analizar los ingredientes de la receta después de importarla",
+  "importParseAfterHint": "Abre el analizador de ingredientes justo después de importar. La importación con IA guarda los ingredientes solo como texto en la nota.",
+  "selectDocument": "Documento",
+  "documentTooLarge": "El archivo es demasiado grande (máx. 10 MB).",
+  "documentUnsupported": "Este tipo de archivo no es compatible. Permitidos: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "También puedes subir fotos o un documento de una receta (PDF, Word, ODT, texto). Mealie lee el documento directamente. Si la receta ocupa varias páginas o archivos, añade varios: se analizan juntos con IA.",
+  "mealplanReorderConflict": "El plan de comidas cambió mientras tanto y se ha recargado. Inténtalo de nuevo.",
+  "mealplanReorderFailed": "No se pudo cambiar el orden",
+  "aiEnrichNonAiImports": "Enriquecer importaciones sin IA",
+  "aiEnrichNonAiImportsDescription": "Usa IA para mejorar las recetas importadas sin ella, por ejemplo vinculando ingredientes a los pasos y sugiriendo etiquetas"
 }

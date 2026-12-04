@@ -1,6 +1,21 @@
 {
   "sections": [
     {
+      "icon": "mealplan",
+      "title": "Meal plan servings & order",
+      "items": [
+        "Adding a recipe to the meal plan now keeps the servings you picked in the recipe (e.g. 8 instead of 4) – the recipe itself stays unchanged and you can still adjust the servings in the meal plan. Requires Mealie 3.29 or newer.",
+        "With Mealie 3.32 or newer, the meal plan shows meals in their saved order, just like the web app – press and hold a meal and drop it onto another meal of the same day (or week) to rearrange them."
+      ]
+    },
+    {
+      "icon": "import",
+      "title": "Import from documents",
+      "items": [
+        "With Mealie 3.32 or newer, AI import sends your PDF straight to Mealie instead of converting it into one image first – text is read more accurately and long PDFs work too. Word (DOCX), ODT, RTF, TXT, Markdown and HTML files are supported as well and can be combined with photos."
+      ]
+    },
+    {
       "icon": "cart",
       "title": "Shopping list like Mealie",
       "items": [
@@ -24,10 +39,18 @@
       ]
     },
     {
+      "icon": "recipe",
+      "title": "Parse ingredients after import",
+      "items": [
+        "New option “Parse recipe ingredients after import” (gear icon on the import screen, on by default like in Mealie): after importing from a link, photo/PDF or pasted text, the editor opens with the ingredient parser right away – AI imports save ingredients as plain text in the note otherwise."
+      ]
+    },
+    {
       "icon": "fix",
       "title": "Fixes",
       "items": [
-        "Android: the keyboard no longer pops up by itself when you return from a recipe to the recipe list, and scrolling the list or tapping outside the search field now closes it."
+        "Android: the keyboard no longer pops up by itself when you return from a recipe to the recipe list, and scrolling the list or tapping outside the search field now closes it.",
+        "Shopping list: if no list was selected (e.g. because Mealie had no list yet during setup), the app now picks your first list automatically instead of staying empty and silently ignoring new items."
       ]
     }
   ]

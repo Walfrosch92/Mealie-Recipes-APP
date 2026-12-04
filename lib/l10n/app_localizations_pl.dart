@@ -5302,4 +5302,40 @@ class AppLocalizationsPl extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Twoje gospodarstwo domowe nie ma jeszcze akcji przepisu typu „$type”.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Analizuj składniki przepisu po zaimportowaniu';
+
+  @override
+  String get importParseAfterHint =>
+      'Otwiera analizator składników zaraz po imporcie. Import przez AI zapisuje składniki tylko jako tekst w notatce.';
+
+  @override
+  String get selectDocument => 'Dokument';
+
+  @override
+  String get documentTooLarge => 'Plik jest za duży (maks. 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Ten typ pliku nie jest obsługiwany. Dozwolone: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Możesz też przesłać zdjęcia lub dokument przepisu (PDF, Word, ODT, tekst). Mealie odczytuje dokument bezpośrednio. Jeśli przepis obejmuje kilka stron lub plików, dodaj po prostu kilka — zostaną przeanalizowane razem przez AI.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Plan posiłków został w międzyczasie zmieniony i ponownie wczytany. Spróbuj jeszcze raz.';
+
+  @override
+  String get mealplanReorderFailed => 'Nie udało się zmienić kolejności';
+
+  @override
+  String get aiEnrichNonAiImports => 'Wzbogacaj importy bez AI';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Używa AI do ulepszania przepisów zaimportowanych bez niej, np. łącząc składniki z krokami i sugerując tagi';
 }

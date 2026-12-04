@@ -9197,6 +9197,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your household has no recipe action of type “{type}” yet.'**
   String recipeMatchActionsNoPost(String type);
+
+  /// No description provided for @importParseAfterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parse recipe ingredients after import'**
+  String get importParseAfterTitle;
+
+  /// No description provided for @importParseAfterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the ingredient parser right after the import. AI import saves ingredients as plain text in the note field.'**
+  String get importParseAfterHint;
+
+  /// No description provided for @selectDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get selectDocument;
+
+  /// No description provided for @documentTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large (max 10 MB).'**
+  String get documentTooLarge;
+
+  /// No description provided for @documentUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type isn\'t supported. Allowed: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.'**
+  String get documentUnsupported;
+
+  /// No description provided for @uploadOpenAIHintDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternatively upload photos or a document of a recipe (PDF, Word, ODT, text). Mealie reads the document directly. If the recipe spans several pages or files, just add several — they are analyzed together by AI.'**
+  String get uploadOpenAIHintDocuments;
+
+  /// No description provided for @mealplanReorderConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The meal plan was changed in the meantime and has been reloaded. Please try again.'**
+  String get mealplanReorderConflict;
+
+  /// No description provided for @mealplanReorderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the order'**
+  String get mealplanReorderFailed;
+
+  /// No description provided for @aiEnrichNonAiImports.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrich Non-AI Imports'**
+  String get aiEnrichNonAiImports;
+
+  /// No description provided for @aiEnrichNonAiImportsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses AI to improve recipes imported without it, such as linking ingredients to steps and suggesting tags'**
+  String get aiEnrichNonAiImportsDescription;
 }
 
 class _AppLocalizationsDelegate

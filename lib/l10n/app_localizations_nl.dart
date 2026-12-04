@@ -5243,4 +5243,40 @@ class AppLocalizationsNl extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return 'Je huishouden heeft nog geen receptactie van het type ‘$type’.';
   }
+
+  @override
+  String get importParseAfterTitle =>
+      'Ontleed de ingrediënten van het recept na importeren';
+
+  @override
+  String get importParseAfterHint =>
+      'Opent de ingrediënten-parser direct na het importeren. AI-import slaat ingrediënten alleen op als tekst in de notitie.';
+
+  @override
+  String get selectDocument => 'Document';
+
+  @override
+  String get documentTooLarge => 'Het bestand is te groot (max. 10 MB).';
+
+  @override
+  String get documentUnsupported =>
+      'Dit bestandstype wordt niet ondersteund. Toegestaan: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'Je kunt ook foto\'s of een document van een recept uploaden (PDF, Word, ODT, tekst). Mealie leest het document direct. Beslaat het recept meerdere pagina\'s of bestanden, voeg er dan meerdere toe — ze worden samen door AI geanalyseerd.';
+
+  @override
+  String get mealplanReorderConflict =>
+      'Het maaltijdplan is intussen gewijzigd en opnieuw geladen. Probeer het nog eens.';
+
+  @override
+  String get mealplanReorderFailed => 'Volgorde kon niet worden gewijzigd';
+
+  @override
+  String get aiEnrichNonAiImports => 'Niet-AI Imports verrijken';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'Gebruikt AI om recepten die zonder recept zijn geïmporteerd te verbeteren, zoals het koppelen van ingrediënten aan stappen en het suggereren van labels';
 }

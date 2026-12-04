@@ -774,11 +774,20 @@ class ApiService {
   // länger — und zeigen dem Nutzer, was gerade passiert. Im Zahnrad
   // abschaltbar (AppSettings.importStreamPhotos) → wie bisher eine einzige
   // Anfrage an /create/ai, etwa falls ein Proxy Streams puffert.
+  //
+  // [documents] (Mealie ≥ 3.32, Aufrufer prüft die Version): Dateien gehen
+  // unverändert als `documents`-Parts mit — der Server liest bei PDFs den
+  // Text bzw. bei Scans die eingebetteten Seitenbilder, dazu Word/ODT/RTF/
+  // TXT/Markdown/HTML. Der Dateiname muss die echte Endung tragen, Mealie
+  // wählt den Leser danach. Nur mit /create/ai möglich, kein Rückfall.
   Future<String> importRecipeFromImages(
     List<File> imageFiles, {
+    List<File> documents = const [],
     void Function(String message)? onProgress,
   }) async {
-    if (imageFiles.isEmpty) throw Exception('No images to upload');
+    if (imageFiles.isEmpty && documents.isEmpty) {
+      throw Exception('No images to upload');
+    }
     // Zielsprache des KI-Imports: die bewusst gewählte Importsprache, sonst
     // die App-Sprache (siehe AppSettings.effectiveImportLanguage).
     // Aus (Zahnrad im Import, #45) → kein Feld, Mealie übersetzt nicht.
@@ -812,6 +821,12 @@ class ApiService {
               filename: _uploadFilename(imageFiles[i].path, i + 1),
             ),
         ],
+        if (documents.isNotEmpty)
+          'documents': [
+            for (final d in documents)
+              await MultipartFile.fromFile(d.path,
+                  filename: d.path.split(Platform.pathSeparator).last),
+          ],
       });
       final String slug;
       if (settings.useImportStreamPhotos) {
@@ -835,6 +850,8 @@ class ApiService {
     } on DioException catch (e) {
       final status = e.response?.statusCode;
       if (status != 404 && status != 405) rethrow;
+      // Dokumente gibt es nur über /create/ai — kein stiller Teil-Import.
+      if (documents.isNotEmpty) rethrow;
       LogManager.shared.log(
           '🤖 Foto-Import: /create/ai fehlt (Mealie < 3.23) → /create/image');
     }
@@ -2045,6 +2062,14 @@ class ApiService {
     return MealplanEntry.fromJson(resp.data as Map<String, dynamic>);
   }
 
+  /// Mealie ≥ 3.32: Reihenfolge eines Tages bzw. einer Woche speichern.
+  /// [days]: je `{date, endDate?, entryIds: [int …]}` — `entryIds` muss
+  /// ALLE Einträge dieses Tages/dieser Woche des Haushalts enthalten, sonst
+  /// antwortet Mealie mit 409 („Einträge haben sich geändert").
+  Future<void> reorderMealplanEntries(List<Map<String, dynamic>> days) async {
+    await _dio.put(_path('/api/households/mealplans/reorder'), data: days);
+  }
+
   Future<void> deleteMealplanEntry(String entryId) async {
     await _dio.delete(_path('/api/households/mealplans/$entryId'));
   }
@@ -2662,6 +2687,7 @@ class ApiService {
           {String? defaultId,
           String? audioId,
           String? imageId,
+          bool? enrichNonAiImports,
           Map<String, dynamic>? current}) async =>
       _map((await _dio.put(_path('/api/groups/ai-providers/settings'), data: {
         if (current != null)
@@ -2671,6 +2697,9 @@ class ApiService {
         'defaultProviderId': defaultId,
         'audioProviderId': audioId,
         'imageProviderId': imageId,
+        // Mealie ≥ 3.32: Nicht-KI-Importe mit KI anreichern.
+        if (enrichNonAiImports != null)
+          'enrichNonAiImports': enrichNonAiImports,
       }))
           .data);
 

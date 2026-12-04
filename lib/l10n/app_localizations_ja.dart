@@ -5067,4 +5067,38 @@ class AppLocalizationsJa extends AppLocalizations {
   String recipeMatchActionsNoPost(String type) {
     return '世帯にはまだ「$type」タイプのレシピアクションがありません。';
   }
+
+  @override
+  String get importParseAfterTitle => 'インポート後にレシピの材料を解析';
+
+  @override
+  String get importParseAfterHint =>
+      'インポート直後に材料パーサーを開きます。AIインポートでは材料がメモ欄のテキストとしてのみ保存されます。';
+
+  @override
+  String get selectDocument => 'ドキュメント';
+
+  @override
+  String get documentTooLarge => 'ファイルが大きすぎます（最大 10 MB）。';
+
+  @override
+  String get documentUnsupported =>
+      'このファイル形式には対応していません。対応形式：PDF、Word（DOCX）、ODT、RTF、TXT、Markdown、HTML。';
+
+  @override
+  String get uploadOpenAIHintDocuments =>
+      'レシピの写真やドキュメント（PDF、Word、ODT、テキスト）をアップロードすることもできます。Mealie がドキュメントを直接読み取ります。複数ページやファイルにわたる場合は複数追加してください — AI がまとめて解析します。';
+
+  @override
+  String get mealplanReorderConflict => '献立表が他で変更されたため再読み込みしました。もう一度お試しください。';
+
+  @override
+  String get mealplanReorderFailed => '並び順を変更できませんでした';
+
+  @override
+  String get aiEnrichNonAiImports => 'AIを使用せずにインポートしたレシピを補完';
+
+  @override
+  String get aiEnrichNonAiImportsDescription =>
+      'AIを使用せずに取り込んだレシピに、材料と調理手順の関連付けやタグの提案などの機能を追加します。';
 }

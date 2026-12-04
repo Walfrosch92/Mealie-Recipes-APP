@@ -22,6 +22,7 @@ MealplanEntry _$MealplanEntryFromJson(Map<String, dynamic> json) =>
       recipeId: _idToStringNullable(json['recipeId']),
       recipeScale: (json['recipeScale'] as num?)?.toDouble(),
       endDate: json['endDate'] as String?,
+      position: (json['position'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$MealplanEntryToJson(MealplanEntry instance) =>
@@ -38,6 +39,7 @@ Map<String, dynamic> _$MealplanEntryToJson(MealplanEntry instance) =>
       'recipeId': instance.recipeId,
       'recipeScale': instance.recipeScale,
       'endDate': instance.endDate,
+      'position': instance.position,
     };
 
 MealplanEntryCreate _$MealplanEntryCreateFromJson(Map<String, dynamic> json) =>
@@ -48,6 +50,7 @@ MealplanEntryCreate _$MealplanEntryCreateFromJson(Map<String, dynamic> json) =>
       text: json['text'] as String?,
       recipeId: json['recipeId'] as String?,
       endDate: json['endDate'] as String?,
+      recipeScale: (json['recipeScale'] as num?)?.toDouble(),
     );
 
 Map<String, dynamic> _$MealplanEntryCreateToJson(
@@ -59,4 +62,5 @@ Map<String, dynamic> _$MealplanEntryCreateToJson(
       if (instance.text case final value?) 'text': value,
       if (instance.recipeId case final value?) 'recipeId': value,
       if (instance.endDate case final value?) 'endDate': value,
+      if (instance.recipeScale case final value?) 'recipeScale': value,
     };

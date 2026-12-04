@@ -1521,5 +1521,15 @@
   "recipeMatchActionOnSkip": "Bij overslaan",
   "recipeMatchActionNone": "Geen",
   "recipeMatchActionsHint": "Mealie voert de gekozen actie uit telkens wanneer je een recept op het dienblad legt of overslaat. Ongedaan maken binnen 5 seconden annuleert hem.",
-  "recipeMatchActionsNoPost": "Je huishouden heeft nog geen receptactie van het type ‘{type}’."
+  "recipeMatchActionsNoPost": "Je huishouden heeft nog geen receptactie van het type ‘{type}’.",
+  "importParseAfterTitle": "Ontleed de ingrediënten van het recept na importeren",
+  "importParseAfterHint": "Opent de ingrediënten-parser direct na het importeren. AI-import slaat ingrediënten alleen op als tekst in de notitie.",
+  "selectDocument": "Document",
+  "documentTooLarge": "Het bestand is te groot (max. 10 MB).",
+  "documentUnsupported": "Dit bestandstype wordt niet ondersteund. Toegestaan: PDF, Word (DOCX), ODT, RTF, TXT, Markdown, HTML.",
+  "uploadOpenAIHintDocuments": "Je kunt ook foto's of een document van een recept uploaden (PDF, Word, ODT, tekst). Mealie leest het document direct. Beslaat het recept meerdere pagina's of bestanden, voeg er dan meerdere toe — ze worden samen door AI geanalyseerd.",
+  "mealplanReorderConflict": "Het maaltijdplan is intussen gewijzigd en opnieuw geladen. Probeer het nog eens.",
+  "mealplanReorderFailed": "Volgorde kon niet worden gewijzigd",
+  "aiEnrichNonAiImports": "Niet-AI Imports verrijken",
+  "aiEnrichNonAiImportsDescription": "Gebruikt AI om recepten die zonder recept zijn geïmporteerd te verbeteren, zoals het koppelen van ingrediënten aan stappen en het suggereren van labels"
 }

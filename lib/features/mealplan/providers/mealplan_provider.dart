@@ -1,4 +1,6 @@
+import 'dart:async' show unawaited;
 import 'dart:convert';
+import 'package:dio/dio.dart' show DioException;
 
 import 'package:collection/collection.dart' show mergeSort;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -131,8 +133,31 @@ List<MealplanEntry> weekEntriesFor(
             !startOfDay(end ?? s).isBefore(first);
       }())
         e,
-  ]..sort((a, b) =>
-      mealTypeOrder(a.entryType).compareTo(mealTypeOrder(b.entryType)));
+  ]..sort((a, b) {
+      final byDate = a.date.compareTo(b.date);
+      return byDate != 0 ? byDate : compareMealplanEntries(a, b);
+    });
+}
+
+/// Reihenfolge innerhalb eines Tages bzw. einer Woche. Mealie ≥ 3.32 liefert
+/// `position` (gespeicherte Reihenfolge, wie die Webapp sie zeigt — auch
+/// Abendessen vor Mittagessen, wenn so sortiert); ältere Server bzw. alter
+/// Cache ohne `position` → Mahlzeiten-Reihenfolge (Frühstück … Nachspeise).
+int compareMealplanEntries(MealplanEntry a, MealplanEntry b) {
+  final pa = a.position, pb = b.position;
+  if (pa != null && pb != null) {
+    final c = pa.compareTo(pb);
+    if (c != 0) return c;
+    return (int.tryParse(a.id) ?? 0).compareTo(int.tryParse(b.id) ?? 0);
+  }
+  return mealTypeOrder(a.entryType).compareTo(mealTypeOrder(b.entryType));
+}
+
+/// Mealie meldet beim Umsortieren 409: Einträge des Tages haben sich auf dem
+/// Server geändert (z. B. jemand anderes hat geplant). Der Essensplan wird
+/// dann neu geladen.
+class MealplanReorderConflict implements Exception {
+  const MealplanReorderConflict();
 }
 
 class MealplanNotifier
@@ -200,12 +225,11 @@ class MealplanNotifier
       final key = startOfDay(parsed);
       map.putIfAbsent(key, () => []).add(e);
     }
-    // Innerhalb eines Tages in Mahlzeiten-Reihenfolge (Frühstück … Nachspeise)
-    // — stabil, damit gleiche Typen ihre Reihenfolge behalten.
+    // Innerhalb eines Tages: gespeicherte Reihenfolge (Mealie ≥ 3.32), sonst
+    // Mahlzeiten-Reihenfolge (Frühstück … Nachspeise) — stabil, damit
+    // gleiche Typen ihre Reihenfolge behalten.
     for (final list in map.values) {
-      mergeSort(list,
-          compare: (a, b) =>
-              mealTypeOrder(a.entryType).compareTo(mealTypeOrder(b.entryType)));
+      mergeSort(list, compare: compareMealplanEntries);
     }
     return map;
   }
@@ -227,6 +251,8 @@ class MealplanNotifier
   // mit der Mutex-Regel `title: recipeId == nil ? note : nil`.
   /// [text]: optionale Notiz zum Eintrag — auch bei Rezepten (Issue #41).
   /// Liefert den angelegten Eintrag (Server-Echo) — z. B. für „Rückgängig".
+  /// [recipeScale]: Portionen-Faktor (Mealie ≥ 3.29, nur mit Rezept; Aufrufer
+  /// prüft die Version) — Issue #54.
   Future<MealplanEntry> addEntry({
     required String date,
     required String entryType,
@@ -234,6 +260,7 @@ class MealplanNotifier
     String? title,
     String? text,
     bool week = false,
+    double? recipeScale,
   }) async {
     final api = ref.read(apiServiceProvider);
     final hasRecipe = recipeId != null && recipeId.isNotEmpty;
@@ -245,6 +272,9 @@ class MealplanNotifier
       text: (text?.trim().isEmpty ?? true) ? null : text!.trim(),
       // Mealie ≥ 3.30: für die ganze Woche (date = Wochenbeginn).
       endDate: week ? weekEntryEndDate(date) : null,
+      recipeScale: hasRecipe && recipeScale != null && recipeScale > 0
+          ? recipeScale
+          : null,
     ));
     // Server-Echo direkt lokal einfügen statt invalidateSelf: der Provider
     // ist jetzt Cache-first — ein invalidate zeigte erst wieder den ALTEN
@@ -253,6 +283,9 @@ class MealplanNotifier
     final flat = _flatten(state.valueOrNull)..add(created);
     state = AsyncData(_groupByDay(flat));
     await _persistState();
+    // Mealie ≥ 3.32 schiebt beim Anlegen die Positionen der anderen Einträge
+    // des Tages — die stimmen lokal erst nach einem Abgleich.
+    if (created.position != null) unawaited(_refreshFromServer());
     return created;
   }
 
@@ -285,9 +318,67 @@ class MealplanNotifier
           week: week);
       state = AsyncData(_groupByDay(replaced(saved)));
       await _persistState();
+      // Mealie ≥ 3.32 vergibt am Ziel eine neue Position und nummeriert den
+      // alten Tag neu → abgleichen.
+      if (saved.position != null) unawaited(_refreshFromServer());
     } catch (e) {
       weekEntries = beforeWeek;
       if (before != null) state = AsyncData(before);
+      rethrow;
+    }
+  }
+
+  /// Mealie ≥ 3.32: [dragged] auf den Platz von [target] ziehen (gleicher Tag
+  /// bzw. gleiche Woche). Nach unten gezogen landet er hinter, nach oben vor
+  /// [target]. Optimistisch lokal, danach PUT /reorder mit der kompletten
+  /// Reihenfolge; bei Fehler alter Stand zurück. 409 → neu laden und
+  /// [MealplanReorderConflict] werfen.
+  Future<void> reorderOnto(MealplanEntry dragged, MealplanEntry target) async {
+    final before = state.valueOrNull;
+    final beforeWeek = weekEntries;
+    final List<MealplanEntry> bucket;
+    if (target.isWeekEntry) {
+      bucket = [
+        for (final e in weekEntries)
+          if (e.date == target.date) e
+      ];
+      mergeSort(bucket, compare: compareMealplanEntries);
+    } else {
+      final day = DateTime.tryParse(target.date);
+      if (day == null) return;
+      bucket = [...?before?[startOfDay(day)]];
+    }
+    final from = bucket.indexWhere((e) => e.id == dragged.id);
+    final to = bucket.indexWhere((e) => e.id == target.id);
+    if (from < 0 || to < 0 || from == to) return;
+    bucket.insert(to, bucket.removeAt(from));
+    final ids = [for (final e in bucket) int.tryParse(e.id)];
+    if (ids.contains(null)) return;
+
+    final positions = {for (var i = 0; i < bucket.length; i++) bucket[i].id: i};
+    state = AsyncData(_groupByDay([
+      for (final e in _flatten(before))
+        if (positions.containsKey(e.id))
+          MealplanEntry.fromJson({...e.toJson(), 'position': positions[e.id]})
+        else
+          e
+    ]));
+    try {
+      await ref.read(apiServiceProvider).reorderMealplanEntries([
+        {
+          'date': target.date,
+          if (target.isWeekEntry) 'endDate': target.endDate,
+          'entryIds': ids,
+        }
+      ]);
+      await _persistState();
+    } catch (e) {
+      weekEntries = beforeWeek;
+      if (before != null) state = AsyncData(before);
+      if (e is DioException && e.response?.statusCode == 409) {
+        unawaited(_refreshFromServer());
+        throw const MealplanReorderConflict();
+      }
       rethrow;
     }
   }
