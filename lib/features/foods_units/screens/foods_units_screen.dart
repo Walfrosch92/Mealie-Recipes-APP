@@ -12,6 +12,8 @@ import '../../leftovers/providers/leftover_finder_provider.dart'
     show FinderItem;
 import '../../leftovers/screens/leftover_finder_screen.dart'
     show recipeFinderFoodRoute;
+import '../../organizers/providers/organizers_provider.dart'
+    show ownHouseholdSlugProvider;
 import '../../../core/utils/mealie_locale.dart';
 import '../../../core/utils/mealie_version.dart';
 import 'package:go_router/go_router.dart';
@@ -108,6 +110,8 @@ class FoodsUnitsScreen extends ConsumerStatefulWidget {
 class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
     with SearchJumpMixin {
   String _query = '';
+  bool _onHandOnly = false;
+  final Set<String> _savingOnHand = {};
   bool _selecting = false;
   final Set<String> _selected = {};
   bool _busy = false;
@@ -172,7 +176,7 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: context.appCard,
-      builder: (_) => _MergeTargetSheet(
+      builder: (_) => _FoodUnitPickerSheet(
         title: l.mergeIntoTitle(foodUnitName(from)),
         items: _items.where((m) => m['id'] != from['id']).toList(),
       ),
@@ -189,6 +193,42 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
     } catch (e) {
       _error(l.mergeFailed, e);
     }
+  }
+
+  Future<void> _setOnHand(
+      Map<String, dynamic> item, String? householdSlug, bool onHand) async {
+    final id = item['id'] as String;
+    if (_savingOnHand.contains(id)) return;
+    final l = AppLocalizations.of(context)!;
+    setState(() => _savingOnHand.add(id));
+    try {
+      await _notifier.setFoodOnHand(id, householdSlug, onHand);
+      HapticFeedback.lightImpact();
+    } catch (e) {
+      _error(l.saveFailed, e);
+    } finally {
+      if (mounted) setState(() => _savingOnHand.remove(id));
+    }
+  }
+
+  Future<void> _addOnHand(String? householdSlug) async {
+    final l = AppLocalizations.of(context)!;
+    final food = await showModalBottomSheet<Map<String, dynamic>>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: context.appCard,
+      builder: (_) => _FoodUnitPickerSheet(
+        title: l.foodOnHand,
+        items: _items
+            .where((m) =>
+                foodOnHand(m, householdSlug) == false &&
+                !_savingOnHand.contains(m['id']))
+            .toList(),
+      ),
+    );
+    if (food != null && mounted) await _setOnHand(food, householdSlug, true);
   }
 
   Future<void> _delete(Map<String, dynamic> item) async {
@@ -393,6 +433,15 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final async = ref.watch(foodsUnitsAdminProvider(kind));
+    final isFood = kind == FoodUnitKind.food;
+    final household = isFood ? ref.watch(ownHouseholdSlugProvider) : null;
+    final householdSlug = household?.valueOrNull;
+    final showAddOnHand = _onHandOnly &&
+        !_selecting &&
+        (async.valueOrNull?.any((m) =>
+                foodOnHand(m, householdSlug) == false &&
+                !_savingOnHand.contains(m['id'])) ??
+            false);
     final recipes = ref.watch(recipesProvider).valueOrNull ?? const [];
     final labels = ref.watch(shoppingLabelsProvider).valueOrNull ??
         const <ShoppingLabel>[];
@@ -430,7 +479,7 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
         : AppBar(
             title: Text(kind.title(l)),
             actions: [
-              if (mayEdit)
+              if (mayEdit && !_onHandOnly)
                 IconButton(
                   icon: Icon(Icons.add_rounded, color: context.appFg),
                   tooltip: kind.newTitle(l),
@@ -469,6 +518,25 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
       child: Scaffold(
         backgroundColor: context.appBg,
         appBar: appBar,
+        bottomNavigationBar: showAddOnHand && mayEdit
+            ? SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    heightFactor: 1,
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        foregroundColor: Colors.black87,
+                      ),
+                      onPressed: () => _addOnHand(householdSlug),
+                      child: Text(l.add),
+                    ),
+                  ),
+                ),
+              )
+            : null,
         body: WithCookingModeFAB(
           child: SafeArea(
             top: false,
@@ -488,9 +556,16 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                       final terms = searchTerms(_query);
                       // Genaue/vorne passende Treffer zuerst („Sal“ → Salz).
                       final shown = rankBySearch(
-                          items.where((m) => _matches(m, terms)),
+                          items.where((m) =>
+                              (!_onHandOnly ||
+                                  foodOnHand(m, householdSlug) == true) &&
+                              _matches(m, terms)),
                           terms,
                           (m) => m['name'] as String? ?? '');
+                      final empty = _onHandOnly ? shown.isEmpty : items.isEmpty;
+                      final missingHousehold = _onHandOnly &&
+                          householdSlug == null &&
+                          items.any((m) => foodOnHand(m, null) == null);
                       // Sprung aus der globalen Suche (?highlight=<id>).
                       handleSearchJump(context, [
                         for (final m in shown) m['id'] as String? ?? '',
@@ -499,6 +574,26 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                         children: [
                           if (!mayEdit)
                             ReadOnlyBanner(text: l.organizeReadOnlyHint),
+                          if (isFood && !_selecting)
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                              child: SegmentedButton<bool>(
+                                showSelectedIcon: false,
+                                segments: [
+                                  ButtonSegment(
+                                      value: false, label: Text(l.all)),
+                                  ButtonSegment(
+                                      value: true, label: Text(l.toolOnHand)),
+                                ],
+                                selected: {_onHandOnly},
+                                onSelectionChanged: (value) {
+                                  if (searchScroll.hasClients) {
+                                    searchScroll.jumpTo(0);
+                                  }
+                                  setState(() => _onHandOnly = value.single);
+                                },
+                              ),
+                            ),
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                             child: AppSearchField(
@@ -507,14 +602,27 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                           ),
                           Expanded(
                             child: RefreshIndicator(
-                              onRefresh: _notifier.refresh,
-                              child: items.isEmpty
-                                  ? EmptyStateView(
-                                      icon: kind == FoodUnitKind.food
-                                          ? kAppleIcon
-                                          : kMeasuringCupIcon,
-                                      message: l.foodsUnitsEmpty)
+                              onRefresh: () async {
+                                if (isFood && householdSlug == null) {
+                                  ref.invalidate(ownHouseholdSlugProvider);
+                                }
+                                await _notifier.refresh();
+                              },
+                              child: empty
+                                  ? missingHousehold &&
+                                          (household?.isLoading ?? false)
+                                      ? const Center(
+                                          child: CircularProgressIndicator())
+                                      : EmptyStateView(
+                                          icon: kind == FoodUnitKind.food
+                                              ? kAppleIcon
+                                              : kMeasuringCupIcon,
+                                          message: missingHousehold
+                                              ? l.loadFailed
+                                              : l.foodsUnitsEmpty)
                                   : ListView.builder(
+                                      physics:
+                                          const AlwaysScrollableScrollPhysics(),
                                       controller: searchScroll,
                                       padding: const EdgeInsets.fromLTRB(
                                           16, 8, 16, 24),
@@ -522,6 +630,9 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                                       itemBuilder: (_, i) {
                                         final m = shown[i];
                                         final id = m['id'] as String? ?? '';
+                                        final onHand = isFood
+                                            ? foodOnHand(m, householdSlug)
+                                            : null;
                                         return EntranceOnce(
                                           id: 'fu-${kind.path}-$id',
                                           index: i,
@@ -551,6 +662,15 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                                                           ? () => _edit(m)
                                                           : () {}),
                                                   readOnly: !mayEdit,
+                                                  onHand: onHand,
+                                                  savingOnHand: _savingOnHand
+                                                      .contains(id),
+                                                  onChangeOnHand: mayEdit &&
+                                                          !_busy &&
+                                                          onHand != null
+                                                      ? (value) => _setOnHand(m,
+                                                          householdSlug, value)
+                                                      : null,
                                                   onMerge: () => _merge(m),
                                                   onDelete: () => _delete(m),
                                                 )),
@@ -584,6 +704,9 @@ class _FoodUnitCard extends StatelessWidget {
 
   /// Ohne Recht: kein Wischen (Zusammenführen/Löschen), kein Pfeil.
   final bool readOnly;
+  final bool? onHand;
+  final bool savingOnHand;
+  final ValueChanged<bool>? onChangeOnHand;
   final VoidCallback onTap;
   final VoidCallback onMerge;
   final VoidCallback onDelete;
@@ -596,6 +719,9 @@ class _FoodUnitCard extends StatelessWidget {
     required this.selecting,
     required this.selected,
     this.readOnly = false,
+    this.onHand,
+    required this.savingOnHand,
+    this.onChangeOnHand,
     required this.onTap,
     required this.onMerge,
     required this.onDelete,
@@ -700,8 +826,31 @@ class _FoodUnitCard extends StatelessWidget {
                     item['id'] as String? ?? '',
                     FinderItem.food(item)?.name ?? foodUnitName(item))),
               )
-            else if (!selecting && !readOnly)
+            else if (!selecting && !readOnly && onHand == null)
               Icon(Icons.chevron_right_rounded, color: context.appFgTertiary),
+            if (!selecting && onHand != null)
+              Semantics(
+                label: '${foodUnitName(item)}, ${l.foodOnHand}',
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 80),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Switch.adaptive(
+                        value: onHand!,
+                        activeTrackColor: AppTokens.accent,
+                        onChanged: savingOnHand ? null : onChangeOnHand,
+                      ),
+                      ExcludeSemantics(
+                        child: Text(l.toolOnHand,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: context.appFgSub, fontSize: 10)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -735,17 +884,16 @@ class _FoodUnitCard extends StatelessWidget {
   }
 }
 
-/// Ziel für das Zusammenführen wählen (mit Suche).
-class _MergeTargetSheet extends StatefulWidget {
+class _FoodUnitPickerSheet extends StatefulWidget {
   final String title;
   final List<Map<String, dynamic>> items;
-  const _MergeTargetSheet({required this.title, required this.items});
+  const _FoodUnitPickerSheet({required this.title, required this.items});
 
   @override
-  State<_MergeTargetSheet> createState() => _MergeTargetSheetState();
+  State<_FoodUnitPickerSheet> createState() => _FoodUnitPickerSheetState();
 }
 
-class _MergeTargetSheetState extends State<_MergeTargetSheet> {
+class _FoodUnitPickerSheetState extends State<_FoodUnitPickerSheet> {
   String _query = '';
 
   @override
