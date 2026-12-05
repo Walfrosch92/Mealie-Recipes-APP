@@ -145,6 +145,59 @@ double stepQuantity(double q, int direction, int den) {
   return units <= 0 ? 0 : units / den;
 }
 
+/// Gewichts-/Volumeneinheiten als Faktor zur Basis (g bzw. ml), erkannt an
+/// Kürzel oder Name; `null` für alles andere (Stück, EL, TL, Dose …).
+double? metricUnitFactor(String? abbreviation, String? name) {
+  const factors = <String, double>{
+    'g': 1, 'gram': 1, 'grams': 1, 'gramm': 1, //
+    'ml': 1, 'millilitre': 1, 'milliliter': 1, 'millilitres': 1, //
+    'milliliters': 1, 'kg': 1000, 'kilogram': 1000, 'kilograms': 1000, //
+    'kilogramm': 1000, 'l': 1000, 'litre': 1000, 'liter': 1000, //
+    'litres': 1000, 'liters': 1000,
+  };
+  return factors[(abbreviation ?? '').trim().toLowerCase()] ??
+      factors[(name ?? '').trim().toLowerCase()];
+}
+
+/// Übliche Packungs- und Messgrößen in g/ml: + springt zur nächsten,
+/// − zur vorigen (125 g → 150 → 200 → 250 statt 126). Über 1 kg/l in
+/// 250er-, ab 2 kg/l in 500er-, ab 5 kg/l in 1000er-Schritten.
+const _metricSteps = <double>[
+  5, 10, 15, 20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 600, //
+  750, 1000,
+];
+
+double _metricStepAbove(double base) {
+  for (final v in _metricSteps) {
+    if (v > base + 1e-6) return v;
+  }
+  final step =
+      base < 2000 - 1e-6 ? 250.0 : (base < 5000 - 1e-6 ? 500.0 : 1000.0);
+  return ((base + 1e-6) / step).floor() * step + step;
+}
+
+double _metricStepBelow(double base) {
+  if (base > 1000 + 1e-6) {
+    final step =
+        base <= 2000 + 1e-6 ? 250.0 : (base <= 5000 + 1e-6 ? 500.0 : 1000.0);
+    final below = ((base - 1e-6) / step).floor() * step;
+    return below < 1000 ? 1000 : below;
+  }
+  for (final v in _metricSteps.reversed) {
+    if (v < base - 1e-6) return v;
+  }
+  return 0;
+}
+
+/// Ein Schritt +/- für Gewichte/Volumen über die Packungsgrößen-Leiter.
+/// [factor] von [metricUnitFactor] (1 für g/ml, 1000 für kg/l). Ergebnis in
+/// der Einheit der Zeile, nie negativ; unter der kleinsten Größe → 0.
+double stepMetricQuantity(double q, int direction, double factor) {
+  final base = q * factor;
+  final next = direction > 0 ? _metricStepAbove(base) : _metricStepBelow(base);
+  return snapQuantity(next / factor);
+}
+
 /// Text-Brüche („1/16") brauchen ein Leerzeichen nach der ganzen Zahl
 /// („1 1/16"), Glyphen nicht („1½").
 String _joiner(String glyph) => glyph.contains('/') ? ' ' : '';

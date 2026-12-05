@@ -1537,6 +1537,14 @@ class _ItemRowState extends State<_ItemRow> {
     final stepperLabel = unitInStepper
         ? '${_fmtStepQty(shownQty)} $unitLabel'
         : _fmtStepQty(shownQty);
+    // g/ml/kg/l im Exakt-Modus: +/- über übliche Packungsgrößen statt ±1 g.
+    final metric = (exact && hasUnit)
+        ? metricUnitFactor(abbreviation, item.unit?.name)
+        : null;
+    double step(int direction) => metric != null
+        ? stepMetricQuantity(shownQty, direction, metric)
+        : stepQuantity(
+            shownQty, direction, (!exact && hasUnit) ? 1 : _stepDen);
 
     final l = AppLocalizations.of(context)!;
     return SwipeContextMenu(
@@ -1583,8 +1591,7 @@ class _ItemRowState extends State<_ItemRow> {
                   if (shownQty > 0) {
                     // Bruchmengen zählen in ihrem Bruch (⅛ → 0 statt einen
                     // ganzen Schritt); ganze Zahlen wie bisher, unter 1 → 0.
-                    final newQty = stepQuantity(
-                        shownQty, -1, (!exact && hasUnit) ? 1 : _stepDen);
+                    final newQty = step(-1);
                     setState(() => _qty = newQty);
                     widget.onQuantityChange(item, newQty,
                         clearUnit: !exact && hasUnit);
@@ -1608,8 +1615,7 @@ class _ItemRowState extends State<_ItemRow> {
                 icon: Icons.add_rounded,
                 onTap: () {
                   // ⅛ + → ¼ (2/8) statt 1⅛ — Schritt im Bruch der Zeile.
-                  final newQty = stepQuantity(
-                      shownQty, 1, (!exact && hasUnit) ? 1 : _stepDen);
+                  final newQty = step(1);
                   setState(() => _qty = newQty);
                   widget.onQuantityChange(item, newQty,
                       clearUnit: !exact && hasUnit);
@@ -1822,8 +1828,12 @@ class _EditItemSheetState extends ConsumerState<_EditItemSheet> {
   void _stepQty(double delta) {
     final current = _effectiveQty();
     if (_exact) _stepDen = stepDenominatorFor(current, _stepDen);
-    final next =
-        stepQuantity(current, delta > 0 ? 1 : -1, _exact ? _stepDen : 1);
+    final unit = widget.item.unitCarriesName ? null : widget.item.unit;
+    final metric =
+        _exact ? metricUnitFactor(unit?.abbreviation, unit?.name) : null;
+    final next = metric != null
+        ? stepMetricQuantity(current, delta > 0 ? 1 : -1, metric)
+        : stepQuantity(current, delta > 0 ? 1 : -1, _exact ? _stepDen : 1);
     if (next <= 0) return; // im Bearbeiten nicht unter den kleinsten Schritt
     setState(() {
       _qty = next;
