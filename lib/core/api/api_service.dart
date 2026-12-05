@@ -1164,6 +1164,11 @@ class ApiService {
         .toList();
   }
 
+  Future<Map<String, dynamic>> fetchFood(String id) async {
+    final resp = await _dio.get(_path('/api/foods/$id'));
+    return Map<String, dynamic>.from(resp.data as Map);
+  }
+
   // Legt ein Food/Unit an und gibt das erstellte Objekt (mit id) zurück. Wird
   // beim „Zutaten neu parsen" gebraucht: Mealie verlangt im Rezept-Update für
   // food/unit ein Objekt MIT gültiger id — ein reines {name} wird mit HTTP 422
