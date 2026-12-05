@@ -1526,9 +1526,17 @@ class _ItemRowState extends State<_ItemRow> {
     final unitLabel = (abbreviation?.isNotEmpty ?? false)
         ? abbreviation!
         : pluralize(item.unit?.name ?? '', item.unit?.pluralName, usePlural);
-    final title = (exact && hasUnit)
+    // Exakt AN mit Einheiten-Kürzel: Menge und Einheit stehen zusammen im
+    // Stepper („125 g"), damit die Zahl nicht wie eine Stückzahl wirkt. Ohne
+    // Kürzel (z. B. „Dose") bleibt die Einheit wie bisher vor dem Namen.
+    final unitInStepper =
+        exact && hasUnit && (abbreviation?.isNotEmpty ?? false);
+    final title = (exact && hasUnit && !unitInStepper)
         ? '$unitLabel ${item.displayNamePlural(usePlural)}'
         : item.displayNamePlural(usePlural);
+    final stepperLabel = unitInStepper
+        ? '${_fmtStepQty(shownQty)} $unitLabel'
+        : _fmtStepQty(shownQty);
 
     final l = AppLocalizations.of(context)!;
     return SwipeContextMenu(
@@ -1584,12 +1592,13 @@ class _ItemRowState extends State<_ItemRow> {
                 },
               ),
               SizedBox(
-                width: 28,
+                // Breiter, wenn die Einheit mit drinsteht („125 g").
+                width: unitInStepper ? 52 : 28,
                 // FittedBox: große exakte Mengen („200") und Dezimalen
                 // („0.5") passend einschrumpfen statt zu clippen.
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(_fmtStepQty(shownQty),
+                  child: Text(stepperLabel,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 14, color: context.appFg)),
                 ),
