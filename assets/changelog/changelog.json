@@ -13,7 +13,7 @@
       "icon": "food",
       "title": "Foods & tools on hand",
       "items": [
-        "Foods and Tools now show everything your household has on hand in its own section at the top, which you can collapse. Everything else follows below, and the search looks through both.",
+        "Foods and Tools now group everything into \"On hand\" and the rest, shown as coloured bars like the shopping list categories. Tap a bar to collapse it, or press and hold to drag \"On hand\" above or below the rest. The search looks through both.",
         "Each food now has an \"On hand\" switch right in the list, just like tools, so you no longer need to open the edit sheet. Changes made in the web app and other households' settings are kept.",
         "The \"On hand\" switch for tools is only shown if you are allowed to organize, as newer Mealie versions require."
       ]

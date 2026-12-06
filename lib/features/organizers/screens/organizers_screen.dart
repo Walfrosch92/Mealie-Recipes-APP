@@ -8,7 +8,6 @@ import '../../../core/utils/mealie_version.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/models/organizer_item.dart';
 import '../../../core/models/recipe_detail.dart';
@@ -24,7 +23,7 @@ import '../../recipes/providers/recipes_provider.dart';
 import '../providers/organizers_provider.dart';
 import '../../../shared/widgets/search_jump.dart';
 import '../../../shared/widgets/empty_state_view.dart';
-import '../../../shared/widgets/collapsible_section_header.dart';
+import '../../../shared/widgets/category_header_chip.dart';
 
 // ---------------------------------------------------------------------------
 // Verwaltung von Kategorien / Schlagworten / Utensilien (Home-Kacheln).
@@ -250,29 +249,18 @@ class _OrganizersScreenState extends ConsumerState<OrganizersScreen>
     }
   }
 
-  /// Utensilien: Abschnitt „Vorhanden“ eingeklappt (gemerkt).
-  bool _onHandCollapsed = false;
-  static const _kOnHandCollapsedKey = 'tools_on_hand_collapsed';
+  /// Utensilien: Reihenfolge/Einklappen der Abschnitte „Vorhanden“ und
+  /// „Weitere“ (gemerkt).
+  final _sections = OnHandSectionState('tools');
 
   @override
   void initState() {
     super.initState();
     if (kind == OrganizerKind.tool) {
-      SharedPreferences.getInstance().then((p) {
-        final v = p.getBool(_kOnHandCollapsedKey) ?? false;
-        if (mounted && v != _onHandCollapsed) {
-          setState(() => _onHandCollapsed = v);
-        }
-      }).catchError((_) {});
+      _sections.load().then((_) {
+        if (mounted) setState(() {});
+      });
     }
-  }
-
-  void _toggleOnHandCollapsed() {
-    setState(() => _onHandCollapsed = !_onHandCollapsed);
-    final v = _onHandCollapsed;
-    SharedPreferences.getInstance()
-        .then((p) => p.setBool(_kOnHandCollapsedKey, v))
-        .catchError((_) => false);
   }
 
   Future<void> _setOnHand(OrganizerItem item, String slug, bool v) async {
@@ -334,25 +322,20 @@ class _OrganizersScreenState extends ConsumerState<OrganizersScreen>
                           terms.every(normalizeForSearch(i.name).contains)),
                       terms,
                       (i) => i.name);
-              // Utensilien: vorhandene oben in einem einklappbaren Abschnitt,
-              // der Rest darunter (wie bei den Lebensmitteln). Die Suche
-              // filtert beide Abschnitte (eingeklappt klappt sie auf).
+              // Utensilien: Abschnitte „Vorhanden“ und „Weitere“ als farbige
+              // Balken wie die Einkaufskategorien — einklappbar, per langem
+              // Drücken in der Reihenfolge tauschbar. Die Suche filtert beide
+              // Abschnitte und zeigt Treffer auch in eingeklappten.
               bool isOnHand(OrganizerItem i) =>
                   householdSlug != null &&
                   i.householdsWithTool.contains(householdSlug);
               final onHandShown = shown.where(isOnHand).toList(growable: false);
-              final grouped = onHandShown.isNotEmpty;
-              final rest =
-                  grouped ? shown.where((i) => !isOnHand(i)).toList() : shown;
-              final onHandOpen = !_onHandCollapsed || terms.isNotEmpty;
-              // Zeilen: OrganizerItem = Eintrag, bool = Abschnittskopf
-              // (true = „Vorhanden“, false = „Weitere“).
-              final rows = <Object>[
-                if (grouped) true,
-                if (grouped && onHandOpen) ...onHandShown,
-                if (grouped && rest.isNotEmpty) false,
-                ...rest,
-              ];
+              final rest = onHandShown.isEmpty
+                  ? shown
+                  : shown.where((i) => !isOnHand(i)).toList();
+              final searching = terms.isNotEmpty;
+              // Zeilen: OrganizerItem = Eintrag, OnHandSection = Balken.
+              final rows = _sections.rows(onHandShown, rest, searching);
               // Sprung aus der globalen Suche (?highlight=<id>); Köpfe als
               // Platzhalter, damit die Indizes passen.
               handleSearchJump(context, [
@@ -380,25 +363,46 @@ class _OrganizersScreenState extends ConsumerState<OrganizersScreen>
                                 OrganizerKind.tag => Icons.sell_rounded,
                               },
                               message: l.organizerEmpty)
-                          : ListView.builder(
-                              controller: searchScroll,
+                          : ReorderableListView.builder(
+                              scrollController: searchScroll,
+                              buildDefaultDragHandles: false,
                               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                               itemCount: rows.length,
+                              onReorderItem: (from, to) {
+                                if (_sections.handleReorder(rows, from, to)) {
+                                  HapticFeedback.lightImpact();
+                                  setState(() {});
+                                }
+                              },
                               itemBuilder: (_, i) {
                                 final r = rows[i];
-                                if (r is bool) {
-                                  return CollapsibleSectionHeader(
-                                    title:
-                                        r ? l.toolOnHand : l.toolsOtherSection,
-                                    count: r ? onHandShown.length : rest.length,
-                                    collapsed: r ? !onHandOpen : null,
-                                    onTap: r && terms.isEmpty
-                                        ? _toggleOnHandCollapsed
-                                        : null,
+                                if (r is OnHandSection) {
+                                  final both =
+                                      rows.whereType<OnHandSection>().length ==
+                                          2;
+                                  return CategoryHeaderChip(
+                                    key: ValueKey('org-sec-${r.name}'),
+                                    title: r == OnHandSection.onHand
+                                        ? l.toolOnHand
+                                        : l.toolsOtherSection,
+                                    count: r == OnHandSection.onHand
+                                        ? onHandShown.length
+                                        : rest.length,
+                                    color: onHandSectionColor(r),
+                                    isCollapsed:
+                                        !searching && _sections.isCollapsed(r),
+                                    onTap: searching
+                                        ? null
+                                        : () =>
+                                            setState(() => _sections.toggle(r)),
+                                    dragIndex: both ? i : null,
+                                    margin: const EdgeInsets.only(
+                                        top: 4, bottom: 12),
                                   );
                                 }
                                 final item = r as OrganizerItem;
                                 return EntranceOnce(
+                                  key: ValueKey('org-${kind.path}-${item.id}'),
                                   id: 'org-${kind.path}-${item.id}',
                                   index: i,
                                   child: Padding(

@@ -19,7 +19,6 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/api/api_service.dart';
 import '../../../core/models/recipe_detail.dart';
@@ -45,7 +44,7 @@ import '../providers/foods_units_admin_provider.dart';
 import '../widgets/food_unit_edit_sheet.dart';
 import '../../../shared/widgets/search_jump.dart';
 import '../../../shared/widgets/empty_state_view.dart';
-import '../../../shared/widgets/collapsible_section_header.dart';
+import '../../../shared/widgets/category_header_chip.dart';
 
 // ---------------------------------------------------------------------------
 // Lebensmittel / Einheiten verwalten — wie „Daten verwalten" der Mealie-
@@ -116,9 +115,9 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
   final Set<String> _selected = {};
   bool _busy = false;
 
-  /// Lebensmittel: Abschnitt „Vorhanden“ eingeklappt (gemerkt).
-  bool _onHandCollapsed = false;
-  static const _kOnHandCollapsedKey = 'foods_on_hand_collapsed';
+  /// Lebensmittel: Reihenfolge/Einklappen der Abschnitte „Vorhanden“ und
+  /// „Weitere“ (gemerkt).
+  final _sections = OnHandSectionState('foods');
 
   /// Lebensmittel, deren Vorrätig-Schalter gerade gespeichert wird.
   final Set<String> _savingOnHand = {};
@@ -127,21 +126,10 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
   void initState() {
     super.initState();
     if (kind == FoodUnitKind.food) {
-      SharedPreferences.getInstance().then((p) {
-        final v = p.getBool(_kOnHandCollapsedKey) ?? false;
-        if (mounted && v != _onHandCollapsed) {
-          setState(() => _onHandCollapsed = v);
-        }
-      }).catchError((_) {});
+      _sections.load().then((_) {
+        if (mounted) setState(() {});
+      });
     }
-  }
-
-  void _toggleOnHandCollapsed() {
-    setState(() => _onHandCollapsed = !_onHandCollapsed);
-    final v = _onHandCollapsed;
-    SharedPreferences.getInstance()
-        .then((p) => p.setBool(_kOnHandCollapsedKey, v))
-        .catchError((_) => false);
   }
 
   Future<void> _setOnHand(
@@ -543,31 +531,26 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                           items.where((m) => _matches(m, terms)),
                           terms,
                           (m) => m['name'] as String? ?? '');
-                      // Lebensmittel: vorrätige oben in einem einklappbaren
-                      // Abschnitt, der Rest darunter. Die Suche filtert
-                      // beide Abschnitte (eingeklappt klappt sie auf).
+                      // Lebensmittel: Abschnitte „Vorhanden“ und „Weitere“
+                      // als farbige Balken wie die Einkaufskategorien —
+                      // einklappbar, per langem Drücken in der Reihenfolge
+                      // tauschbar. Die Suche filtert beide Abschnitte und
+                      // zeigt Treffer auch in eingeklappten.
                       final onHandShown = isFood
                           ? shown
                               .where(
                                   (m) => foodOnHand(m, householdSlug) == true)
                               .toList()
                           : const <Map<String, dynamic>>[];
-                      final grouped = onHandShown.isNotEmpty;
-                      final rest = grouped
+                      final rest = onHandShown.isEmpty
                           ? shown
+                          : shown
                               .where(
                                   (m) => foodOnHand(m, householdSlug) != true)
-                              .toList()
-                          : shown;
-                      final onHandOpen =
-                          !_onHandCollapsed || terms.isNotEmpty;
-                      // Zeilen: Map = Eintrag, _FoodSection = Abschnittskopf.
-                      final rows = <Object>[
-                        if (grouped) _FoodSection.onHand,
-                        if (grouped && onHandOpen) ...onHandShown,
-                        if (grouped && rest.isNotEmpty) _FoodSection.rest,
-                        ...rest,
-                      ];
+                              .toList();
+                      final searching = terms.isNotEmpty;
+                      // Zeilen: Map = Eintrag, OnHandSection = Balken.
+                      final rows = _sections.rows(onHandShown, rest, searching);
                       // Sprung aus der globalen Suche (?highlight=<id>);
                       // Köpfe als Platzhalter, damit die Indizes passen.
                       handleSearchJump(context, [
@@ -595,30 +578,44 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                                           ? kAppleIcon
                                           : kMeasuringCupIcon,
                                       message: l.foodsUnitsEmpty)
-                                  : ListView.builder(
-                                      controller: searchScroll,
+                                  : ReorderableListView.builder(
+                                      scrollController: searchScroll,
+                                      buildDefaultDragHandles: false,
                                       padding: const EdgeInsets.fromLTRB(
                                           16, 8, 16, 24),
                                       itemCount: rows.length,
+                                      onReorderItem: (from, to) {
+                                        if (_sections.handleReorder(
+                                            rows, from, to)) {
+                                          HapticFeedback.lightImpact();
+                                          setState(() {});
+                                        }
+                                      },
                                       itemBuilder: (_, i) {
                                         final r = rows[i];
-                                        if (r is _FoodSection) {
-                                          final onHandHead =
-                                              r == _FoodSection.onHand;
-                                          return CollapsibleSectionHeader(
-                                            title: onHandHead
+                                        if (r is OnHandSection) {
+                                          final both = rows
+                                                  .whereType<OnHandSection>()
+                                                  .length ==
+                                              2;
+                                          return CategoryHeaderChip(
+                                            key: ValueKey('fu-sec-${r.name}'),
+                                            title: r == OnHandSection.onHand
                                                 ? l.toolOnHand
                                                 : l.foodsOtherSection,
-                                            count: onHandHead
+                                            count: r == OnHandSection.onHand
                                                 ? onHandShown.length
                                                 : rest.length,
-                                            collapsed: onHandHead
-                                                ? !onHandOpen
-                                                : null,
-                                            onTap: onHandHead &&
-                                                    terms.isEmpty
-                                                ? _toggleOnHandCollapsed
-                                                : null,
+                                            color: onHandSectionColor(r),
+                                            isCollapsed: !searching &&
+                                                _sections.isCollapsed(r),
+                                            onTap: searching
+                                                ? null
+                                                : () => setState(
+                                                    () => _sections.toggle(r)),
+                                            dragIndex: both ? i : null,
+                                            margin: const EdgeInsets.only(
+                                                top: 4, bottom: 12),
                                           );
                                         }
                                         final m = r as Map<String, dynamic>;
@@ -627,6 +624,7 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                                             ? foodOnHand(m, householdSlug)
                                             : null;
                                         return EntranceOnce(
+                                          key: ValueKey('fu-${kind.path}-$id'),
                                           id: 'fu-${kind.path}-$id',
                                           index: i,
                                           child: Padding(
@@ -882,8 +880,6 @@ class _FoodUnitCard extends StatelessWidget {
     ));
   }
 }
-
-enum _FoodSection { onHand, rest }
 
 /// Ziel für das Zusammenführen wählen (mit Suche).
 class _MergeTargetSheet extends StatefulWidget {
