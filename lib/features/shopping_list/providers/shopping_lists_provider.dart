@@ -87,8 +87,51 @@ final activeShoppingListNameProvider = Provider<String?>((ref) {
   return null;
 });
 
+/// Schlüssel in den Mealie-`extras` einer Einkaufsliste, dessen Wert die App
+/// als Hinweis über den Artikeln zeigt (Issue #56). Mealie selbst zeigt
+/// Listen-extras nirgends an; gesetzt wird der Wert von Automatisierungen
+/// über die API. Die App liest ihn nur, sie schreibt ihn nie.
+const kShoppingListNoteKey = 'note';
+
+/// Hinweistext einer Liste aus `extras[note]`, `null` wenn leer/fehlend.
+String? shoppingListNote(Map<String, dynamic> list) {
+  final extras = list['extras'];
+  if (extras is! Map) return null;
+  final v = extras[kShoppingListNoteKey];
+  if (v == null) return null;
+  final text = v.toString().trim();
+  return text.isEmpty ? null : text;
+}
+
+/// Hinweis der aktiven Liste (cache-first über [shoppingListsProvider],
+/// also auch offline der zuletzt bekannte Stand).
+final activeShoppingListNoteProvider = Provider<String?>((ref) {
+  final id = ref.watch(
+      settingsProvider.select((a) => a.valueOrNull?.shoppingListId ?? ''));
+  if (id.isEmpty) return null;
+  for (final m in ref.watch(shoppingListsProvider).valueOrNull ?? const []) {
+    if (m['id'] == id) return shoppingListNote(m);
+  }
+  return null;
+});
+
 class ShoppingListsNotifier extends AsyncNotifier<List<Map<String, dynamic>>> {
   static const _key = 'shopping_lists';
+
+  DateTime? _lastQuietRefresh;
+
+  /// Stiller Abgleich der Listenübersicht nach dem Laden der Artikel, damit
+  /// der Listen-Hinweis (extras) aktuell bleibt. Höchstens alle 10 s, weil
+  /// die Artikel nach jeder Änderung neu geladen werden.
+  Future<void> refreshQuietly() async {
+    final now = DateTime.now();
+    final last = _lastQuietRefresh;
+    if (last != null && now.difference(last) < const Duration(seconds: 10)) {
+      return;
+    }
+    _lastQuietRefresh = now;
+    await refresh();
+  }
 
   @override
   Future<List<Map<String, dynamic>>> build() async {

@@ -19,6 +19,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/api/api_service.dart';
 import '../../../core/models/recipe_detail.dart';
@@ -33,6 +34,8 @@ import '../../../shared/widgets/apple_icon.dart';
 import '../../../shared/widgets/read_only_banner.dart';
 import '../../../core/providers/permissions_provider.dart';
 import '../../cooking_mode/widgets/cooking_mode_fab.dart';
+import '../../organizers/providers/organizers_provider.dart'
+    show ownHouseholdSlugProvider;
 import '../../recipes/providers/recipes_provider.dart';
 import '../../shopping_list/providers/shopping_list_provider.dart'
     show shoppingLabelsProvider;
@@ -42,6 +45,7 @@ import '../providers/foods_units_admin_provider.dart';
 import '../widgets/food_unit_edit_sheet.dart';
 import '../../../shared/widgets/search_jump.dart';
 import '../../../shared/widgets/empty_state_view.dart';
+import '../../../shared/widgets/collapsible_section_header.dart';
 
 // ---------------------------------------------------------------------------
 // Lebensmittel / Einheiten verwalten — wie „Daten verwalten" der Mealie-
@@ -111,6 +115,50 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
   bool _selecting = false;
   final Set<String> _selected = {};
   bool _busy = false;
+
+  /// Lebensmittel: Abschnitt „Vorhanden“ eingeklappt (gemerkt).
+  bool _onHandCollapsed = false;
+  static const _kOnHandCollapsedKey = 'foods_on_hand_collapsed';
+
+  /// Lebensmittel, deren Vorrätig-Schalter gerade gespeichert wird.
+  final Set<String> _savingOnHand = {};
+
+  @override
+  void initState() {
+    super.initState();
+    if (kind == FoodUnitKind.food) {
+      SharedPreferences.getInstance().then((p) {
+        final v = p.getBool(_kOnHandCollapsedKey) ?? false;
+        if (mounted && v != _onHandCollapsed) {
+          setState(() => _onHandCollapsed = v);
+        }
+      }).catchError((_) {});
+    }
+  }
+
+  void _toggleOnHandCollapsed() {
+    setState(() => _onHandCollapsed = !_onHandCollapsed);
+    final v = _onHandCollapsed;
+    SharedPreferences.getInstance()
+        .then((p) => p.setBool(_kOnHandCollapsedKey, v))
+        .catchError((_) => false);
+  }
+
+  Future<void> _setOnHand(
+      Map<String, dynamic> item, String? householdSlug, bool onHand) async {
+    final id = item['id'] as String? ?? '';
+    if (id.isEmpty || _savingOnHand.contains(id)) return;
+    final l = AppLocalizations.of(context)!;
+    setState(() => _savingOnHand.add(id));
+    try {
+      await _notifier.setFoodOnHand(id, householdSlug, onHand);
+      HapticFeedback.lightImpact();
+    } catch (e) {
+      _error(l.saveFailed, e);
+    } finally {
+      if (mounted) setState(() => _savingOnHand.remove(id));
+    }
+  }
 
   FoodUnitKind get kind => widget.kind;
   FoodsUnitsAdminNotifier get _notifier =>
@@ -393,6 +441,10 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final async = ref.watch(foodsUnitsAdminProvider(kind));
+    final isFood = kind == FoodUnitKind.food;
+    // Eigener Haushalt für „Vorhanden“ (cache-first, auch offline bekannt).
+    final householdSlug =
+        isFood ? ref.watch(ownHouseholdSlugProvider).valueOrNull : null;
     final recipes = ref.watch(recipesProvider).valueOrNull ?? const [];
     final labels = ref.watch(shoppingLabelsProvider).valueOrNull ??
         const <ShoppingLabel>[];
@@ -491,9 +543,38 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                           items.where((m) => _matches(m, terms)),
                           terms,
                           (m) => m['name'] as String? ?? '');
-                      // Sprung aus der globalen Suche (?highlight=<id>).
+                      // Lebensmittel: vorrätige oben in einem einklappbaren
+                      // Abschnitt, der Rest darunter. Die Suche filtert
+                      // beide Abschnitte (eingeklappt klappt sie auf).
+                      final onHandShown = isFood
+                          ? shown
+                              .where(
+                                  (m) => foodOnHand(m, householdSlug) == true)
+                              .toList()
+                          : const <Map<String, dynamic>>[];
+                      final grouped = onHandShown.isNotEmpty;
+                      final rest = grouped
+                          ? shown
+                              .where(
+                                  (m) => foodOnHand(m, householdSlug) != true)
+                              .toList()
+                          : shown;
+                      final onHandOpen =
+                          !_onHandCollapsed || terms.isNotEmpty;
+                      // Zeilen: Map = Eintrag, _FoodSection = Abschnittskopf.
+                      final rows = <Object>[
+                        if (grouped) _FoodSection.onHand,
+                        if (grouped && onHandOpen) ...onHandShown,
+                        if (grouped && rest.isNotEmpty) _FoodSection.rest,
+                        ...rest,
+                      ];
+                      // Sprung aus der globalen Suche (?highlight=<id>);
+                      // Köpfe als Platzhalter, damit die Indizes passen.
                       handleSearchJump(context, [
-                        for (final m in shown) m['id'] as String? ?? '',
+                        for (final r in rows)
+                          r is Map<String, dynamic>
+                              ? r['id'] as String? ?? ''
+                              : '',
                       ]);
                       return Column(
                         children: [
@@ -518,10 +599,33 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                                       controller: searchScroll,
                                       padding: const EdgeInsets.fromLTRB(
                                           16, 8, 16, 24),
-                                      itemCount: shown.length,
+                                      itemCount: rows.length,
                                       itemBuilder: (_, i) {
-                                        final m = shown[i];
+                                        final r = rows[i];
+                                        if (r is _FoodSection) {
+                                          final onHandHead =
+                                              r == _FoodSection.onHand;
+                                          return CollapsibleSectionHeader(
+                                            title: onHandHead
+                                                ? l.toolOnHand
+                                                : l.foodsOtherSection,
+                                            count: onHandHead
+                                                ? onHandShown.length
+                                                : rest.length,
+                                            collapsed: onHandHead
+                                                ? !onHandOpen
+                                                : null,
+                                            onTap: onHandHead &&
+                                                    terms.isEmpty
+                                                ? _toggleOnHandCollapsed
+                                                : null,
+                                          );
+                                        }
+                                        final m = r as Map<String, dynamic>;
                                         final id = m['id'] as String? ?? '';
+                                        final onHand = isFood
+                                            ? foodOnHand(m, householdSlug)
+                                            : null;
                                         return EntranceOnce(
                                           id: 'fu-${kind.path}-$id',
                                           index: i,
@@ -551,6 +655,16 @@ class _FoodsUnitsScreenState extends ConsumerState<FoodsUnitsScreen>
                                                           ? () => _edit(m)
                                                           : () {}),
                                                   readOnly: !mayEdit,
+                                                  onHand: onHand,
+                                                  savingOnHand: _savingOnHand
+                                                      .contains(id),
+                                                  onChangeOnHand: mayEdit &&
+                                                          !_busy &&
+                                                          !_selecting &&
+                                                          onHand != null
+                                                      ? (v) => _setOnHand(
+                                                          m, householdSlug, v)
+                                                      : null,
                                                   onMerge: () => _merge(m),
                                                   onDelete: () => _delete(m),
                                                 )),
@@ -584,6 +698,13 @@ class _FoodUnitCard extends StatelessWidget {
 
   /// Ohne Recht: kein Wischen (Zusammenführen/Löschen), kein Pfeil.
   final bool readOnly;
+
+  /// Lebensmittel: vorrätig im eigenen Haushalt (`null` = unbekannt/Einheit).
+  final bool? onHand;
+  final bool savingOnHand;
+
+  /// `null` = kein Schalter (kein Recht, Auswahlmodus, Haushalt unbekannt).
+  final ValueChanged<bool>? onChangeOnHand;
   final VoidCallback onTap;
   final VoidCallback onMerge;
   final VoidCallback onDelete;
@@ -596,6 +717,9 @@ class _FoodUnitCard extends StatelessWidget {
     required this.selecting,
     required this.selected,
     this.readOnly = false,
+    this.onHand,
+    this.savingOnHand = false,
+    this.onChangeOnHand,
     required this.onTap,
     required this.onMerge,
     required this.onDelete,
@@ -700,8 +824,32 @@ class _FoodUnitCard extends StatelessWidget {
                     item['id'] as String? ?? '',
                     FinderItem.food(item)?.name ?? foodUnitName(item))),
               )
-            else if (!selecting && !readOnly)
+            else if (!selecting && !readOnly && onChangeOnHand == null)
               Icon(Icons.chevron_right_rounded, color: context.appFgTertiary),
+            // Schalter „Vorhanden“ direkt in der Zeile — kein Umweg über das
+            // Bearbeiten-Sheet.
+            // Gleiche Optik wie bei den Utensilien.
+            if (onChangeOnHand != null) ...[
+              const SizedBox(width: 8),
+              Semantics(
+                label: '${foodUnitName(item)}, ${l.toolOnHand}',
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Switch.adaptive(
+                      value: onHand ?? false,
+                      activeTrackColor: AppTokens.accent,
+                      onChanged: savingOnHand ? null : onChangeOnHand,
+                    ),
+                    ExcludeSemantics(
+                      child: Text(l.toolOnHand,
+                          style: TextStyle(
+                              color: context.appFgTertiary, fontSize: 10)),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -734,6 +882,8 @@ class _FoodUnitCard extends StatelessWidget {
     ));
   }
 }
+
+enum _FoodSection { onHand, rest }
 
 /// Ziel für das Zusammenführen wählen (mit Suche).
 class _MergeTargetSheet extends StatefulWidget {

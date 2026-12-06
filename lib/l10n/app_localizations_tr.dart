@@ -1430,6 +1430,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get toolsTitle => 'Araçlar';
 
   @override
+  String get toolsOtherSection => 'Diğer araçlar';
+
+  @override
   String get prepareTools => 'Lütfen şu araçları hazırlayın';
 
   @override
@@ -1687,6 +1690,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Yemekler';
+
+  @override
+  String get foodsOtherSection => 'Diğer yemekler';
 
   @override
   String get unitsTitle => 'Birimler';

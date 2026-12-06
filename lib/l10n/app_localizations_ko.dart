@@ -1392,6 +1392,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toolsTitle => '도구';
 
   @override
+  String get toolsOtherSection => '기타 도구';
+
+  @override
   String get prepareTools => '다음 도구를 준비하세요';
 
   @override
@@ -1638,6 +1641,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get foodsTitle => '식품';
+
+  @override
+  String get foodsOtherSection => '기타 식품';
 
   @override
   String get unitsTitle => '단위';

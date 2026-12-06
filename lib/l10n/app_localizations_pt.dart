@@ -1433,6 +1433,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get toolsTitle => 'Ferramentas';
 
   @override
+  String get toolsOtherSection => 'Outras ferramentas';
+
+  @override
   String get prepareTools => 'Separe as seguintes ferramentas';
 
   @override
@@ -1689,6 +1692,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Alimentos';
+
+  @override
+  String get foodsOtherSection => 'Outros alimentos';
 
   @override
   String get unitsTitle => 'Unidades';

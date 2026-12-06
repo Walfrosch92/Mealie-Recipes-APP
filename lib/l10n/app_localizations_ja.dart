@@ -1392,6 +1392,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get toolsTitle => '調理器具';
 
   @override
+  String get toolsOtherSection => 'その他の調理器具';
+
+  @override
   String get prepareTools => '次の調理器具を準備してください';
 
   @override
@@ -1639,6 +1642,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get foodsTitle => '食材';
+
+  @override
+  String get foodsOtherSection => 'その他の食材';
 
   @override
   String get unitsTitle => '単位';

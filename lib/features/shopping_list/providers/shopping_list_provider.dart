@@ -379,6 +379,9 @@ class ShoppingListNotifier extends AsyncNotifier<List<ShoppingItem>> {
     }
     Future.microtask(
         () => ref.read(shoppingListsProvider.notifier).flushPendingOrder());
+    // Listen-Hinweis aus den Mealie-extras mitaktualisieren (Issue #56).
+    Future.microtask(
+        () => ref.read(shoppingListsProvider.notifier).refreshQuietly());
     final hasConflicts = pending.checks.isNotEmpty ||
         pending.quantities.isNotEmpty ||
         pending.categories.isNotEmpty ||

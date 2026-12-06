@@ -1378,6 +1378,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get toolsTitle => '用具';
 
   @override
+  String get toolsOtherSection => '其他用具';
+
+  @override
   String get prepareTools => '请准备以下用具';
 
   @override
@@ -1623,6 +1626,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get foodsTitle => '食品';
+
+  @override
+  String get foodsOtherSection => '其他食品';
 
   @override
   String get unitsTitle => '单位';
@@ -6418,6 +6424,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get toolsTitle => '工具';
 
   @override
+  String get toolsOtherSection => '其他工具';
+
+  @override
   String get prepareTools => '請準備以下工具';
 
   @override
@@ -6664,6 +6673,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get foodsTitle => '食材';
+
+  @override
+  String get foodsOtherSection => '其他食材';
 
   @override
   String get unitsTitle => '單位';

@@ -1437,6 +1437,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get toolsTitle => 'Ustensiles';
 
   @override
+  String get toolsOtherSection => 'Autres ustensiles';
+
+  @override
   String get prepareTools => 'Préparez les ustensiles suivants';
 
   @override
@@ -1695,6 +1698,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Aliments';
+
+  @override
+  String get foodsOtherSection => 'Autres aliments';
 
   @override
   String get unitsTitle => 'Unités';
@@ -5385,6 +5391,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get toolsTitle => 'Outils';
+
+  @override
+  String get toolsOtherSection => 'Autres outils';
 
   @override
   String get prepareTools => 'Préparez les outils suivants';

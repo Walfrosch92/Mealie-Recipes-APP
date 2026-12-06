@@ -1429,6 +1429,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get toolsTitle => 'Redskaber';
 
   @override
+  String get toolsOtherSection => 'Andre redskaber';
+
+  @override
   String get prepareTools => 'Find følgende redskaber frem';
 
   @override
@@ -1683,6 +1686,9 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Ingredienser';
+
+  @override
+  String get foodsOtherSection => 'Andre ingredienser';
 
   @override
   String get unitsTitle => 'Enheder';

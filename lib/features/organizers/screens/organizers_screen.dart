@@ -8,6 +8,7 @@ import '../../../core/utils/mealie_version.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/models/organizer_item.dart';
 import '../../../core/models/recipe_detail.dart';
@@ -23,6 +24,7 @@ import '../../recipes/providers/recipes_provider.dart';
 import '../providers/organizers_provider.dart';
 import '../../../shared/widgets/search_jump.dart';
 import '../../../shared/widgets/empty_state_view.dart';
+import '../../../shared/widgets/collapsible_section_header.dart';
 
 // ---------------------------------------------------------------------------
 // Verwaltung von Kategorien / Schlagworten / Utensilien (Home-Kacheln).
@@ -248,6 +250,31 @@ class _OrganizersScreenState extends ConsumerState<OrganizersScreen>
     }
   }
 
+  /// Utensilien: Abschnitt „Vorhanden“ eingeklappt (gemerkt).
+  bool _onHandCollapsed = false;
+  static const _kOnHandCollapsedKey = 'tools_on_hand_collapsed';
+
+  @override
+  void initState() {
+    super.initState();
+    if (kind == OrganizerKind.tool) {
+      SharedPreferences.getInstance().then((p) {
+        final v = p.getBool(_kOnHandCollapsedKey) ?? false;
+        if (mounted && v != _onHandCollapsed) {
+          setState(() => _onHandCollapsed = v);
+        }
+      }).catchError((_) {});
+    }
+  }
+
+  void _toggleOnHandCollapsed() {
+    setState(() => _onHandCollapsed = !_onHandCollapsed);
+    final v = _onHandCollapsed;
+    SharedPreferences.getInstance()
+        .then((p) => p.setBool(_kOnHandCollapsedKey, v))
+        .catchError((_) => false);
+  }
+
   Future<void> _setOnHand(OrganizerItem item, String slug, bool v) async {
     final l = AppLocalizations.of(context)!;
     HapticFeedback.selectionClick();
@@ -307,8 +334,30 @@ class _OrganizersScreenState extends ConsumerState<OrganizersScreen>
                           terms.every(normalizeForSearch(i.name).contains)),
                       terms,
                       (i) => i.name);
-              // Sprung aus der globalen Suche (?highlight=<id>).
-              handleSearchJump(context, [for (final o in shown) o.id]);
+              // Utensilien: vorhandene oben in einem einklappbaren Abschnitt,
+              // der Rest darunter (wie bei den Lebensmitteln). Die Suche
+              // filtert beide Abschnitte (eingeklappt klappt sie auf).
+              bool isOnHand(OrganizerItem i) =>
+                  householdSlug != null &&
+                  i.householdsWithTool.contains(householdSlug);
+              final onHandShown = shown.where(isOnHand).toList(growable: false);
+              final grouped = onHandShown.isNotEmpty;
+              final rest =
+                  grouped ? shown.where((i) => !isOnHand(i)).toList() : shown;
+              final onHandOpen = !_onHandCollapsed || terms.isNotEmpty;
+              // Zeilen: OrganizerItem = Eintrag, bool = Abschnittskopf
+              // (true = „Vorhanden“, false = „Weitere“).
+              final rows = <Object>[
+                if (grouped) true,
+                if (grouped && onHandOpen) ...onHandShown,
+                if (grouped && rest.isNotEmpty) false,
+                ...rest,
+              ];
+              // Sprung aus der globalen Suche (?highlight=<id>); Köpfe als
+              // Platzhalter, damit die Indizes passen.
+              handleSearchJump(context, [
+                for (final r in rows) r is OrganizerItem ? r.id : '',
+              ]);
               return Column(
                 children: [
                   if (!mayEdit) ReadOnlyBanner(text: l.organizeReadOnlyHint),
@@ -334,9 +383,21 @@ class _OrganizersScreenState extends ConsumerState<OrganizersScreen>
                           : ListView.builder(
                               controller: searchScroll,
                               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                              itemCount: shown.length,
+                              itemCount: rows.length,
                               itemBuilder: (_, i) {
-                                final item = shown[i];
+                                final r = rows[i];
+                                if (r is bool) {
+                                  return CollapsibleSectionHeader(
+                                    title:
+                                        r ? l.toolOnHand : l.toolsOtherSection,
+                                    count: r ? onHandShown.length : rest.length,
+                                    collapsed: r ? !onHandOpen : null,
+                                    onTap: r && terms.isEmpty
+                                        ? _toggleOnHandCollapsed
+                                        : null,
+                                  );
+                                }
+                                final item = r as OrganizerItem;
                                 return EntranceOnce(
                                   id: 'org-${kind.path}-${item.id}',
                                   index: i,
@@ -355,10 +416,11 @@ class _OrganizersScreenState extends ConsumerState<OrganizersScreen>
                                           onDelete: mayEdit
                                               ? () => _delete(item)
                                               : null,
-                                          onOnHand: householdSlug == null
-                                              ? null
-                                              : (v) => _setOnHand(
-                                                  item, householdSlug, v),
+                                          onOnHand:
+                                              householdSlug == null || !mayEdit
+                                                  ? null
+                                                  : (v) => _setOnHand(
+                                                      item, householdSlug, v),
                                         )),
                                   ),
                                 );

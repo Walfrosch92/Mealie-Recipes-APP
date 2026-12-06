@@ -2736,6 +2736,12 @@ abstract class AppLocalizations {
   /// **'Tools'**
   String get toolsTitle;
 
+  /// Tools screen: heading of the section below the collapsible "On hand" section
+  ///
+  /// In en, this message translates to:
+  /// **'Other tools'**
+  String get toolsOtherSection;
+
   /// No description provided for @prepareTools.
   ///
   /// In en, this message translates to:
@@ -3185,6 +3191,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Foods'**
   String get foodsTitle;
+
+  /// Foods screen: heading of the section below the collapsible "On hand" section
+  ///
+  /// In en, this message translates to:
+  /// **'Other foods'**
+  String get foodsOtherSection;
 
   /// No description provided for @unitsTitle.
   ///

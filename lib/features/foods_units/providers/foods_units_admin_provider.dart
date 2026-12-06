@@ -38,9 +38,28 @@ final foodsUnitsAdminProvider = AsyncNotifierProvider.family<
 String foodUnitName(Map<String, dynamic> m) =>
     (m['name'] as String?)?.trim() ?? '';
 
+/// Neuere Mealie-Versionen führen „vorrätig“ pro Haushalt
+/// (`householdsWithIngredientFood`), ältere als einfaches `onHand`.
+bool _usesHouseholdOnHand(Map<String, dynamic> food) =>
+    food.containsKey('householdsWithIngredientFood') ||
+    !food.containsKey('onHand');
+
+/// „Vorrätig“ für den eigenen Haushalt [householdSlug] (dieselbe Regel wie
+/// das Bearbeiten-Sheet). `null` = unbekannt (Haushalt noch nie ermittelt).
+bool? foodOnHand(Map<String, dynamic> food, String? householdSlug) {
+  if (!_usesHouseholdOnHand(food)) return food['onHand'] == true;
+  if (householdSlug == null) return null;
+  final households = food['householdsWithIngredientFood'] as List?;
+  return households?.contains(householdSlug) ?? false;
+}
+
 class FoodsUnitsAdminNotifier
     extends FamilyAsyncNotifier<List<Map<String, dynamic>>, FoodUnitKind> {
   String get _key => 'admin_${arg.path}';
+
+  /// Zählt lokale Änderungen: ein Hintergrund-Abruf, der VOR einer Änderung
+  /// gestartet wurde, darf deren Ergebnis nicht wieder überschreiben.
+  int _revision = 0;
 
   @override
   Future<List<Map<String, dynamic>>> build(FoodUnitKind arg) async {
@@ -49,21 +68,29 @@ class FoodsUnitsAdminNotifier
     if (cached.isNotEmpty) {
       Future(() async {
         try {
-          state = AsyncData(await _fetch(api));
+          await _reload(api);
         } catch (_) {/* Cache behalten */}
       });
       return _sorted(cached);
     }
-    return _fetch(api);
+    final items = await _fetch(api);
+    await LocalCache.saveJsonList(_key, items);
+    return items;
   }
 
   Future<List<Map<String, dynamic>>> _fetch(ApiService api) async {
     final raw = arg == FoodUnitKind.food
         ? await api.fetchFoods()
         : await api.fetchUnits();
-    final list = _sorted(raw);
-    await LocalCache.saveJsonList(_key, list);
-    return list;
+    return _sorted(raw);
+  }
+
+  Future<void> _reload(ApiService api) async {
+    final revision = _revision;
+    final items = await _fetch(api);
+    if (revision != _revision) return;
+    state = AsyncData(items);
+    await LocalCache.saveJsonList(_key, items);
   }
 
   List<Map<String, dynamic>> _sorted(List<Map<String, dynamic>> l) => [...l]
@@ -72,11 +99,12 @@ class FoodsUnitsAdminNotifier
 
   Future<void> refresh() async {
     try {
-      state = AsyncData(await _fetch(ref.read(apiServiceProvider)));
+      await _reload(ref.read(apiServiceProvider));
     } catch (_) {/* Stand behalten */}
   }
 
   Future<void> _store(List<Map<String, dynamic>> list) async {
+    _revision++;
     final sorted = _sorted(list);
     state = AsyncData(sorted);
     await LocalCache.saveJsonList(_key, sorted);
@@ -103,11 +131,41 @@ class FoodsUnitsAdminNotifier
       final updated = arg == FoodUnitKind.food
           ? await api.updateFood(data)
           : await api.updateUnit(data);
-      await _store([
-        for (final m in _current) m['id'] == id ? updated : m,
-      ]);
-      await _patchRecipes(id, updated);
+      await _replace(id, updated);
     }
+  }
+
+  /// Lebensmittel für den eigenen Haushalt als vorrätig markieren / die
+  /// Markierung entfernen. Mealie ersetzt beim PUT das ganze Objekt — daher
+  /// erst den aktuellen Server-Stand lesen, damit Änderungen aus der Webapp
+  /// und die Markierungen ANDERER Haushalte erhalten bleiben.
+  Future<void> setFoodOnHand(
+      String id, String? householdSlug, bool onHand) async {
+    final api = ref.read(apiServiceProvider);
+    final food = await api.fetchFood(id);
+    final current = foodOnHand(food, householdSlug);
+    if (current == null) throw StateError('Household is unavailable');
+    if (current == onHand) {
+      await _replace(id, food);
+      return;
+    }
+    if (_usesHouseholdOnHand(food)) {
+      food['householdsWithIngredientFood'] = [
+        for (final slug in food['householdsWithIngredientFood'] as List? ?? [])
+          if (slug != householdSlug) slug,
+        if (onHand) householdSlug,
+      ];
+    } else {
+      food['onHand'] = onHand;
+    }
+    await _replace(id, await api.updateFood(food));
+  }
+
+  Future<void> _replace(String id, Map<String, dynamic> updated) async {
+    await _store([
+      for (final m in _current) m['id'] == id ? updated : m,
+    ]);
+    await _patchRecipes(id, updated);
   }
 
   /// Gecachte Rezepte auf den neuen Stand bringen (siehe

@@ -439,6 +439,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
     final labels = labelsAsync.valueOrNull ?? [];
     final isOffline = ref.watch(shoppingOfflineProvider);
     final cacheMissing = ref.watch(shoppingCacheMissingProvider);
+    final listNote = ref.watch(activeShoppingListNoteProvider);
     // Kataloge für die Autovervollständigung (cache-first, offline-fähig).
     // Foods im Eingabefeld, Einheiten im aufklappbaren Detail-Feld.
     final foodOptions =
@@ -612,6 +613,8 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                         onChanged: (_) => setState(() {}),
                       ),
                     ),
+                  // Hinweis aus den Mealie-extras der Liste (Issue #56).
+                  if (listNote != null) _ListNoteBanner(text: listNote),
                   // Item list
                   Expanded(
                     child: items.isEmpty
@@ -1018,6 +1021,50 @@ class _ShoppingItemList extends StatelessWidget {
         for (int i = 0; i < sortedKeys.length; i++)
           buildSection(sortedKeys[i], i),
       ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Hinweis der Liste aus Mealies `extras["note"]` (Issue #56): nur lesen, von
+// Automatisierungen per API gesetzt. Bricht um statt abzuschneiden, kein
+// Haken/Stepper — anders als die bisherige Notlösung als Fake-Artikel.
+// ---------------------------------------------------------------------------
+class _ListNoteBanner extends StatelessWidget {
+  final String text;
+  const _ListNoteBanner({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final inset = LargeScreen.inset(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16 + inset, 4, 16 + inset, 8),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: AppTokens.accent.withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(AppTokens.rSm),
+          border: Border.all(color: AppTokens.accent.withValues(alpha: 0.25)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.only(top: 1),
+              child: Icon(Icons.info_outline_rounded,
+                  size: 18, color: AppTokens.accentDeep),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(text,
+                  softWrap: true,
+                  style: TextStyle(
+                      fontSize: 14, height: 1.35, color: context.appFg)),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -1526,9 +1573,25 @@ class _ItemRowState extends State<_ItemRow> {
     final unitLabel = (abbreviation?.isNotEmpty ?? false)
         ? abbreviation!
         : pluralize(item.unit?.name ?? '', item.unit?.pluralName, usePlural);
-    final title = (exact && hasUnit)
+    // Exakt AN mit Einheiten-Kürzel: Menge und Einheit stehen zusammen im
+    // Stepper („125 g"), damit die Zahl nicht wie eine Stückzahl wirkt. Ohne
+    // Kürzel (z. B. „Dose") bleibt die Einheit wie bisher vor dem Namen.
+    final unitInStepper =
+        exact && hasUnit && (abbreviation?.isNotEmpty ?? false);
+    final title = (exact && hasUnit && !unitInStepper)
         ? '$unitLabel ${item.displayNamePlural(usePlural)}'
         : item.displayNamePlural(usePlural);
+    final stepperLabel = unitInStepper
+        ? '${_fmtStepQty(shownQty)} $unitLabel'
+        : _fmtStepQty(shownQty);
+    // g/ml/kg/l im Exakt-Modus: +/- über übliche Packungsgrößen statt ±1 g.
+    final metric = (exact && hasUnit)
+        ? metricUnitFactor(abbreviation, item.unit?.name)
+        : null;
+    double step(int direction) => metric != null
+        ? stepMetricQuantity(shownQty, direction, metric)
+        : stepQuantity(
+            shownQty, direction, (!exact && hasUnit) ? 1 : _stepDen);
 
     final l = AppLocalizations.of(context)!;
     return SwipeContextMenu(
@@ -1575,8 +1638,7 @@ class _ItemRowState extends State<_ItemRow> {
                   if (shownQty > 0) {
                     // Bruchmengen zählen in ihrem Bruch (⅛ → 0 statt einen
                     // ganzen Schritt); ganze Zahlen wie bisher, unter 1 → 0.
-                    final newQty = stepQuantity(
-                        shownQty, -1, (!exact && hasUnit) ? 1 : _stepDen);
+                    final newQty = step(-1);
                     setState(() => _qty = newQty);
                     widget.onQuantityChange(item, newQty,
                         clearUnit: !exact && hasUnit);
@@ -1584,12 +1646,13 @@ class _ItemRowState extends State<_ItemRow> {
                 },
               ),
               SizedBox(
-                width: 28,
+                // Breiter, wenn die Einheit mit drinsteht („125 g").
+                width: unitInStepper ? 52 : 28,
                 // FittedBox: große exakte Mengen („200") und Dezimalen
                 // („0.5") passend einschrumpfen statt zu clippen.
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(_fmtStepQty(shownQty),
+                  child: Text(stepperLabel,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 14, color: context.appFg)),
                 ),
@@ -1599,8 +1662,7 @@ class _ItemRowState extends State<_ItemRow> {
                 icon: Icons.add_rounded,
                 onTap: () {
                   // ⅛ + → ¼ (2/8) statt 1⅛ — Schritt im Bruch der Zeile.
-                  final newQty = stepQuantity(
-                      shownQty, 1, (!exact && hasUnit) ? 1 : _stepDen);
+                  final newQty = step(1);
                   setState(() => _qty = newQty);
                   widget.onQuantityChange(item, newQty,
                       clearUnit: !exact && hasUnit);
@@ -1813,8 +1875,12 @@ class _EditItemSheetState extends ConsumerState<_EditItemSheet> {
   void _stepQty(double delta) {
     final current = _effectiveQty();
     if (_exact) _stepDen = stepDenominatorFor(current, _stepDen);
-    final next =
-        stepQuantity(current, delta > 0 ? 1 : -1, _exact ? _stepDen : 1);
+    final unit = widget.item.unitCarriesName ? null : widget.item.unit;
+    final metric =
+        _exact ? metricUnitFactor(unit?.abbreviation, unit?.name) : null;
+    final next = metric != null
+        ? stepMetricQuantity(current, delta > 0 ? 1 : -1, metric)
+        : stepQuantity(current, delta > 0 ? 1 : -1, _exact ? _stepDen : 1);
     if (next <= 0) return; // im Bearbeiten nicht unter den kleinsten Schritt
     setState(() {
       _qty = next;

@@ -1,56 +1,21 @@
 {
   "sections": [
     {
-      "icon": "mealplan",
-      "title": "Meal plan servings & order",
-      "items": [
-        "Adding a recipe to the meal plan now keeps the servings you picked in the recipe (e.g. 8 instead of 4) – the recipe itself stays unchanged and you can still adjust the servings in the meal plan. Requires Mealie 3.29 or newer.",
-        "With Mealie 3.32 or newer, the meal plan shows meals in their saved order, just like the web app – press and hold a meal and drop it onto another meal of the same day (or week) to rearrange them."
-      ]
-    },
-    {
-      "icon": "import",
-      "title": "Import from documents",
-      "items": [
-        "With Mealie 3.32 or newer, AI import sends your PDF straight to Mealie instead of converting it into one image first – text is read more accurately and long PDFs work too. Word (DOCX), ODT, RTF, TXT, Markdown and HTML files are supported as well and can be combined with photos."
-      ]
-    },
-    {
       "icon": "cart",
-      "title": "Shopping list like Mealie",
+      "title": "Shopping list",
       "items": [
-        "New in the ⋮ menu of the shopping list: “Check All Items”, “Uncheck All Items” and “Delete Checked” – each with a confirmation, just like in Mealie's web app.",
-        "Checking off an item now shows a short message with “Undo”, so an accidental tap is easy to take back."
+        "With \"exact quantities\" on, the unit now sits right next to the amount (\"125 g\") instead of in front of the name, so the number no longer reads like a piece count.",
+        "For grams, millilitres, kilograms and litres, + and − now jump between common pack sizes (e.g. 125 g → 150 g → 200 g → 250 g) instead of one gram at a time – in the list and in the edit sheet.",
+        "A short note stored in the list's Mealie extras under the key \"note\" is now shown above the items, e.g. a line written by your own automation. It is read-only, wraps instead of being cut off and stays visible offline."
       ]
     },
     {
-      "icon": "recipe",
-      "title": "Comments in cooking mode",
+      "icon": "food",
+      "title": "Foods & tools on hand",
       "items": [
-        "The ⋮ menu in cooking mode now has “Comments”: read the recipe's comments, write new ones or delete your own – without leaving the current step."
-      ]
-    },
-    {
-      "icon": "send",
-      "title": "Recipe Match feedback",
-      "items": [
-        "Recipe Match can now run one of your household's “Post” recipe actions when you keep or skip a recipe – pick them in the new ⋮ menu → Recipe Actions (both off by default).",
-        "Undo within 5 seconds cancels the action, so an accidental swipe sends nothing; swipes made offline are sent once you're back online."
-      ]
-    },
-    {
-      "icon": "recipe",
-      "title": "Parse ingredients after import",
-      "items": [
-        "New option “Parse recipe ingredients after import” (gear icon on the import screen, on by default like in Mealie): after importing from a link, photo/PDF or pasted text, the editor opens with the ingredient parser right away – AI imports save ingredients as plain text in the note otherwise."
-      ]
-    },
-    {
-      "icon": "fix",
-      "title": "Fixes",
-      "items": [
-        "Android: the keyboard no longer pops up by itself when you return from a recipe to the recipe list, and scrolling the list or tapping outside the search field now closes it.",
-        "Shopping list: if no list was selected (e.g. because Mealie had no list yet during setup), the app now picks your first list automatically instead of staying empty and silently ignoring new items."
+        "Foods and Tools now show everything your household has on hand in its own section at the top, which you can collapse. Everything else follows below, and the search looks through both.",
+        "Each food now has an \"On hand\" switch right in the list, just like tools, so you no longer need to open the edit sheet. Changes made in the web app and other households' settings are kept.",
+        "The \"On hand\" switch for tools is only shown if you are allowed to organize, as newer Mealie versions require."
       ]
     }
   ]

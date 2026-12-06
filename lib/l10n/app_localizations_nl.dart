@@ -1431,6 +1431,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get toolsTitle => 'Keukengerei';
 
   @override
+  String get toolsOtherSection => 'Overig keukengerei';
+
+  @override
   String get prepareTools => 'Leg het volgende keukengerei klaar';
 
   @override
@@ -1686,6 +1689,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Levensmiddelen';
+
+  @override
+  String get foodsOtherSection => 'Overige levensmiddelen';
 
   @override
   String get unitsTitle => 'Eenheden';

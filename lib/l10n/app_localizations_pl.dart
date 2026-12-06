@@ -1441,6 +1441,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get toolsTitle => 'Przybory kuchenne';
 
   @override
+  String get toolsOtherSection => 'Pozostałe przybory kuchenne';
+
+  @override
   String get prepareTools => 'Przygotuj następujące przybory kuchenne';
 
   @override
@@ -1699,6 +1702,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Produkty';
+
+  @override
+  String get foodsOtherSection => 'Pozostałe produkty';
 
   @override
   String get unitsTitle => 'Jednostki';

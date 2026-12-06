@@ -1433,6 +1433,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get toolsTitle => 'Nástroje';
 
   @override
+  String get toolsOtherSection => 'Další nástroje';
+
+  @override
   String get prepareTools => 'Připravte si následující nástroje';
 
   @override
@@ -1691,6 +1694,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Potraviny';
+
+  @override
+  String get foodsOtherSection => 'Další potraviny';
 
   @override
   String get unitsTitle => 'Jednotky';

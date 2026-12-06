@@ -1436,6 +1436,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get toolsTitle => 'Инструменты';
 
   @override
+  String get toolsOtherSection => 'Другие инструменты';
+
+  @override
   String get prepareTools => 'Подготовьте следующие инструменты';
 
   @override
@@ -1695,6 +1698,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Продукты';
+
+  @override
+  String get foodsOtherSection => 'Другие продукты';
 
   @override
   String get unitsTitle => 'Единицы измерения';

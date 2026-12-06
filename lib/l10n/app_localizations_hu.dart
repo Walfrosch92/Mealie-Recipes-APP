@@ -1432,6 +1432,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get toolsTitle => 'Eszközök';
 
   @override
+  String get toolsOtherSection => 'További eszközök';
+
+  @override
   String get prepareTools => 'Készítsd elő a következő eszközöket';
 
   @override
@@ -1687,6 +1690,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Alapanyagok';
+
+  @override
+  String get foodsOtherSection => 'További alapanyagok';
 
   @override
   String get unitsTitle => 'Mennyiségi egységek';

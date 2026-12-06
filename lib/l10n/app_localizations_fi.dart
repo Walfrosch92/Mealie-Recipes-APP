@@ -1431,6 +1431,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get toolsTitle => 'Keittiövälineet';
 
   @override
+  String get toolsOtherSection => 'Muut keittiövälineet';
+
+  @override
   String get prepareTools => 'Ota esiin seuraavat keittiövälineet';
 
   @override
@@ -1685,6 +1688,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Ruoat';
+
+  @override
+  String get foodsOtherSection => 'Muut ruoat';
 
   @override
   String get unitsTitle => 'Yksiköt';

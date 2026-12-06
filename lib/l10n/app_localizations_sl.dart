@@ -1436,6 +1436,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get toolsTitle => 'Pripomočki';
 
   @override
+  String get toolsOtherSection => 'Drugi pripomočki';
+
+  @override
   String get prepareTools => 'Pripravi naslednje pripomočke';
 
   @override
@@ -1695,6 +1698,9 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Živila';
+
+  @override
+  String get foodsOtherSection => 'Druga živila';
 
   @override
   String get unitsTitle => 'Enote';

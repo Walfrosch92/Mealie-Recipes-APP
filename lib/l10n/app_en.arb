@@ -584,6 +584,10 @@
   "stepHeadingLabel": "Step heading (optional)",
   "linkedRecipeLabel": "Linked recipe",
   "toolsTitle": "Tools",
+  "toolsOtherSection": "Other tools",
+  "@toolsOtherSection": {
+    "description": "Tools screen: heading of the section below the collapsible \"On hand\" section"
+  },
   "prepareTools": "Please get the following tools ready",
   "newTool": "New tool",
   "renameAction": "Rename",
@@ -687,6 +691,10 @@
   "mealTypeDrink": "Drink",
   "mealTypeDessert": "Dessert",
   "foodsTitle": "Foods",
+  "foodsOtherSection": "Other foods",
+  "@foodsOtherSection": {
+    "description": "Foods screen: heading of the section below the collapsible \"On hand\" section"
+  },
   "unitsTitle": "Units",
   "newFood": "New food",
   "newUnit": "New unit",

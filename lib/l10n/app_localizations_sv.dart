@@ -1429,6 +1429,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get toolsTitle => 'Redskap';
 
   @override
+  String get toolsOtherSection => 'Övriga redskap';
+
+  @override
   String get prepareTools => 'Ta fram följande redskap';
 
   @override
@@ -1683,6 +1686,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get foodsTitle => 'Livsmedel';
+
+  @override
+  String get foodsOtherSection => 'Övriga livsmedel';
 
   @override
   String get unitsTitle => 'Enheter';
