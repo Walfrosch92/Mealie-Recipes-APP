@@ -1527,5 +1527,6 @@
   "moveToListAction": "移动到其他清单",
   "moveToListTitle": "移动到哪个清单？",
   "movedToList": "已移动到{list}",
-  "moveToListOffline": "移动需要网络连接。"
+  "moveToListOffline": "移动需要网络连接。",
+  "finderOnHandModeHint": "未选择任何内容 – 正在显示可用手头食材制作的食谱。选择食材或工具以进行精确搜索。"
 }

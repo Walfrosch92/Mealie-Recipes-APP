@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../core/desktop/desktop_sidebar.dart';
 import 'tap_area.dart';
 import 'package:flutter/services.dart';

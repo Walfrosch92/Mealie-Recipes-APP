@@ -5299,4 +5299,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get moveToListOffline => 'Taşımak için internet bağlantısı gerekir.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Hiçbir şey seçilmedi – elindeki malzemelerle yapabileceğin tarifler gösteriliyor. Belirli bir şey aramak için malzeme veya araç seç.';
 }

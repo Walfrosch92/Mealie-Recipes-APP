@@ -1,7 +1,7 @@
 import '../../core/utils/platform_features.dart';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:image_picker/image_picker.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';

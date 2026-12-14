@@ -5066,6 +5066,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get moveToListOffline => '移动需要网络连接。';
+
+  @override
+  String get finderOnHandModeHint =>
+      '未选择任何内容 – 正在显示可用手头食材制作的食谱。选择食材或工具以进行精确搜索。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10134,4 +10138,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get moveToListOffline => '移動需要網路連線。';
+
+  @override
+  String get finderOnHandModeHint => '未選擇任何項目 – 正在顯示可用現有食材製作的食譜。選擇食材或工具以精確搜尋。';
 }

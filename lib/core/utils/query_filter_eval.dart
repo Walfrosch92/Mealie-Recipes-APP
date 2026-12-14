@@ -63,8 +63,7 @@ bool _matchesRow(RecipeDetail r, CookbookFilterRow row,
         // Wie Mealie ≥ 3.29 (repository_recipes._get_last_made_col_alias):
         // nie gekocht = 1.1.1900 → zählt bei „älter als" mit, bei „neuer
         // als" nicht. Vorher fiel es offline bei beiden heraus.
-        final lm =
-            parseMealieTime(r.lastMade) ?? DateTime.utc(1900, 1, 1);
+        final lm = parseMealieTime(r.lastMade) ?? DateTime.utc(1900, 1, 1);
         final threshold = now.subtract(Duration(days: n));
         return _compare(lm.compareTo(threshold), row.op);
       case CookbookFilterField.rating:

@@ -7,7 +7,7 @@ import 'dart:math' as math;
 import 'package:dio/dio.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/tap_area.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -2615,9 +2615,8 @@ String _scaledIngredientText(Ingredient ing, double m,
   }
   // Gleiche Darstellung wie die Detailansicht (Abkürzung/Bruch je Einheit,
   // Plural, verlinkte Rezepte).
-  final (:amount, :name) =
-      ingredientDisplayParts(ing, m,
-          unitSystem: unitSystem, includeFoodNote: includeFoodNote);
+  final (:amount, :name) = ingredientDisplayParts(ing, m,
+      unitSystem: unitSystem, includeFoodNote: includeFoodNote);
   return '$amount $name'.trim();
 }
 

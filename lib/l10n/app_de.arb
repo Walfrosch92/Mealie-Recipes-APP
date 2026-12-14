@@ -1539,5 +1539,6 @@
   "moveToListAction": "In andere Liste verschieben",
   "moveToListTitle": "In welche Liste verschieben?",
   "movedToList": "Verschoben nach {list}",
-  "moveToListOffline": "Zum Verschieben wird eine Internetverbindung benötigt."
+  "moveToListOffline": "Zum Verschieben wird eine Internetverbindung benötigt.",
+  "finderOnHandModeHint": "Nichts ausgewählt – gezeigt werden Rezepte mit deinen Zutaten zu Hand. Wähle Zutaten oder Utensilien, um gezielt zu suchen."
 }

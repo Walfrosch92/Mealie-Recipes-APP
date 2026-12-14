@@ -31,8 +31,7 @@ String scaleYield(String yield, double m) {
 /// Portionen-Knopf): „4 Portionen" (skaliert) und „24 Kekse" (skalierte
 /// Ergibt-Menge + Text). Ältere Server ohne Ergibt-Menge: Zahl im Text
 /// skalieren. Doppelte Angaben (Text = Portionenzahl) fallen weg.
-List<String> recipeYieldParts(
-    RecipeDetail r, double m, String servingsLabel) {
+List<String> recipeYieldParts(RecipeDetail r, double m, String servingsLabel) {
   String fmt(double v) {
     final c = double.parse(v.toStringAsFixed(2));
     return c == c.truncateToDouble()

@@ -1546,5 +1546,6 @@
   "moveToListAction": "Przenieś do innej listy",
   "moveToListTitle": "Do której listy przenieść?",
   "movedToList": "Przeniesiono do: {list}",
-  "moveToListOffline": "Przenoszenie wymaga połączenia z internetem."
+  "moveToListOffline": "Przenoszenie wymaga połączenia z internetem.",
+  "finderOnHandModeHint": "Nic nie wybrano – pokazujemy przepisy ze składnikami dostępnymi pod ręką. Wybierz składniki lub przybory, aby wyszukać coś konkretnego."
 }

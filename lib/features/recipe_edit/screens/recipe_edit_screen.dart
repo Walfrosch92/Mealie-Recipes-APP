@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/tap_area.dart';
 import '../../../shared/widgets/app_bar_text_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +23,7 @@ import '../../../core/providers/permissions_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/services/recipe_image_store.dart';
 import '../../../core/utils/media_urls.dart';
+import '../../../core/utils/server_time.dart';
 import '../../../shared/theme/app_colors.dart';
 import '../../../shared/widgets/photo_source_sheet.dart';
 import '../../cooking_mode/widgets/cooking_mode_fab.dart';
@@ -79,6 +80,24 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
 
   double? _rating;
   double? _initialRating;
+
+  /// „Zuletzt gekocht" (nur Datum, lokal) — Mealie ≥ 3.33 setzt/löscht es
+  /// über PATCH …/last-made, gespeichert wird mit „Speichern" wie die
+  /// Bewertung. [_lastMadeLoaded] = Stand bekannt (sonst nichts senden).
+  DateTime? _lastMade;
+  DateTime? _initialLastMade;
+  bool _lastMadeLoaded = false;
+
+  static DateTime? _dayOf(DateTime? t) =>
+      t == null ? null : DateTime(t.year, t.month, t.day);
+
+  void _initLastMade(String? raw) {
+    if (_lastMadeLoaded) return;
+    _lastMade = _initialLastMade = _dayOf(parseMealieTime(raw));
+    _lastMadeLoaded = true;
+  }
+
+  bool get _lastMadeChanged => _lastMadeLoaded && _lastMade != _initialLastMade;
 
   /// Eigene Bewertung (wie die Webapp) — nicht der Haushalts-Durchschnitt
   /// `recipe.rating`, sonst setzte ein Speichern ihn als eigene.
@@ -157,6 +176,7 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
       if (_draft == null) {
         _setDraft(RecipeDraft.fromCache(cached, serverVersion: version));
         _rating = _initialRating = _ownRating(cached.id);
+        _initLastMade(cached.lastMade);
       }
     } catch (_) {/* evtl. kommt der Server-Stand */}
 
@@ -168,6 +188,11 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
         _setDraft(RecipeDraft.fromRaw(raw, serverVersion: version));
         if (d == null) {
           _rating = _initialRating = _ownRating(raw['id']?.toString() ?? '');
+          // Ohne Cache: „Zuletzt gekocht" steht seit 3.29 nur beim Haushalt.
+          final lm = raw['lastMade'] as String? ??
+              await api.fetchHouseholdLastMade(
+                  raw['slug'] as String? ?? widget.slug);
+          if (mounted) setState(() => _initLastMade(lm));
         }
       }
     } else if (_draft == null) {
@@ -262,7 +287,8 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
       _newImage != null ||
       _newImageUrl != null ||
       _removeImage ||
-      _rating != _initialRating;
+      _rating != _initialRating ||
+      _lastMadeChanged;
 
   void _changed() => setState(() {});
 
@@ -381,6 +407,19 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
               '$serverUrl/api/media/recipes/${d.id}/images/original.webp');
         }
         await RecipeImageStore.shared.remove(d.id);
+      }
+
+      if (_lastMadeChanged) {
+        try {
+          // Wie die Webapp: gewähltes Datum, Uhrzeit 23:59:59 Ortszeit.
+          final lm = _lastMade;
+          await api.updateLastMade(
+              slug,
+              lm == null
+                  ? null
+                  : DateTime(lm.year, lm.month, lm.day, 23, 59, 59));
+          _initialLastMade = lm;
+        } catch (_) {/* blockiert das Speichern nicht (wie Bewertung) */}
       }
 
       if (_rating != _initialRating) {
@@ -1077,6 +1116,11 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
                       rating: _rating,
                       onRatingChanged: (v) => setState(() => _rating = v),
                       onChanged: _changed,
+                      lastMade: _lastMade,
+                      onLastMadeChanged:
+                          ref.watch(mealie333Provider) && _lastMadeLoaded
+                              ? (v) => setState(() => _lastMade = _dayOf(v))
+                              : null,
                     ),
                   ),
                 ),

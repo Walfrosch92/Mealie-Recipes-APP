@@ -1527,5 +1527,6 @@
   "moveToListAction": "Flyt til en anden liste",
   "moveToListTitle": "Flyt til hvilken liste?",
   "movedToList": "Flyttet til {list}",
-  "moveToListOffline": "Flytning kræver internetforbindelse."
+  "moveToListOffline": "Flytning kræver internetforbindelse.",
+  "finderOnHandModeHint": "Intet valgt – viser opskrifter med ingredienser, du allerede har. Vælg ingredienser eller redskaber for at søge efter noget bestemt."
 }

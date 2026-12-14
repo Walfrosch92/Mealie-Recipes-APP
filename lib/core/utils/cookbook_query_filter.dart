@@ -250,8 +250,7 @@ class CookbookFilterRow {
 }
 
 /// Kalendertag als `JJJJ-MM-TT` — so speichert ihn auch die Webapp.
-String formatFilterDate(DateTime d) =>
-    '${d.year.toString().padLeft(4, '0')}-'
+String formatFilterDate(DateTime d) => '${d.year.toString().padLeft(4, '0')}-'
     '${d.month.toString().padLeft(2, '0')}-'
     '${d.day.toString().padLeft(2, '0')}';
 

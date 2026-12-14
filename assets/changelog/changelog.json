@@ -22,10 +22,19 @@
       ]
     },
     {
+      "icon": "recipe",
+      "title": "Recipes",
+      "items": [
+        "Recipe Finder: with no foods or tools selected, it now right away shows recipes you can make with your ingredients on hand – just like the Mealie web app (Mealie 3.33 or newer).",
+        "The recipe editor can now set or clear the \"last made\" date by hand (Mealie 3.33 or newer)."
+      ]
+    },
+    {
       "icon": "fix",
       "title": "Fixes",
       "items": [
-        "Cooking mode: an ingredient with a food and a note no longer shows the note twice – it now appears only once, on the small line below the ingredient."
+        "Cooking mode: an ingredient with a food and a note no longer shows the note twice – it now appears only once, on the small line below the ingredient.",
+        "Recipe Match: the tray can now be pulled up or down by grabbing anywhere on it – the handle, the title, the hint or the buttons – instead of only the recipe list."
       ]
     }
   ]

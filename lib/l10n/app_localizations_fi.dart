@@ -5299,4 +5299,8 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get moveToListOffline => 'Siirtäminen vaatii internetyhteyden.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Mitään ei ole valittu – näytetään reseptit saatavilla olevilla ainesosilla. Valitse ainesosia tai välineitä hakeaksesi jotain tiettyä.';
 }

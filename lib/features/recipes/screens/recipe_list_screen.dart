@@ -1,7 +1,7 @@
 import 'dart:io' show Platform;
 import 'dart:ui' show ImageFilter;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/tap_area.dart';
 import '../../../shared/widgets/app_back_button.dart';
 import 'package:flutter/services.dart';

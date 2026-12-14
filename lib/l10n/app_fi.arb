@@ -1527,5 +1527,6 @@
   "moveToListAction": "Siirrä toiselle listalle",
   "moveToListTitle": "Mille listalle siirretään?",
   "movedToList": "Siirretty listalle {list}",
-  "moveToListOffline": "Siirtäminen vaatii internetyhteyden."
+  "moveToListOffline": "Siirtäminen vaatii internetyhteyden.",
+  "finderOnHandModeHint": "Mitään ei ole valittu – näytetään reseptit saatavilla olevilla ainesosilla. Valitse ainesosia tai välineitä hakeaksesi jotain tiettyä."
 }

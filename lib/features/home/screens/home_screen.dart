@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import '../../../core/desktop/desktop_sidebar.dart';
 import '../../../core/desktop/sidebar_pins.dart';
@@ -1041,10 +1041,8 @@ bool tileAllowed(String key, UserPermissions p, {bool mealie330 = false}) =>
       // schon zum Ansehen).
       // Webapp zeigt Webhooks/Benachrichtigungen/Migrationen außerdem nur mit
       // „Erweiterte Funktionen“ (advanced-only).
-      'webhooks' ||
-      'notifiers' =>
-        !p.known ||
-            (p.advanced && (!mealie330 || p.admin || p.canManageHousehold)),
+      'webhooks' || 'notifiers' => !p.known ||
+          (p.advanced && (!mealie330 || p.admin || p.canManageHousehold)),
       'migrations' => !p.known || p.advanced,
       // Mealie-Administration (Sicherungen, Wartung, Website) nur für Admins.
       'admin' => p.known && p.admin,

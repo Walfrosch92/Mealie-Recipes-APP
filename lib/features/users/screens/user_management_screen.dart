@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/gradient_button.dart' show SheetHandle;
 import '../../../shared/widgets/sheet_title.dart';
 import '../../../shared/widgets/app_search_field.dart';
@@ -1209,8 +1209,8 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
   Future<void> _loadTargets() async {
     try {
       final api = ref.read(apiServiceProvider);
-      final results =
-          await Future.wait([api.fetchAdminGroups(), api.fetchAdminHouseholds()]);
+      final results = await Future.wait(
+          [api.fetchAdminGroups(), api.fetchAdminHouseholds()]);
       if (!mounted) return;
       final own = ref.read(userPermissionsProvider).householdId;
       final ownHh =
@@ -1225,9 +1225,8 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     } catch (_) {/* ohne Liste: eigener Haushalt wie bisher */}
   }
 
-  List<Map<String, dynamic>> get _householdsOfGroup => _households
-      .where((h) => h['groupId']?.toString() == _groupId)
-      .toList();
+  List<Map<String, dynamic>> get _householdsOfGroup =>
+      _households.where((h) => h['groupId']?.toString() == _groupId).toList();
 
   @override
   void dispose() {
@@ -1242,12 +1241,10 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     setState(() => _busy = true);
     try {
       final uses = int.tryParse(_uses.text.trim()) ?? 1;
-      final token = await ref
-          .read(apiServiceProvider)
-          .createInviteToken(
-              uses: uses < 1 ? 1 : uses,
-              groupId: _groups.isEmpty ? null : _groupId,
-              householdId: _groups.isEmpty ? null : _householdId);
+      final token = await ref.read(apiServiceProvider).createInviteToken(
+          uses: uses < 1 ? 1 : uses,
+          groupId: _groups.isEmpty ? null : _groupId,
+          householdId: _groups.isEmpty ? null : _householdId);
       final server = ref.read(settingsProvider).valueOrNull?.serverUrl ?? '';
       if (!mounted) return;
       setState(() {

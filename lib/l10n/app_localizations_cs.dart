@@ -5348,4 +5348,8 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get moveToListOffline => 'Přesun vyžaduje připojení k internetu.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Nic nevybráno – zobrazují se recepty s ingrediencemi, které máte k dispozici. Vyberte ingredience nebo náčiní pro cílené hledání.';
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
@@ -80,8 +80,7 @@ Future<void> showRecipeWebToolsSheet(BuildContext context, WidgetRef ref,
             // PDF im Mealie-Layout, vom Server gerendert (≥ 3.31) — neben
             // dem eigenen PDF der App („Als PDF exportieren"/Drucken).
             if (ref.read(mealie331Provider))
-              tile(Icons.picture_as_pdf_rounded, l.recipeDownloadPdfMealie,
-                  () {
+              tile(Icons.picture_as_pdf_rounded, l.recipeDownloadPdfMealie, () {
                 Navigator.pop(sheetCtx);
                 _export(context, ref, recipe, 'pdf', 'pdf');
               }),

@@ -5367,4 +5367,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get moveToListOffline =>
       'Для перемещения нужно подключение к интернету.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Ничего не выбрано – показаны рецепты с ингредиентами в наличии. Выберите ингредиенты или инструменты для точного поиска.';
 }

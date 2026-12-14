@@ -2,7 +2,7 @@ import '../../recipes/providers/user_ratings_provider.dart';
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/tap_area.dart';
 import '../../../shared/widgets/app_search_field.dart';
 import '../../../shared/widgets/app_bar_text_button.dart';

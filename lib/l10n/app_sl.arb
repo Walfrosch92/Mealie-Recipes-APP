@@ -1527,5 +1527,6 @@
   "moveToListAction": "Premakni na drug seznam",
   "moveToListTitle": "Na kateri seznam premaknem?",
   "movedToList": "Premaknjeno na {list}",
-  "moveToListOffline": "Za premikanje je potrebna internetna povezava."
+  "moveToListOffline": "Za premikanje je potrebna internetna povezava.",
+  "finderOnHandModeHint": "Nič ni izbrano – prikazani so recepti s sestavinami pri roki. Izberi sestavine ali pripomočke za ciljno iskanje."
 }

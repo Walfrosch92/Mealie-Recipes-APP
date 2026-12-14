@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
 
@@ -94,14 +94,12 @@ class _ActionsSheet extends ConsumerWidget {
             else if (posts.isEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                child: Text(
-                    l.recipeMatchActionsNoPost(l.recipeActionTypePost),
+                child: Text(l.recipeMatchActionsNoPost(l.recipeActionTypePost),
                     style: TextStyle(color: context.appFgSub, fontSize: 14)),
               )
             else ...[
               section(l.recipeMatchActionOnKeep, true, valid(st.keepActionId)),
-              section(
-                  l.recipeMatchActionOnSkip, false, valid(st.skipActionId)),
+              section(l.recipeMatchActionOnSkip, false, valid(st.skipActionId)),
             ],
             const SizedBox(height: 12),
           ],

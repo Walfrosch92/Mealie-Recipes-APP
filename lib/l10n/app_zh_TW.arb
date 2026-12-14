@@ -1527,5 +1527,6 @@
   "moveToListAction": "移至其他清單",
   "moveToListTitle": "要移至哪個清單？",
   "movedToList": "已移至{list}",
-  "moveToListOffline": "移動需要網路連線。"
+  "moveToListOffline": "移動需要網路連線。",
+  "finderOnHandModeHint": "未選擇任何項目 – 正在顯示可用現有食材製作的食譜。選擇食材或工具以精確搜尋。"
 }

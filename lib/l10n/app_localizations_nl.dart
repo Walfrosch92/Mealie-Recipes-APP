@@ -5307,4 +5307,8 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get moveToListOffline =>
       'Voor verplaatsen is een internetverbinding nodig.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Niets geselecteerd – je ziet recepten met je ingrediënten in huis. Kies ingrediënten of keukengerei om gericht te zoeken.';
 }

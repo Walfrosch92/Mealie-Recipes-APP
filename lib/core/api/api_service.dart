@@ -572,11 +572,11 @@ class ApiService {
 
   // PATCH /api/recipes/{slug}/last-made  Body {"timestamp": ISO-8601-UTC} —
   // derselbe Endpoint, den die Mealie-Webapp für ihren „Last Made"-Button
-  // nutzt. Wird beim Abschluss im Kochmodus aufgerufen (Toggle-gesteuert).
-  Future<void> updateLastMade(String slug, DateTime timestamp) async {
+  // nutzt. Ab Mealie 3.33 löscht `null` das Datum (Rezept-Editor).
+  Future<void> updateLastMade(String slug, DateTime? timestamp) async {
     await _dio.patch(
       _path('/api/recipes/$slug/last-made'),
-      data: {'timestamp': timestamp.toUtc().toIso8601String()},
+      data: {'timestamp': timestamp?.toUtc().toIso8601String()},
     );
   }
 
@@ -1477,7 +1477,8 @@ class ApiService {
     );
     final data = resp.data;
     if (data is Map &&
-        (data.containsKey('updatedItems') || data.containsKey('deletedItems'))) {
+        (data.containsKey('updatedItems') ||
+            data.containsKey('deletedItems'))) {
       return Map<String, dynamic>.from(data);
     }
     return null;
@@ -1493,7 +1494,8 @@ class ApiService {
     );
     final data = resp.data;
     if (data is Map &&
-        (data.containsKey('updatedItems') || data.containsKey('deletedItems'))) {
+        (data.containsKey('updatedItems') ||
+            data.containsKey('deletedItems'))) {
       return Map<String, dynamic>.from(data);
     }
     return null;
@@ -1859,8 +1861,7 @@ class ApiService {
   /// Haushalte einladen (Webapp UserInviteDialog); leer = eigener.
   Future<String> createInviteToken(
       {int uses = 1, String? groupId, String? householdId}) async {
-    final resp =
-        await _dio.post(_path('/api/households/invitations'), data: {
+    final resp = await _dio.post(_path('/api/households/invitations'), data: {
       'uses': uses,
       if (groupId != null && groupId.isNotEmpty) 'groupId': groupId,
       if (householdId != null && householdId.isNotEmpty)

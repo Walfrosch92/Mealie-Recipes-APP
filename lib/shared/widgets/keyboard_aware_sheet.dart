@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Höhe für Bottom-Sheets mit Suchfeld oben und Trefferliste darunter.

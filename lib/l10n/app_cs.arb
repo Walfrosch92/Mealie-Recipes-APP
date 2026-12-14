@@ -1527,5 +1527,6 @@
   "moveToListAction": "Přesunout do jiného seznamu",
   "moveToListTitle": "Do kterého seznamu přesunout?",
   "movedToList": "Přesunuto do: {list}",
-  "moveToListOffline": "Přesun vyžaduje připojení k internetu."
+  "moveToListOffline": "Přesun vyžaduje připojení k internetu.",
+  "finderOnHandModeHint": "Nic nevybráno – zobrazují se recepty s ingrediencemi, které máte k dispozici. Vyberte ingredience nebo náčiní pro cílené hledání."
 }

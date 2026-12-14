@@ -5128,4 +5128,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get moveToListOffline => '移動にはインターネット接続が必要です。';
+
+  @override
+  String get finderOnHandModeHint =>
+      '何も選択されていません – 手元にある材料で作れるレシピを表示しています。特定のものを探すには材料や道具を選択してください。';
 }

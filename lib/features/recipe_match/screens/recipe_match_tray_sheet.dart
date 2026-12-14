@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/sheet_title.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,8 +31,60 @@ Future<void> showRecipeMatchTraySheet(BuildContext context) =>
       builder: (_) => const _TraySheet(),
     );
 
-class _TraySheet extends ConsumerWidget {
+class _TraySheet extends ConsumerStatefulWidget {
   const _TraySheet();
+
+  @override
+  ConsumerState<_TraySheet> createState() => _TraySheetState();
+}
+
+class _TraySheetState extends ConsumerState<_TraySheet> {
+  static const _minSize = 0.4;
+  static const _maxSize = 0.95;
+
+  // Die ganze Karte soll sich ziehen lassen, nicht nur die Rezeptliste
+  // (Nutzer-Feedback 2026-12-14): Kopf (Griff, Titel, Hinweis) und Knöpfe
+  // unten bewegen das Sheet über diesen Controller mit.
+  final _sheet = DraggableScrollableController();
+
+  /// Wie weit über die kleinste Größe hinaus nach unten gezogen wurde —
+  /// genug davon (oder ein schneller Wisch) schließt das Sheet.
+  double _overDrag = 0;
+
+  @override
+  void dispose() {
+    _sheet.dispose();
+    super.dispose();
+  }
+
+  void _onDragUpdate(DragUpdateDetails d) {
+    if (!_sheet.isAttached) return;
+    final next = _sheet.size - _sheet.pixelsToSize(d.delta.dy);
+    if (next < _minSize) {
+      _overDrag += d.delta.dy;
+      _sheet.jumpTo(_minSize);
+      return;
+    }
+    _overDrag = 0;
+    _sheet.jumpTo(next.clamp(_minSize, _maxSize));
+  }
+
+  void _onDragEnd(DragEndDetails d) {
+    final v = d.primaryVelocity ?? 0;
+    final atMin = _sheet.isAttached && _sheet.size <= _minSize + 0.01;
+    if (atMin && (_overDrag > 60 || v > 700)) {
+      Navigator.of(context).maybePop();
+    }
+    _overDrag = 0;
+  }
+
+  Widget _draggable(Widget child) => GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onVerticalDragStart: (_) => _overDrag = 0,
+        onVerticalDragUpdate: _onDragUpdate,
+        onVerticalDragEnd: _onDragEnd,
+        child: child,
+      );
 
   void _open(BuildContext context, Widget screen) {
     final nav = Navigator.of(context, rootNavigator: true);
@@ -41,7 +93,7 @@ class _TraySheet extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final st = ref.watch(recipeMatchProvider);
     final all =
@@ -50,36 +102,39 @@ class _TraySheet extends ConsumerWidget {
     final n = ref.read(recipeMatchProvider.notifier);
 
     return DraggableScrollableSheet(
+      controller: _sheet,
       expand: false,
       initialChildSize: 0.7,
-      minChildSize: 0.4,
-      maxChildSize: 0.95,
+      minChildSize: _minSize,
+      maxChildSize: _maxSize,
       builder: (ctx, scroll) => Column(
         children: [
-          const SheetHandle(),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 2, 8, 0),
-            child: Row(children: [
-              SheetTitle(l.recipeMatchTray),
-              const SizedBox(width: 8),
-              Text(l.recipeMatchTrayCount(tray.length),
-                  style: TextStyle(color: context.appFgSub, fontSize: 13)),
-              const Spacer(),
-              if (tray.isNotEmpty)
-                TextButton(
-                  onPressed: n.clearTray,
-                  child: Text(l.recipeMatchClear),
-                ),
-            ]),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-            child: CollapsibleHint(
-                text: l.recipeMatchTrayHint,
-                prefsKey: 'hint_match_tray_collapsed',
-                icon: Icons.move_to_inbox_rounded,
-                dense: true),
-          ),
+          _draggable(Column(mainAxisSize: MainAxisSize.min, children: [
+            const SheetHandle(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 2, 8, 0),
+              child: Row(children: [
+                SheetTitle(l.recipeMatchTray),
+                const SizedBox(width: 8),
+                Text(l.recipeMatchTrayCount(tray.length),
+                    style: TextStyle(color: context.appFgSub, fontSize: 13)),
+                const Spacer(),
+                if (tray.isNotEmpty)
+                  TextButton(
+                    onPressed: n.clearTray,
+                    child: Text(l.recipeMatchClear),
+                  ),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+              child: CollapsibleHint(
+                  text: l.recipeMatchTrayHint,
+                  prefsKey: 'hint_match_tray_collapsed',
+                  icon: Icons.move_to_inbox_rounded,
+                  dense: true),
+            ),
+          ])),
           Expanded(
             child: tray.isEmpty
                 ? ListView(controller: scroll, children: [
@@ -136,7 +191,7 @@ class _TraySheet extends ConsumerWidget {
                   ),
           ),
           if (tray.isNotEmpty)
-            SafeArea(
+            _draggable(SafeArea(
               top: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
@@ -185,7 +240,7 @@ class _TraySheet extends ConsumerWidget {
                   ),
                 ]),
               ),
-            ),
+            )),
         ],
       ),
     );

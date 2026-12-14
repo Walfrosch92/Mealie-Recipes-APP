@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/tap_area.dart';
 import 'package:flutter/services.dart' show Clipboard, PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -158,7 +158,13 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
   /// Dokument-Endungen, die Mealie ≥ 3.32 beim KI-Import selbst liest
   /// (`document_text_extraction.py`). Alles andere in `_pages` ist ein Bild.
   static const _documentExtensions = [
-    'pdf', 'docx', 'odt', 'rtf', 'txt', 'md', 'html'
+    'pdf',
+    'docx',
+    'odt',
+    'rtf',
+    'txt',
+    'md',
+    'html'
   ];
 
   static String _extOf(File f) {
@@ -433,10 +439,14 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
     try {
       // Dokumente (nur Mealie ≥ 3.32 in der Auswahl) gehen getrennt von den
       // Fotos als `documents` mit; die Reihenfolge je Art bleibt erhalten.
-      final recipeId = await ref.read(apiServiceProvider).importRecipeFromImages(
-          [for (final f in _pages) if (!_isDocument(f)) f],
-          documents: [for (final f in _pages) if (_isDocument(f)) f],
-          onProgress: _onAiProgress);
+      final recipeId =
+          await ref.read(apiServiceProvider).importRecipeFromImages([
+        for (final f in _pages)
+          if (!_isDocument(f)) f
+      ], documents: [
+        for (final f in _pages)
+          if (_isDocument(f)) f
+      ], onProgress: _onAiProgress);
       if (recipeId.isEmpty) throw Exception('No recipe returned');
       final detail = await _registerNewRecipe(recipeId);
       if (mounted) setState(() => _pages.clear());

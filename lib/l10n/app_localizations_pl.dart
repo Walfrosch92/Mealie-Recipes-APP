@@ -5366,4 +5366,8 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get moveToListOffline =>
       'Przenoszenie wymaga połączenia z internetem.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Nic nie wybrano – pokazujemy przepisy ze składnikami dostępnymi pod ręką. Wybierz składniki lub przybory, aby wyszukać coś konkretnego.';
 }

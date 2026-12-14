@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
 
@@ -541,8 +541,7 @@ class _DateValue extends StatelessWidget {
               style: TextStyle(color: context.appFg),
             ),
           ),
-          Icon(Icons.calendar_today_rounded,
-              size: 18, color: context.appFgSub),
+          Icon(Icons.calendar_today_rounded, size: 18, color: context.appFgSub),
         ],
       ),
     );

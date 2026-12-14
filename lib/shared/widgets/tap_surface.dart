@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Farbige Tipp-Fläche MIT sichtbarem Ripple. Typischer Fehler vorher:

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Apfel-Symbol (Obst) für „Lebensmittel" — Material Icons hat keinen Apfel
 /// (`Icons.apple` ist das Firmenlogo). Gefüllte Silhouette mit Stiel und

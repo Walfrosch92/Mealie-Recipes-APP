@@ -1539,5 +1539,6 @@
   "moveToListAction": "Naar andere lijst verplaatsen",
   "moveToListTitle": "Naar welke lijst verplaatsen?",
   "movedToList": "Verplaatst naar {list}",
-  "moveToListOffline": "Voor verplaatsen is een internetverbinding nodig."
+  "moveToListOffline": "Voor verplaatsen is een internetverbinding nodig.",
+  "finderOnHandModeHint": "Niets geselecteerd – je ziet recepten met je ingrediënten in huis. Kies ingrediënten of keukengerei om gericht te zoeken."
 }

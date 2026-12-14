@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/tap_area.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
 
@@ -19,13 +19,32 @@ class TimesServingsContent extends StatelessWidget {
   final ValueChanged<double?> onRatingChanged;
   final VoidCallback onChanged;
 
+  /// „Zuletzt gekocht" von Hand setzen/löschen (Mealie ≥ 3.33, wie die
+  /// Webapp im Bearbeiten-Modus). [onLastMadeChanged] null = ausgeblendet.
+  final DateTime? lastMade;
+  final ValueChanged<DateTime?>? onLastMadeChanged;
+
   const TimesServingsContent({
     super.key,
     required this.draft,
     required this.rating,
     required this.onRatingChanged,
     required this.onChanged,
+    this.lastMade,
+    this.onLastMadeChanged,
   });
+
+  Future<void> _pickLastMade(BuildContext context) async {
+    final now = DateTime.now();
+    final initial = lastMade ?? now;
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial.isAfter(now) ? now : initial,
+      firstDate: DateTime(2000),
+      lastDate: now,
+    );
+    if (picked != null) onLastMadeChanged?.call(picked);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -150,6 +169,33 @@ class TimesServingsContent extends StatelessWidget {
               }),
             ],
           ),
+          if (onLastMadeChanged != null) ...[
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Text(l.lastCooked,
+                    style: TextStyle(color: context.appFgSub, fontSize: 14)),
+                const Spacer(),
+                TextButton.icon(
+                  onPressed: () => _pickLastMade(context),
+                  icon: const Icon(Icons.edit_calendar_rounded, size: 18),
+                  label: Text(lastMade == null
+                      ? '—'
+                      : MaterialLocalizations.of(context)
+                          .formatMediumDate(lastMade!)),
+                  style: TextButton.styleFrom(
+                      foregroundColor: AppTokens.accentDeep),
+                ),
+                if (lastMade != null)
+                  IconButton(
+                    tooltip: l.clearAll,
+                    onPressed: () => onLastMadeChanged!(null),
+                    icon: Icon(Icons.close_rounded,
+                        size: 20, color: context.appFgTertiary),
+                  ),
+              ],
+            ),
+          ],
         ],
       ),
     );

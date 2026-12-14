@@ -5303,4 +5303,8 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get moveToListOffline => 'Flytting krever internettforbindelse.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Ingenting valgt – viser oppskrifter med ingrediensene du har for hånden. Velg ingredienser eller redskaper for å søke etter noe bestemt.';
 }

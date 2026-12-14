@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
 
 import '../../core/models/recipe_detail.dart';

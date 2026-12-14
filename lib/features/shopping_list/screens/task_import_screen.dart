@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/tap_area.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

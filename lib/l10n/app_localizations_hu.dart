@@ -5302,4 +5302,8 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get moveToListOffline =>
       'Az áthelyezéshez internetkapcsolat szükséges.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Nincs kiválasztva semmi – a kéznél lévő összetevőkkel elkészíthető receptek láthatók. Válassz összetevőket vagy eszközöket a célzott kereséshez.';
 }

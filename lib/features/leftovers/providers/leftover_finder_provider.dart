@@ -10,6 +10,7 @@ import '../../../core/models/shopping_item.dart';
 import '../../../core/services/local_cache.dart';
 import '../../../core/services/log_manager.dart';
 import '../../../core/utils/cookbook_query_filter.dart';
+import '../../../core/utils/mealie_version.dart';
 import '../../../core/utils/query_filter_eval.dart';
 import '../../organizers/providers/organizers_provider.dart';
 import '../../recipes/providers/recipes_provider.dart';
@@ -274,12 +275,32 @@ class RecipeFinderNotifier extends Notifier<RecipeFinderState> {
     _update(FinderPrefs.fromJson(saved.first), save: false);
   }
 
+  /// Mealie ≥ 3.33: ohne Lebensmittel und Utensilien sucht die Rezept-Suche
+  /// mit den vorrätigen Lebensmitteln des Haushalts (Schalter „Vorrätige
+  /// Lebensmittel einbeziehen" an) — wie die Webapp, auch beim Öffnen.
+  bool onHandMode(FinderPrefs p) =>
+      p.foods.isEmpty &&
+      p.tools.isEmpty &&
+      p.includeFoodsOnHand &&
+      ref.read(mealie333Provider);
+
+  bool _shouldSearch(FinderPrefs p) => p.hasSelection || onHandMode(p);
+
+  /// Beim Öffnen (und sobald die Server-Version bekannt ist): im
+  /// Vorrätig-Modus gleich suchen, wie die Webapp.
+  void ensureInitialSearch() {
+    final p = state.prefs;
+    if (!_shouldSearch(p) || state.loading || state.results.isNotEmpty) return;
+    _update(p, save: false);
+  }
+
   void _update(FinderPrefs prefs, {bool save = true}) {
     if (save) _touched = true;
-    state = state.copyWith(prefs: prefs, loading: prefs.hasSelection);
+    final search = _shouldSearch(prefs);
+    state = state.copyWith(prefs: prefs, loading: search);
     if (save) unawaited(LocalCache.saveJsonList(_kPrefsKey, [prefs.toJson()]));
     _debounce?.cancel();
-    if (!prefs.hasSelection) {
+    if (!search) {
       _generation++;
       state = state.copyWith(results: const [], loading: false, offline: false);
       return;
@@ -331,7 +352,7 @@ class RecipeFinderNotifier extends Notifier<RecipeFinderState> {
 
   /// Erneut suchen (Pull-to-Refresh).
   Future<void> refresh() async {
-    if (!state.prefs.hasSelection) return;
+    if (!_shouldSearch(state.prefs)) return;
     _debounce?.cancel();
     await _search();
   }
@@ -340,6 +361,7 @@ class RecipeFinderNotifier extends Notifier<RecipeFinderState> {
   Future<void> _search() async {
     final gen = ++_generation;
     final p = state.prefs;
+    final onHand = onHandMode(p);
     state = state.copyWith(loading: true);
     List<FinderSuggestion> results;
     var offline = false;
@@ -365,7 +387,7 @@ class RecipeFinderNotifier extends Notifier<RecipeFinderState> {
           'rechne lokal: $e');
       final rows = tryParseCookbookQueryFilter(p.queryFilter);
       filterIgnored = rows == null;
-      results = await _searchLocally(p, rows ?? const []);
+      results = await _searchLocally(p, rows ?? const [], onHand: onHand);
       offline = true;
     }
     if (gen != _generation) return; // inzwischen neue Auswahl
@@ -378,7 +400,8 @@ class RecipeFinderNotifier extends Notifier<RecipeFinderState> {
 
   /// Lokaler Nachbau von Mealie `find_suggested_recipes` (ohne Alternativen).
   Future<List<FinderSuggestion>> _searchLocally(
-      FinderPrefs p, List<CookbookFilterRow> filterRows) async {
+      FinderPrefs p, List<CookbookFilterRow> filterRows,
+      {bool onHand = false}) async {
     final recipes = ref.read(recipesProvider).valueOrNull ?? const [];
     String? slug;
     try {
@@ -394,13 +417,19 @@ class RecipeFinderNotifier extends Notifier<RecipeFinderState> {
           await ref.read(organizersProvider(OrganizerKind.tool).future);
     } catch (_) {}
 
-    final userFoods = {for (final f in p.foods) f.id};
+    final onHandFoods = {
+      for (final f in foodsCatalog)
+        if (f.id != null && f.isOnHandIn(slug)) f.id!,
+    };
+    // Vorrätig-Modus (Mealie ≥ 3.33): die vorrätigen Lebensmittel gelten
+    // als Auswahl — jedes Ergebnis braucht mindestens eines davon. Ohne
+    // vorrätige Lebensmittel gibt es (wie am Server) keine Ergebnisse.
+    if (onHand && onHandFoods.isEmpty) return const [];
+    final userFoods = onHand ? onHandFoods : {for (final f in p.foods) f.id};
     final userTools = {for (final t in p.tools) t.id};
     final haveFoods = {
       ...userFoods,
-      if (p.includeFoodsOnHand)
-        for (final f in foodsCatalog)
-          if (f.id != null && f.isOnHandIn(slug)) f.id!,
+      if (p.includeFoodsOnHand) ...onHandFoods,
     };
     final haveTools = {
       ...userTools,

@@ -5127,4 +5127,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get moveToListOffline => '이동하려면 인터넷 연결이 필요해요.';
+
+  @override
+  String get finderOnHandModeHint =>
+      '선택한 항목이 없어요 – 가지고 있는 재료로 만들 수 있는 레시피를 보여 드려요. 원하는 것을 찾으려면 재료나 도구를 선택하세요.';
 }

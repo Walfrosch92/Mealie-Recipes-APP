@@ -1630,5 +1630,6 @@
   "moveToListAction": "Mover para outra lista",
   "moveToListTitle": "Mover para qual lista?",
   "movedToList": "Movido para {list}",
-  "moveToListOffline": "Para mover é preciso conexão com a internet."
+  "moveToListOffline": "Para mover é preciso conexão com a internet.",
+  "finderOnHandModeHint": "Nada selecionado – mostrando receitas com seus ingredientes disponíveis. Selecione ingredientes ou utensílios para buscar algo específico."
 }

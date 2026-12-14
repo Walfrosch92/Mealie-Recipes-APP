@@ -1527,5 +1527,6 @@
   "moveToListAction": "別のリストに移動",
   "moveToListTitle": "どのリストに移動しますか？",
   "movedToList": "{list}に移動しました",
-  "moveToListOffline": "移動にはインターネット接続が必要です。"
+  "moveToListOffline": "移動にはインターネット接続が必要です。",
+  "finderOnHandModeHint": "何も選択されていません – 手元にある材料で作れるレシピを表示しています。特定のものを探すには材料や道具を選択してください。"
 }

@@ -210,10 +210,8 @@ Future<void> flushOfflineCooked(ProviderContainer container) async {
     while (actions.isNotEmpty) {
       final a = actions.first;
       try {
-        await api.triggerRecipeAction(
-            a['actionId'] as String? ?? '',
-            a['slug'] as String? ?? '',
-            (a['scale'] as num?)?.toDouble() ?? 1);
+        await api.triggerRecipeAction(a['actionId'] as String? ?? '',
+            a['slug'] as String? ?? '', (a['scale'] as num?)?.toDouble() ?? 1);
         LogManager.shared.log('⚡ Rezept-Aktion nachgesendet (${a['slug']})');
       } catch (err) {
         if (!_isFinal(err)) break;

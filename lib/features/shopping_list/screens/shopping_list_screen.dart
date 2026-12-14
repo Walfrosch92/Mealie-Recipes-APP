@@ -3,7 +3,7 @@ import '../../../core/utils/platform_features.dart';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/shimmer.dart';
 import '../../../shared/widgets/swipe_context_menu.dart';
 import '../../../shared/widgets/tap_area.dart';

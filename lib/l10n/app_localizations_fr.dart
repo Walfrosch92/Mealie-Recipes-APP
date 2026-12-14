@@ -5341,6 +5341,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get moveToListOffline =>
       'Le déplacement nécessite une connexion Internet.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Rien de sélectionné – voici les recettes réalisables avec vos ingrédients à disposition. Sélectionnez des ingrédients ou des ustensiles pour une recherche précise.';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).

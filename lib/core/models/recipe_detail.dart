@@ -92,7 +92,8 @@ class RecipeDetail {
     final y = recipeYield;
     if (y == null) return null;
     final m = RegExp(r'\d+([.,]\d+)?').firstMatch(y);
-    final v = m == null ? null : double.tryParse(m.group(0)!.replaceAll(',', '.'));
+    final v =
+        m == null ? null : double.tryParse(m.group(0)!.replaceAll(',', '.'));
     return (v == null || v <= 0) ? null : v;
   }
 
@@ -904,9 +905,8 @@ class IngredientSubstitute {
     if (raw is! Map) return null;
     final food = raw['substituteFood'] ?? raw['substitute_food'];
     final f = food is Map ? food : const {};
-    final foodId = _safeString(raw['substituteFoodId'] ??
-            raw['substitute_food_id'] ??
-            f['id'])
+    final foodId = _safeString(
+            raw['substituteFoodId'] ?? raw['substitute_food_id'] ?? f['id'])
         ?.trim();
     final note = _safeString(raw['note'])?.trim();
     final name = _safeString(f['name'])?.trim();

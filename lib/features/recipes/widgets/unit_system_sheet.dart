@@ -2,7 +2,7 @@
 // Gegenstück zu Mealie-Webs RecipeUnitSystemButton. Die Wahl gilt wie dort
 // für alle Rezepte (gerätelokal) und ändert nur die Anzeige.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';

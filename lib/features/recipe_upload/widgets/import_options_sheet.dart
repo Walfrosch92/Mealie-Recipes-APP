@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/sheet_title.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -154,8 +154,8 @@ class _ImportOptionsSheet extends ConsumerWidget {
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               activeTrackColor: AppTokens.accent,
-              secondary: const Icon(Icons.auto_fix_high,
-                  color: AppTokens.accentDeep),
+              secondary:
+                  const Icon(Icons.auto_fix_high, color: AppTokens.accentDeep),
               title: Text(l.importParseAfterTitle),
               subtitle: Text(l.importParseAfterHint,
                   style: TextStyle(color: context.appFgSub, fontSize: 13)),

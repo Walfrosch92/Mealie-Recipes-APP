@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/tap_area.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +13,7 @@ import '../../../shared/widgets/gradient_button.dart';
 import '../../../shared/widgets/multi_select_sheet.dart';
 import '../../../shared/widgets/query_filter_editor.dart';
 import '../../../core/utils/cookbook_query_filter.dart';
+import '../../../core/utils/mealie_version.dart';
 import '../../../shared/widgets/recipe_image.dart';
 import '../../cooking_mode/widgets/cooking_mode_fab.dart';
 import '../../organizers/providers/organizers_provider.dart';
@@ -48,13 +49,17 @@ class _LeftoverFinderScreenState extends ConsumerState<LeftoverFinderScreen> {
   void initState() {
     super.initState();
     final food = widget.initialFood;
-    if (food != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          ref.read(recipeFinderProvider.notifier).showRecipesWithFood(food);
-        }
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final n = ref.read(recipeFinderProvider.notifier);
+      if (food != null) {
+        n.showRecipesWithFood(food);
+      } else {
+        // Mealie ≥ 3.33 ohne Auswahl: gleich mit den vorrätigen
+        // Lebensmitteln suchen (wie die Webapp beim Öffnen).
+        n.ensureInitialSearch();
+      }
+    });
   }
 
   @override
@@ -63,6 +68,13 @@ class _LeftoverFinderScreenState extends ConsumerState<LeftoverFinderScreen> {
     final st = ref.watch(recipeFinderProvider);
     final n = ref.read(recipeFinderProvider.notifier);
     final p = st.prefs;
+    // Server-Version kommt evtl. erst nach dem Öffnen → dann nachholen.
+    ref.listen<bool>(mealie333Provider, (_, now) {
+      if (now) n.ensureInitialSearch();
+    });
+    ref.watch(mealie333Provider);
+    final onHandMode = n.onHandMode(p);
+    final showResults = p.hasSelection || onHandMode;
     final ready = st.results.where((r) => r.readyToMake).toList();
     final almost = st.results.where((r) => !r.readyToMake).toList();
 
@@ -153,7 +165,13 @@ class _LeftoverFinderScreenState extends ConsumerState<LeftoverFinderScreen> {
                   _OfflineHint(text: l.filterOfflineIgnored),
                   const SizedBox(height: 14),
                 ],
-                if (!p.hasSelection)
+                if (onHandMode) ...[
+                  _OfflineHint(
+                      text: l.finderOnHandModeHint,
+                      icon: Icons.kitchen_rounded),
+                  const SizedBox(height: 14),
+                ],
+                if (!showResults)
                   const SizedBox.shrink()
                 else if (st.loading && st.results.isEmpty)
                   Padding(
@@ -399,7 +417,8 @@ class _ChipWrap extends StatelessWidget {
 
 class _OfflineHint extends StatelessWidget {
   final String text;
-  const _OfflineHint({required this.text});
+  final IconData icon;
+  const _OfflineHint({required this.text, this.icon = Icons.cloud_off_rounded});
 
   @override
   Widget build(BuildContext context) => Container(
@@ -409,7 +428,7 @@ class _OfflineHint extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppTokens.rSm),
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.cloud_off_rounded, size: 18, color: context.appFgSub),
+          Icon(icon, size: 18, color: context.appFgSub),
           const SizedBox(width: 10),
           Expanded(
             child: Text(text,

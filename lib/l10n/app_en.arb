@@ -3402,5 +3402,7 @@
   "movedToList": "Moved to {list}",
   "@movedToList": {"placeholders": {"list": {"type": "String"}}},
   "moveToListOffline": "Moving needs an internet connection.",
-  "@moveToListOffline": {}
+  "@moveToListOffline": {},
+  "finderOnHandModeHint": "Nothing selected – showing recipes you can make with your ingredients on hand. Select ingredients or tools to search for something specific.",
+  "@finderOnHandModeHint": {}
 }

@@ -5357,4 +5357,8 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get moveToListOffline =>
       'Для переміщення потрібне підключення до інтернету.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Нічого не вибрано – показано рецепти з наявними продуктами. Виберіть продукти або приладдя для точного пошуку.';
 }

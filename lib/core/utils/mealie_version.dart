@@ -49,3 +49,9 @@ final mealie331Provider = Provider<bool>(
 /// Gruppen-Einstellung „Nicht-KI-Importe mit KI anreichern".
 final mealie332Provider = Provider<bool>(
     (ref) => mealieVersionAtLeast(ref.watch(serverVersionProvider), 3, 32));
+
+/// Mealie ≥ 3.33: Rezept-Suche ohne Auswahl nutzt die vorrätigen
+/// Lebensmittel des Haushalts; „Zuletzt gekocht" lässt sich von Hand setzen
+/// und löschen (PATCH …/last-made mit `timestamp: null`).
+final mealie333Provider = Provider<bool>(
+    (ref) => mealieVersionAtLeast(ref.watch(serverVersionProvider), 3, 33));

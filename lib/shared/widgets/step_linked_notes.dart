@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
@@ -100,8 +100,8 @@ class StepLinkedNotesList extends ConsumerWidget {
             text: n.text,
             serverUrl: settings?.serverUrl,
             apiToken: settings?.apiToken,
-            style: TextStyle(
-                color: context.appFgSub, fontSize: 14, height: 1.4),
+            style:
+                TextStyle(color: context.appFgSub, fontSize: 14, height: 1.4),
           ),
         ],
       ],

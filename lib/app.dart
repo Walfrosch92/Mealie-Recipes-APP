@@ -1,12 +1,15 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import 'features/users/screens/api_tokens_screen.dart';
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'core/desktop/desktop_sidebar.dart';
 import 'shared/widgets/app_back_button.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
@@ -205,7 +208,8 @@ final _routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(
                   path: ':slug/edit',
                   parentNavigatorKey: _rootNavigatorKey,
-                  pageBuilder: (ctx, state) => _animatedPage(state,
+                  pageBuilder: (ctx, state) => _animatedPage(
+                      state,
                       RecipeEditScreen(
                           slug: state.pathParameters['slug']!,
                           // ?parse=1: nach einem Import direkt den

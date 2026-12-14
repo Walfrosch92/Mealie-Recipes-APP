@@ -11,6 +11,10 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  # Flutter 3.50: Material/Cupertino als eigene Pakete (material.dart und
+  # die Global*Localizations aus flutter/flutter_localizations sind veraltet).
+  material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
 
   # State Management
   flutter_riverpod: ^2.5.1
@@ -81,7 +85,7 @@ dependencies:
   desktop_drop: ^0.8.4
 
   # Swipe actions (edit/delete) — mirrors iOS swipeActions
-  flutter_slidable: ^4.0.3
+  flutter_slidable: ^5.2.0
 
   # Google Sign-In + Tasks API (Android equivalent of iOS Reminders import)
   # Bleibt bewusst auf 6.x: google_sign_in 7.x ersetzt die imperative
@@ -92,7 +96,7 @@ dependencies:
   # tierung des Google-Tasks-Imports, nicht ohne Live-Test des
   # OAuth-Consent-Flows zu verantworten.
   google_sign_in: ^6.2.2
-  googleapis: ^13.2.0
+  googleapis: ^19.0.0
   http: ^1.2.2
 
   # Device info (for P2P device naming)
@@ -119,8 +123,6 @@ dependencies:
   # war schon transitiv im Projekt; gezeichnet wird selbst (CustomPainter).
   qr: ^3.0.2
 
-  # Icons
-  cupertino_icons: ^2.0.0
 
   # Standort (Issue #29 "Erinnere mich zum Einkaufen"): Positionsabfrage +
   # Berechtigungen für die geofence-basierte Einkaufserinnerung. Das

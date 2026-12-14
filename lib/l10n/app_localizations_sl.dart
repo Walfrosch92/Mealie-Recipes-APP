@@ -5355,4 +5355,8 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get moveToListOffline =>
       'Za premikanje je potrebna internetna povezava.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Nič ni izbrano – prikazani so recepti s sestavinami pri roki. Izberi sestavine ali pripomočke za ciljno iskanje.';
 }

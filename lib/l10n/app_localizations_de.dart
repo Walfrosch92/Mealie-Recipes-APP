@@ -5314,4 +5314,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get moveToListOffline =>
       'Zum Verschieben wird eine Internetverbindung benötigt.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Nichts ausgewählt – gezeigt werden Rezepte mit deinen Zutaten zu Hand. Wähle Zutaten oder Utensilien, um gezielt zu suchen.';
 }

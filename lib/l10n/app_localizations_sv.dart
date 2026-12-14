@@ -5289,4 +5289,8 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get moveToListOffline => 'Flytt kräver internetanslutning.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Inget valt – visar recept med ingredienser som finns hemma. Välj ingredienser eller redskap för att söka efter något särskilt.';
 }

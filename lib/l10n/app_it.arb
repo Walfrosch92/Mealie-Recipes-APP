@@ -1527,5 +1527,6 @@
   "moveToListAction": "Sposta in un’altra lista",
   "moveToListTitle": "In quale lista spostare?",
   "movedToList": "Spostato in {list}",
-  "moveToListOffline": "Per spostare serve una connessione a Internet."
+  "moveToListOffline": "Per spostare serve una connessione a Internet.",
+  "finderOnHandModeHint": "Nessuna selezione: vengono mostrate le ricette con gli ingredienti a mano. Seleziona ingredienti o utensili per cercare qualcosa di preciso."
 }

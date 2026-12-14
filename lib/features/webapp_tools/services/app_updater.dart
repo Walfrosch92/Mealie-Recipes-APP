@@ -245,8 +245,8 @@ class AppUpdateNotifier extends Notifier<UpdateState> {
         return await run();
       } catch (e) {
         if (attempt >= waits.length || !isGithubUnavailable(e)) rethrow;
-        LogManager.shared
-            .log('⬆️ GitHub nicht erreichbar, neuer Versuch ${attempt + 2}: $e');
+        LogManager.shared.log(
+            '⬆️ GitHub nicht erreichbar, neuer Versuch ${attempt + 2}: $e');
         await Future<void>.delayed(waits[attempt]);
       }
     }

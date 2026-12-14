@@ -1527,5 +1527,6 @@
   "moveToListAction": "Başka listeye taşı",
   "moveToListTitle": "Hangi listeye taşınsın?",
   "movedToList": "{list} listesine taşındı",
-  "moveToListOffline": "Taşımak için internet bağlantısı gerekir."
+  "moveToListOffline": "Taşımak için internet bağlantısı gerekir.",
+  "finderOnHandModeHint": "Hiçbir şey seçilmedi – elindeki malzemelerle yapabileceğin tarifler gösteriliyor. Belirli bir şey aramak için malzeme veya araç seç."
 }

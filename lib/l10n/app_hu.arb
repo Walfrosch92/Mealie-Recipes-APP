@@ -1527,5 +1527,6 @@
   "moveToListAction": "Áthelyezés másik listára",
   "moveToListTitle": "Melyik listára helyezzük át?",
   "movedToList": "Áthelyezve ide: {list}",
-  "moveToListOffline": "Az áthelyezéshez internetkapcsolat szükséges."
+  "moveToListOffline": "Az áthelyezéshez internetkapcsolat szükséges.",
+  "finderOnHandModeHint": "Nincs kiválasztva semmi – a kéznél lévő összetevőkkel elkészíthető receptek láthatók. Válassz összetevőket vagy eszközöket a célzott kereséshez."
 }

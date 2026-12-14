@@ -5315,4 +5315,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get moveToListOffline => 'Para mover se necesita conexión a internet.';
+
+  @override
+  String get finderOnHandModeHint =>
+      'Nada seleccionado: se muestran recetas con tus ingredientes a mano. Selecciona ingredientes o utensilios para buscar algo concreto.';
 }

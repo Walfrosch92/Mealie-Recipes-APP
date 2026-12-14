@@ -346,9 +346,9 @@ List<Map<String, dynamic>> _mapShoppingForWatch(
   // gleiche Artikel zusammen; erledigte zuletzt abgehakt oben. Vorher
   // alphabetisch — die Uhr wich seit der Webapp-Angleichung von der App ab.
   final webOrder = {
-    for (final (i, item) in sortShoppingItemsLikeWebapp(
-            items.where((i) => !i.checked).toList())
-        .indexed)
+    for (final (i, item)
+        in sortShoppingItemsLikeWebapp(items.where((i) => !i.checked).toList())
+            .indexed)
       item.id: i
   };
   final unchecked = items.where((i) => !i.checked).toList()

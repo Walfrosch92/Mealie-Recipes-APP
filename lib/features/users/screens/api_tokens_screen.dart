@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
@@ -86,8 +86,8 @@ class _ApiTokensScreenState extends ConsumerState<ApiTokensScreen> {
   Future<void> _delete(Map<String, dynamic> t) async {
     final l = AppLocalizations.of(context)!;
     final name = t['name']?.toString() ?? '';
-    final ok = await confirmTool(context,
-        message: l.apiTokenDeleteConfirm(name));
+    final ok =
+        await confirmTool(context, message: l.apiTokenDeleteConfirm(name));
     if (!ok || !mounted) return;
     setState(() => _busy = true);
     try {
@@ -131,8 +131,7 @@ class _ApiTokensScreenState extends ConsumerState<ApiTokensScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: FilledButton.icon(
-                onPressed:
-                    _busy || _name.text.trim().isEmpty ? null : _create,
+                onPressed: _busy || _name.text.trim().isEmpty ? null : _create,
                 icon: const Icon(Icons.add_rounded),
                 label: Text(l.apiTokenGenerate),
               ),
