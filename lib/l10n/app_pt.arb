@@ -1624,5 +1624,11 @@
   "mealplanReorderConflict": "O planejamento de refeições foi alterado nesse meio-tempo e foi recarregado. Tente novamente.",
   "mealplanReorderFailed": "Não foi possível alterar a ordem",
   "aiEnrichNonAiImports": "Enriquecer importações sem IA",
-  "aiEnrichNonAiImportsDescription": "Usa IA para melhorar receitas importadas sem ela, como vincular ingredientes às etapas e sugerir tags"
+  "aiEnrichNonAiImportsDescription": "Usa IA para melhorar receitas importadas sem ela, como vincular ingredientes às etapas e sugerir tags",
+  "shoppingPickListTitle": "Em qual lista?",
+  "shoppingPerIngredientListHint": "Toque no ícone de lista ao lado de um ingrediente para enviá-lo a outra lista.",
+  "moveToListAction": "Mover para outra lista",
+  "moveToListTitle": "Mover para qual lista?",
+  "movedToList": "Movido para {list}",
+  "moveToListOffline": "Para mover é preciso conexão com a internet."
 }

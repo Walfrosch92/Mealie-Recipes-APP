@@ -5285,4 +5285,26 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Gebruikt AI om recepten die zonder recept zijn geïmporteerd te verbeteren, zoals het koppelen van ingrediënten aan stappen en het suggereren van labels';
+
+  @override
+  String get shoppingPickListTitle => 'Naar welke lijst?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Tik op het lijstpictogram naast een ingrediënt om het naar een andere lijst te sturen.';
+
+  @override
+  String get moveToListAction => 'Naar andere lijst verplaatsen';
+
+  @override
+  String get moveToListTitle => 'Naar welke lijst verplaatsen?';
+
+  @override
+  String movedToList(String list) {
+    return 'Verplaatst naar $list';
+  }
+
+  @override
+  String get moveToListOffline =>
+      'Voor verplaatsen is een internetverbinding nodig.';
 }

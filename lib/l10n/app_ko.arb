@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "그사이 식단이 변경되어 다시 불러왔어요. 다시 시도해 주세요.",
   "mealplanReorderFailed": "순서를 변경하지 못했어요",
   "aiEnrichNonAiImports": "AI 없이 가져온 레시피 보강",
-  "aiEnrichNonAiImportsDescription": "AI 없이 가져온 레시피를 AI로 개선해요. 예: 재료를 단계에 연결하고 태그를 제안"
+  "aiEnrichNonAiImportsDescription": "AI 없이 가져온 레시피를 AI로 개선해요. 예: 재료를 단계에 연결하고 태그를 제안",
+  "shoppingPickListTitle": "어느 목록에 추가할까요?",
+  "shoppingPerIngredientListHint": "재료 옆의 목록 아이콘을 탭하면 다른 목록으로 보낼 수 있어요.",
+  "moveToListAction": "다른 목록으로 이동",
+  "moveToListTitle": "어느 목록으로 이동할까요?",
+  "movedToList": "{list}(으)로 이동했어요",
+  "moveToListOffline": "이동하려면 인터넷 연결이 필요해요."
 }

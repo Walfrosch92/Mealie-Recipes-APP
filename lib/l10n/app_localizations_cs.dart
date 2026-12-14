@@ -5327,4 +5327,25 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Pomocí AI vylepšuje recepty importované bez ní, například propojením ingrediencí s kroky a návrhem štítků';
+
+  @override
+  String get shoppingPickListTitle => 'Do kterého seznamu?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Klepnutím na ikonu seznamu u ingredience ji pošlete do jiného seznamu.';
+
+  @override
+  String get moveToListAction => 'Přesunout do jiného seznamu';
+
+  @override
+  String get moveToListTitle => 'Do kterého seznamu přesunout?';
+
+  @override
+  String movedToList(String list) {
+    return 'Přesunuto do: $list';
+  }
+
+  @override
+  String get moveToListOffline => 'Přesun vyžaduje připojení k internetu.';
 }

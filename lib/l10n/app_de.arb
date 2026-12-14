@@ -1533,5 +1533,11 @@
   "mealplanReorderConflict": "Der Essensplan wurde zwischenzeitlich geändert und neu geladen. Bitte versuche es noch einmal.",
   "mealplanReorderFailed": "Reihenfolge konnte nicht geändert werden",
   "aiEnrichNonAiImports": "Importe ohne KI anreichern",
-  "aiEnrichNonAiImportsDescription": "Verbessert ohne KI importierte Rezepte mithilfe von KI, z. B. durch das Verknüpfen von Zutaten mit Schritten und das Vorschlagen von Schlagwörtern"
+  "aiEnrichNonAiImportsDescription": "Verbessert ohne KI importierte Rezepte mithilfe von KI, z. B. durch das Verknüpfen von Zutaten mit Schritten und das Vorschlagen von Schlagwörtern",
+  "shoppingPickListTitle": "In welche Liste?",
+  "shoppingPerIngredientListHint": "Tippe auf das Listen-Symbol neben einer Zutat, um sie in eine andere Liste zu schicken.",
+  "moveToListAction": "In andere Liste verschieben",
+  "moveToListTitle": "In welche Liste verschieben?",
+  "movedToList": "Verschoben nach {list}",
+  "moveToListOffline": "Zum Verschieben wird eine Internetverbindung benötigt."
 }

@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "Jídelníček se mezitím změnil a byl znovu načten. Zkuste to prosím znovu.",
   "mealplanReorderFailed": "Pořadí se nepodařilo změnit",
   "aiEnrichNonAiImports": "Obohatit importy bez AI",
-  "aiEnrichNonAiImportsDescription": "Pomocí AI vylepšuje recepty importované bez ní, například propojením ingrediencí s kroky a návrhem štítků"
+  "aiEnrichNonAiImportsDescription": "Pomocí AI vylepšuje recepty importované bez ní, například propojením ingrediencí s kroky a návrhem štítků",
+  "shoppingPickListTitle": "Do kterého seznamu?",
+  "shoppingPerIngredientListHint": "Klepnutím na ikonu seznamu u ingredience ji pošlete do jiného seznamu.",
+  "moveToListAction": "Přesunout do jiného seznamu",
+  "moveToListTitle": "Do kterého seznamu přesunout?",
+  "movedToList": "Přesunuto do: {list}",
+  "moveToListOffline": "Přesun vyžaduje připojení k internetu."
 }

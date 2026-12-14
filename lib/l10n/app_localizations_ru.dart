@@ -5345,4 +5345,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Использует ИИ для улучшения рецептов, импортированных без него, например связывает ингредиенты с шагами и предлагает теги';
+
+  @override
+  String get shoppingPickListTitle => 'В какой список?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Нажмите значок списка рядом с ингредиентом, чтобы отправить его в другой список.';
+
+  @override
+  String get moveToListAction => 'Переместить в другой список';
+
+  @override
+  String get moveToListTitle => 'В какой список переместить?';
+
+  @override
+  String movedToList(String list) {
+    return 'Перемещено в $list';
+  }
+
+  @override
+  String get moveToListOffline =>
+      'Для перемещения нужно подключение к интернету.';
 }

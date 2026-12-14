@@ -330,8 +330,11 @@ typedef IngredientDisplay = ({String amount, String name});
 /// skaliert mit [multiplier]. 1:1 zur Logik in RecipeDetailScreen.
 /// [unitSystem]: Einheiten-Umrechnung wie Mealie-Web (nur Anzeige; `null` =
 /// wie angegeben).
+/// [includeFoodNote]: `false`, wenn der Aufrufer die Notiz einer Zutat MIT
+/// Lebensmittel selbst als eigene Zeile darunter zeigt (Kochmodus-Liste,
+/// Issue #58) — sonst stünde sie doppelt da.
 IngredientDisplay ingredientDisplayParts(Ingredient ing, double multiplier,
-    {UnitSystem? unitSystem}) {
+    {UnitSystem? unitSystem, bool includeFoodNote = true}) {
   if (unitSystem != null) {
     ing = convertIngredient(ing, unitSystem,
         scale: multiplier, lang: currentAppL10n?.localeName ?? 'en');
@@ -376,7 +379,9 @@ IngredientDisplay ingredientDisplayParts(Ingredient ing, double multiplier,
     final food = ing.food!;
     n.add(pluralize(food.name!, food.pluralName,
         usePlural && _pluralFoodWith(hasUnit: hasQty && hasUnit)));
-    if (ing.note?.isNotEmpty == true) n.add('(${ing.note})');
+    if (includeFoodNote && ing.note?.isNotEmpty == true) {
+      n.add('(${ing.note})');
+    }
   } else if (ing.note?.isNotEmpty == true) {
     n.add(ing.note!);
   }

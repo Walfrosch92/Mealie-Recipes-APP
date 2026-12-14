@@ -1533,5 +1533,11 @@
   "mealplanReorderConflict": "Le menu a été modifié entre-temps et a été rechargé. Veuillez réessayer.",
   "mealplanReorderFailed": "Impossible de modifier l'ordre",
   "aiEnrichNonAiImports": "Enrichir les importations non créées avec l'IA",
-  "aiEnrichNonAiImportsDescription": "Utilise l'IA pour améliorer les recettes importées sans elle, comme lier des ingrédients à des étapes et suggérer des étiquettes"
+  "aiEnrichNonAiImportsDescription": "Utilise l'IA pour améliorer les recettes importées sans elle, comme lier des ingrédients à des étapes et suggérer des étiquettes",
+  "shoppingPickListTitle": "Dans quelle liste ?",
+  "shoppingPerIngredientListHint": "Touchez l’icône de liste à côté d’un ingrédient pour l’envoyer dans une autre liste.",
+  "moveToListAction": "Déplacer vers une autre liste",
+  "moveToListTitle": "Déplacer vers quelle liste ?",
+  "movedToList": "Déplacé vers {list}",
+  "moveToListOffline": "Le déplacement nécessite une connexion Internet."
 }

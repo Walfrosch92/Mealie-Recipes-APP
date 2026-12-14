@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "Il piano pasti è stato modificato nel frattempo ed è stato ricaricato. Riprova.",
   "mealplanReorderFailed": "Impossibile modificare l'ordine",
   "aiEnrichNonAiImports": "Arricchisci le importazioni senza IA",
-  "aiEnrichNonAiImportsDescription": "Usa l'IA per migliorare le ricette importate senza di essa, ad esempio collegando gli ingredienti ai passaggi e suggerendo tag"
+  "aiEnrichNonAiImportsDescription": "Usa l'IA per migliorare le ricette importate senza di essa, ad esempio collegando gli ingredienti ai passaggi e suggerendo tag",
+  "shoppingPickListTitle": "In quale lista?",
+  "shoppingPerIngredientListHint": "Tocca l’icona della lista accanto a un ingrediente per inviarlo a un’altra lista.",
+  "moveToListAction": "Sposta in un’altra lista",
+  "moveToListTitle": "In quale lista spostare?",
+  "movedToList": "Spostato in {list}",
+  "moveToListOffline": "Per spostare serve una connessione a Internet."
 }

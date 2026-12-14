@@ -560,8 +560,8 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
               if (_hasItems(checked: true)) ...[
                 _menuItem(context, 'uncheckAll', Icons.remove_done_rounded,
                     l.shoppingUncheckAll),
-                _menuItem(context, 'deleteChecked',
-                    Icons.delete_sweep_outlined, l.shoppingDeleteChecked),
+                _menuItem(context, 'deleteChecked', Icons.delete_sweep_outlined,
+                    l.shoppingDeleteChecked),
               ],
               if (_hasItems(checked: false) || _hasItems(checked: true))
                 const PopupMenuDivider(),
@@ -1479,7 +1479,50 @@ class _CompletedSection extends StatelessWidget {
 // Item row — mirrors iOS ShoppingListItemView
 // ---------------------------------------------------------------------------
 
-class _ItemRow extends StatefulWidget {
+/// „In andere Liste verschieben" (Issue #59) — gemeinsam für Wisch-Aktion
+/// und Bearbeiten-Sheet: Ziel-Liste wählen, verschieben, Snackbar zeigen.
+/// Rückgabe: true = verschoben, false = fehlgeschlagen, null = abgebrochen.
+Future<bool?> _pickListAndMoveItem(
+  BuildContext context,
+  WidgetRef ref,
+  ShoppingItem item, {
+  void Function(bool busy)? onBusy,
+}) async {
+  final l = AppLocalizations.of(context)!;
+  final messenger = ScaffoldMessenger.of(context);
+  final current = item.shoppingListId ??
+      ref.read(settingsProvider).valueOrNull?.shoppingListId;
+  final target = await showShoppingListPickSheet(context,
+      title: l.moveToListTitle, excludeId: current);
+  if (target == null) return null;
+  var targetName = '';
+  for (final m in ref.read(shoppingListsProvider).valueOrNull ?? const []) {
+    if (m['id'] == target) targetName = shoppingListName(m);
+  }
+  onBusy?.call(true);
+  try {
+    final ok =
+        await ref.read(shoppingListProvider.notifier).moveItem(item, target);
+    onBusy?.call(false);
+    if (!ok) {
+      messenger.showSnackBar(SnackBar(content: Text(l.moveToListOffline)));
+      return false;
+    }
+    HapticFeedback.mediumImpact();
+    messenger.showSnackBar(SnackBar(
+      content: Text(l.movedToList(targetName)),
+      duration: const Duration(seconds: 2),
+    ));
+    return true;
+  } catch (e) {
+    onBusy?.call(false);
+    messenger.showSnackBar(
+        SnackBar(content: Text(userErrorMessage(e, l.errorGeneric))));
+    return false;
+  }
+}
+
+class _ItemRow extends ConsumerStatefulWidget {
   final ShoppingItem item;
   final bool isPendingAdd;
   final List<ShoppingLabel> availableLabels;
@@ -1503,10 +1546,10 @@ class _ItemRow extends StatefulWidget {
   });
 
   @override
-  State<_ItemRow> createState() => _ItemRowState();
+  ConsumerState<_ItemRow> createState() => _ItemRowState();
 }
 
-class _ItemRowState extends State<_ItemRow> {
+class _ItemRowState extends ConsumerState<_ItemRow> {
   late double _qty;
 
   /// Schrittweite der +/- Knöpfe als Nenner (1 = ganze Schritte, 8 =
@@ -1590,18 +1633,28 @@ class _ItemRowState extends State<_ItemRow> {
         : null;
     double step(int direction) => metric != null
         ? stepMetricQuantity(shownQty, direction, metric)
-        : stepQuantity(
-            shownQty, direction, (!exact && hasUnit) ? 1 : _stepDen);
+        : stepQuantity(shownQty, direction, (!exact && hasUnit) ? 1 : _stepDen);
 
     final l = AppLocalizations.of(context)!;
+    final canMove =
+        (ref.watch(shoppingListsProvider).valueOrNull?.length ?? 0) > 1;
     return SwipeContextMenu(
         child: Slidable(
       key: ValueKey(item.id),
       groupTag: 'shopping-items',
       endActionPane: ActionPane(
         motion: const DrawerMotion(),
-        extentRatio: AppTokens.swipeExtent(2),
+        extentRatio: AppTokens.swipeExtent(canMove ? 3 : 2),
         children: [
+          // In andere Liste verschieben (Issue #59) — nur bei mehreren Listen.
+          if (canMove)
+            SlidableAction(
+              onPressed: (_) => _pickListAndMoveItem(context, ref, item),
+              backgroundColor: AppTokens.swipeSecondary,
+              foregroundColor: Colors.white,
+              icon: Icons.drive_file_move_outline,
+              label: l.mealplanMoveAction,
+            ),
           // Bearbeiten (blue) — opens category picker, mirrors iOS edit action
           SlidableAction(
             onPressed: (_) => _showCategoryPicker(),
@@ -1888,6 +1941,19 @@ class _EditItemSheetState extends ConsumerState<_EditItemSheet> {
     });
   }
 
+  bool _moving = false;
+
+  /// Artikel in eine andere Liste verschieben (Issue #59). Ungespeicherte
+  /// Änderungen im Sheet gehen dabei bewusst nicht mit — verschoben wird
+  /// der Artikel, wie er auf der Liste steht.
+  Future<void> _moveToOtherList() async {
+    final moved =
+        await _pickListAndMoveItem(context, ref, widget.item, onBusy: (b) {
+      if (mounted) setState(() => _moving = b);
+    });
+    if (moved == true && mounted) Navigator.pop(context);
+  }
+
   void _save() {
     final clearLabel = _labelId == null;
     final label = clearLabel
@@ -2063,6 +2129,27 @@ class _EditItemSheetState extends ConsumerState<_EditItemSheet> {
             ),
           ),
           const SizedBox(height: 20),
+
+          // In andere Liste verschieben (Issue #59) — nur, wenn der
+          // Haushalt mehr als eine Einkaufsliste hat.
+          if ((ref.watch(shoppingListsProvider).valueOrNull?.length ?? 0) >
+              1) ...[
+            Center(
+              child: TextButton.icon(
+                onPressed: _moving ? null : _moveToOtherList,
+                icon: _moving
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.drive_file_move_outline, size: 20),
+                label: Text(l.moveToListAction),
+                style:
+                    TextButton.styleFrom(foregroundColor: AppTokens.accentDeep),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
 
           // Save
           GradientButton(label: l.save, onTap: _save),

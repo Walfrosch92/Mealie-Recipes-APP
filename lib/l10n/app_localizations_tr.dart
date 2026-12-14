@@ -5278,4 +5278,25 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Yapay zekâ olmadan içe aktarılan tarifleri yapay zekâ ile iyileştirir; örneğin malzemeleri adımlara bağlar ve etiket önerir';
+
+  @override
+  String get shoppingPickListTitle => 'Hangi listeye?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Bir malzemeyi başka bir listeye göndermek için yanındaki liste simgesine dokunun.';
+
+  @override
+  String get moveToListAction => 'Başka listeye taşı';
+
+  @override
+  String get moveToListTitle => 'Hangi listeye taşınsın?';
+
+  @override
+  String movedToList(String list) {
+    return '$list listesine taşındı';
+  }
+
+  @override
+  String get moveToListOffline => 'Taşımak için internet bağlantısı gerekir.';
 }

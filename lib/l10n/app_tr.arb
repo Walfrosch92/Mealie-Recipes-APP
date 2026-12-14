@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "Yemek planı bu arada değişti ve yeniden yüklendi. Lütfen tekrar deneyin.",
   "mealplanReorderFailed": "Sıralama değiştirilemedi",
   "aiEnrichNonAiImports": "Yapay zekâ olmadan yapılan içe aktarmaları zenginleştir",
-  "aiEnrichNonAiImportsDescription": "Yapay zekâ olmadan içe aktarılan tarifleri yapay zekâ ile iyileştirir; örneğin malzemeleri adımlara bağlar ve etiket önerir"
+  "aiEnrichNonAiImportsDescription": "Yapay zekâ olmadan içe aktarılan tarifleri yapay zekâ ile iyileştirir; örneğin malzemeleri adımlara bağlar ve etiket önerir",
+  "shoppingPickListTitle": "Hangi listeye?",
+  "shoppingPerIngredientListHint": "Bir malzemeyi başka bir listeye göndermek için yanındaki liste simgesine dokunun.",
+  "moveToListAction": "Başka listeye taşı",
+  "moveToListTitle": "Hangi listeye taşınsın?",
+  "movedToList": "{list} listesine taşındı",
+  "moveToListOffline": "Taşımak için internet bağlantısı gerekir."
 }

@@ -5333,4 +5333,26 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Uporablja umetno inteligenco za izboljšanje receptov, uvoženih brez nje – na primer s povezovanjem sestavin s koraki priprave in predlaganjem oznak';
+
+  @override
+  String get shoppingPickListTitle => 'Na kateri seznam?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Tapni ikono seznama ob sestavini, da jo pošlješ na drug seznam.';
+
+  @override
+  String get moveToListAction => 'Premakni na drug seznam';
+
+  @override
+  String get moveToListTitle => 'Na kateri seznam premaknem?';
+
+  @override
+  String movedToList(String list) {
+    return 'Premaknjeno na $list';
+  }
+
+  @override
+  String get moveToListOffline =>
+      'Za premikanje je potrebna internetna povezava.';
 }

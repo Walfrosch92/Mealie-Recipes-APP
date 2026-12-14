@@ -73,10 +73,12 @@ class ShoppingItem {
     bool clearUnit = false,
     bool clearFood = false,
     String? updatedAt,
+    // Andere Einkaufsliste („In andere Liste verschieben", Issue #59).
+    String? shoppingListId,
   }) {
     return ShoppingItem(
       id: id,
-      shoppingListId: shoppingListId,
+      shoppingListId: shoppingListId ?? this.shoppingListId,
       checked: checked ?? this.checked,
       position: position,
       label: clearLabel ? null : (label ?? this.label),

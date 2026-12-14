@@ -5279,4 +5279,25 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Benytter AI til at forbedre opskrifter, der er importeret uden AI, såsom ved at linke ingredienser til tilberedningsskridt og foreslå mærkater';
+
+  @override
+  String get shoppingPickListTitle => 'Til hvilken liste?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Tryk på listeikonet ved en ingrediens for at sende den til en anden liste.';
+
+  @override
+  String get moveToListAction => 'Flyt til en anden liste';
+
+  @override
+  String get moveToListTitle => 'Flyt til hvilken liste?';
+
+  @override
+  String movedToList(String list) {
+    return 'Flyttet til $list';
+  }
+
+  @override
+  String get moveToListOffline => 'Flytning kræver internetforbindelse.';
 }

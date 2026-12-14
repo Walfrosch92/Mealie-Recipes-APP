@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "Az étkezési terv közben megváltozott, és újratöltöttük. Próbáld újra.",
   "mealplanReorderFailed": "Nem sikerült módosítani a sorrendet",
   "aiEnrichNonAiImports": "Nem MI-alapú importálások gazdagítása",
-  "aiEnrichNonAiImportsDescription": "MI segítségével javítja a nélküle importált recepteket, például összekapcsolja a hozzávalókat a lépésekkel és címkéket javasol"
+  "aiEnrichNonAiImportsDescription": "MI segítségével javítja a nélküle importált recepteket, például összekapcsolja a hozzávalókat a lépésekkel és címkéket javasol",
+  "shoppingPickListTitle": "Melyik listára?",
+  "shoppingPerIngredientListHint": "Koppints az összetevő melletti lista ikonra, hogy másik listára küldd.",
+  "moveToListAction": "Áthelyezés másik listára",
+  "moveToListTitle": "Melyik listára helyezzük át?",
+  "movedToList": "Áthelyezve ide: {list}",
+  "moveToListOffline": "Az áthelyezéshez internetkapcsolat szükséges."
 }

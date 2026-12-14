@@ -5294,4 +5294,25 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Usa IA para mejorar las recetas importadas sin ella, por ejemplo vinculando ingredientes a los pasos y sugiriendo etiquetas';
+
+  @override
+  String get shoppingPickListTitle => '¿A qué lista?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Toca el icono de lista junto a un ingrediente para enviarlo a otra lista.';
+
+  @override
+  String get moveToListAction => 'Mover a otra lista';
+
+  @override
+  String get moveToListTitle => '¿A qué lista mover?';
+
+  @override
+  String movedToList(String list) {
+    return 'Movido a $list';
+  }
+
+  @override
+  String get moveToListOffline => 'Para mover se necesita conexión a internet.';
 }

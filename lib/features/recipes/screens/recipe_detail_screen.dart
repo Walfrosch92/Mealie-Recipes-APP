@@ -51,6 +51,7 @@ import '../../cooking_mode/providers/cooking_session_provider.dart';
 import '../../cooking_mode/widgets/cooking_mode_fab.dart';
 import '../../mealplan/providers/mealplan_provider.dart';
 import '../../shopping_list/providers/shopping_list_provider.dart';
+import '../../shopping_list/providers/shopping_lists_provider.dart';
 import '../../recipe_match/screens/recipe_match_shopping_screen.dart';
 import '../../recipe_send/services/recipe_send_service.dart';
 import '../services/recipe_pdf_service.dart';
@@ -647,6 +648,21 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     final l = AppLocalizations.of(context)!;
     final settings = ref.read(settingsProvider).valueOrNull;
     if (settings == null || settings.shoppingListId.isEmpty) return;
+    // Mehrere Einkaufslisten (Issue #59): derselbe Auswahlbildschirm wie bei
+    // „Alle Zutaten hinzufügen", mit den Haken vorausgewählt — dort lässt
+    // sich die Ziel-Liste (gesamt oder je Zutat) wählen.
+    if ((ref.read(shoppingListsProvider).valueOrNull?.length ?? 0) > 1) {
+      final added = await Navigator.of(context, rootNavigator: true).push<bool>(
+          MaterialPageRoute(
+              builder: (_) => RecipeMatchShoppingScreen(
+                  recipes: [recipe],
+                  scales: {recipe.id: _multiplier},
+                  preselected: {recipe.id: _checkedIngredients.toSet()})));
+      if (added == true && mounted) {
+        setState(() => _checkedIngredients.clear());
+      }
+      return;
+    }
     final notifier = ref.read(shoppingListProvider.notifier);
     final indices = _checkedIngredients.toList()..sort();
     setState(() => _addingSelected = true);

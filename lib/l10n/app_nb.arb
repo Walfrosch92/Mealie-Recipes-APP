@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "Måltidsplanen ble endret i mellomtiden og er lastet inn på nytt. Prøv igjen.",
   "mealplanReorderFailed": "Kunne ikke endre rekkefølgen",
   "aiEnrichNonAiImports": "Berik importer uten KI",
-  "aiEnrichNonAiImportsDescription": "Bruker KI til å forbedre oppskrifter som er importert uten KI, for eksempel ved å koble ingredienser til trinn og foreslå stikkord"
+  "aiEnrichNonAiImportsDescription": "Bruker KI til å forbedre oppskrifter som er importert uten KI, for eksempel ved å koble ingredienser til trinn og foreslå stikkord",
+  "shoppingPickListTitle": "Til hvilken liste?",
+  "shoppingPerIngredientListHint": "Trykk på listeikonet ved en ingrediens for å sende den til en annen liste.",
+  "moveToListAction": "Flytt til en annen liste",
+  "moveToListTitle": "Flytt til hvilken liste?",
+  "movedToList": "Flyttet til {list}",
+  "moveToListOffline": "Flytting krever internettforbindelse."
 }

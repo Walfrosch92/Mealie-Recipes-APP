@@ -3390,5 +3390,17 @@
   "@mealplanReorderConflict": {},
   "@mealplanReorderFailed": {},
   "@aiEnrichNonAiImports": {},
-  "@aiEnrichNonAiImportsDescription": {}
+  "@aiEnrichNonAiImportsDescription": {},
+  "shoppingPickListTitle": "Add to which list?",
+  "@shoppingPickListTitle": {},
+  "shoppingPerIngredientListHint": "Tap the list icon next to an ingredient to send it to a different list.",
+  "@shoppingPerIngredientListHint": {},
+  "moveToListAction": "Move to another list",
+  "@moveToListAction": {},
+  "moveToListTitle": "Move to which list?",
+  "@moveToListTitle": {},
+  "movedToList": "Moved to {list}",
+  "@movedToList": {"placeholders": {"list": {"type": "String"}}},
+  "moveToListOffline": "Moving needs an internet connection.",
+  "@moveToListOffline": {}
 }

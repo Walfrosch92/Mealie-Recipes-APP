@@ -5335,4 +5335,26 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Використовує ШІ для покращення рецептів, імпортованих без нього, наприклад пов\'язує інгредієнти з кроками та пропонує теги';
+
+  @override
+  String get shoppingPickListTitle => 'До якого списку?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Торкніться значка списку біля інгредієнта, щоб надіслати його до іншого списку.';
+
+  @override
+  String get moveToListAction => 'Перемістити до іншого списку';
+
+  @override
+  String get moveToListTitle => 'До якого списку перемістити?';
+
+  @override
+  String movedToList(String list) {
+    return 'Переміщено до $list';
+  }
+
+  @override
+  String get moveToListOffline =>
+      'Для переміщення потрібне підключення до інтернету.';
 }

@@ -95,3 +95,82 @@ class _SwitchSheet extends ConsumerWidget {
     );
   }
 }
+
+/// Eine Einkaufsliste AUSWÄHLEN, ohne die aktive Liste zu wechseln (Issue
+/// #59: Ziel-Liste beim Hinzufügen bzw. Verschieben). [selectedId] ist
+/// markiert, [excludeId] fehlt (z. B. die Liste, in der der Artikel schon
+/// steht). Rückgabe: gewählte Listen-ID, `null` = abgebrochen.
+Future<String?> showShoppingListPickSheet(
+  BuildContext context, {
+  required String title,
+  String? selectedId,
+  String? excludeId,
+}) =>
+    showModalBottomSheet<String>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (_) => _PickSheet(
+          title: title, selectedId: selectedId, excludeId: excludeId),
+    );
+
+class _PickSheet extends ConsumerWidget {
+  final String title;
+  final String? selectedId;
+  final String? excludeId;
+  const _PickSheet({required this.title, this.selectedId, this.excludeId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lists = [
+      for (final m in ref.watch(shoppingListsProvider).valueOrNull ??
+          const <Map<String, dynamic>>[])
+        if (m['id'] != excludeId) m,
+    ];
+    return ConstrainedBox(
+      constraints:
+          BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.7),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SheetHandle(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: SheetTitle(title),
+          ),
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              padding: const EdgeInsets.only(bottom: 16),
+              children: [
+                for (final m in lists)
+                  Builder(builder: (_) {
+                    final on = m['id'] == selectedId;
+                    return ListTile(
+                      leading: Icon(
+                        on
+                            ? Icons.radio_button_checked_rounded
+                            : Icons.radio_button_unchecked_rounded,
+                        color: on ? AppTokens.accent : context.appFgTertiary,
+                      ),
+                      title: Text(shoppingListName(m),
+                          style: TextStyle(
+                              color: context.appFg,
+                              fontWeight:
+                                  on ? FontWeight.w700 : FontWeight.w500)),
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        Navigator.of(context).pop(m['id'] as String?);
+                      },
+                    );
+                  }),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

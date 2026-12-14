@@ -5278,4 +5278,25 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Parantaa ilman tekoälyä tuotuja reseptejä tekoälyllä, esimerkiksi linkittämällä ainesosat vaiheisiin ja ehdottamalla tunnisteita';
+
+  @override
+  String get shoppingPickListTitle => 'Mille listalle?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Napauta ainesosan vieressä olevaa listakuvaketta lähettääksesi sen toiselle listalle.';
+
+  @override
+  String get moveToListAction => 'Siirrä toiselle listalle';
+
+  @override
+  String get moveToListTitle => 'Mille listalle siirretään?';
+
+  @override
+  String movedToList(String list) {
+    return 'Siirretty listalle $list';
+  }
+
+  @override
+  String get moveToListOffline => 'Siirtäminen vaatii internetyhteyden.';
 }

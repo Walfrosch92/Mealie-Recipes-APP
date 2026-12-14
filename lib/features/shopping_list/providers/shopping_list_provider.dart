@@ -764,7 +764,10 @@ class ShoppingListNotifier extends AsyncNotifier<List<ShoppingItem>> {
     }
 
     final unitLookup = exact ? null : await _ensureUnitLookup();
-    final aus = _AusDedupe(state.valueOrNull ?? const <ShoppingItem>[]);
+    // „Schon auf der Liste" gegen die ZIEL-Liste prüfen — seit Issue #59 kann
+    // das eine andere als die gerade geöffnete sein. Sonst fielen Zutaten
+    // weg, nur weil sie zufällig auf der aktiven Liste stehen.
+    final aus = _AusDedupe(await _itemsOfList(shoppingListId));
     final payload = <Map<String, dynamic>>[];
     for (final ing in selected) {
       final m = await _prepareServerIngredient(
@@ -1118,7 +1121,12 @@ class ShoppingListNotifier extends AsyncNotifier<List<ShoppingItem>> {
       // Verglichen wird gegen den fertigen Anzeigenamen: bei namenstragender
       // Einheit ist das „Eier (Größe M)", nicht das nackte Food.
       final compareName = carriesName ? '$unitName $name' : name;
-      final existing = state.valueOrNull ?? [];
+      // Zusammenführen nur mit Artikeln der ZIEL-Liste (Issue #59): bei einer
+      // anderen Liste kennt der lokale Stand deren Artikel nicht — Mealie
+      // führt gleiche Artikel dort beim Anlegen selbst zusammen.
+      final existing = _isActiveList(shoppingListId)
+          ? (state.valueOrNull ?? const <ShoppingItem>[])
+          : const <ShoppingItem>[];
       ShoppingItem? match;
       for (final i in existing) {
         if (i.displayName.toLowerCase() == compareName.toLowerCase() &&
@@ -1271,7 +1279,8 @@ class ShoppingListNotifier extends AsyncNotifier<List<ShoppingItem>> {
   /// abhaken“/„Alle zurücksetzen“). Wie toggleChecked: sofort lokal, dann
   /// EIN Sammel-PUT wie die Webapp; ohne Netz je Artikel vormerken. Lehnt der
   /// Server den Sammel-Aufruf ab, einzeln nachschieben.
-  Future<void> setCheckedMany(Iterable<ShoppingItem> items, bool checked) async {
+  Future<void> setCheckedMany(
+      Iterable<ShoppingItem> items, bool checked) async {
     final originals = items.where((i) => i.checked != checked).toList();
     if (originals.isEmpty) return;
     final now = DateTime.now().toUtc().toIso8601String();
@@ -1279,8 +1288,8 @@ class ShoppingListNotifier extends AsyncNotifier<List<ShoppingItem>> {
       for (final i in originals) i.copyWith(checked: checked, updatedAt: now)
     ];
     final byId = {for (final u in updated) u.id: u};
-    state.whenData((list) =>
-        state = AsyncData([for (final i in list) byId[i.id] ?? i]));
+    state.whenData(
+        (list) => state = AsyncData([for (final i in list) byId[i.id] ?? i]));
     await _persistLocalCache();
 
     final pending = ref.read(pendingShoppingChangesProvider.notifier);
@@ -1610,6 +1619,134 @@ class ShoppingListNotifier extends AsyncNotifier<List<ShoppingItem>> {
   /// Position für einen neuen Artikel wie die Webapp: höchste + 1 (ans
   /// Ende). Nur für die angezeigte Liste bekannt — sonst null (Server: 0).
   int? _lastAssignedPosition;
+  bool _isActiveList(String listId) =>
+      listId.isNotEmpty &&
+      listId == ref.read(apiServiceProvider).settings.shoppingListId;
+
+  /// Artikel einer Liste fürs „schon drauf?"-Prüfen: die aktive aus dem
+  /// lokalen Stand, eine andere frisch vom Server (ohne Netz: keine — dann
+  /// führt Mealie gleiche Artikel beim Anlegen selbst zusammen).
+  Future<List<ShoppingItem>> _itemsOfList(String listId) async {
+    if (_isActiveList(listId)) {
+      return state.valueOrNull ?? const <ShoppingItem>[];
+    }
+    try {
+      final raw =
+          await ref.read(apiServiceProvider).fetchShoppingListItemsRaw(listId);
+      final out = <ShoppingItem>[];
+      for (final m in raw) {
+        try {
+          out.add(ShoppingItem.fromJson(m));
+        } catch (_) {/* einzelner kaputter Eintrag: ignorieren */}
+      }
+      return out;
+    } catch (_) {
+      return const <ShoppingItem>[];
+    }
+  }
+
+  /// Artikel in eine andere Einkaufsliste verschieben (Issue #59). Online
+  /// per PUT mit neuer `shoppingListId` — so bleiben Menge, Einheit,
+  /// Lebensmittel und Rezept-Verknüpfungen erhalten. Übernimmt der Server
+  /// die Liste nicht, wird der Artikel dort neu angelegt und hier gelöscht.
+  /// Ein noch nicht hochgeladener Offline-Artikel wechselt nur sein Ziel.
+  /// Ohne Netz: `false` (Verschieben braucht eine Verbindung).
+  Future<bool> moveItem(ShoppingItem item, String targetListId) async {
+    if (targetListId.isEmpty || targetListId == item.shoppingListId) {
+      return true;
+    }
+    final pendingNotifier = ref.read(pendingShoppingChangesProvider.notifier);
+    final pendingAdd = ref
+        .read(pendingShoppingChangesProvider)
+        .adds
+        .where((a) => a.id == item.id)
+        .firstOrNull;
+    void dropLocal() => state.whenData((list) =>
+        state = AsyncData(list.where((i) => i.id != item.id).toList()));
+
+    if (pendingAdd != null) {
+      await pendingNotifier.removeAdd(item.id);
+      await pendingNotifier.addAdd(PendingAddChange(
+        id: pendingAdd.id,
+        note: pendingAdd.note,
+        labelId: pendingAdd.labelId,
+        quantity: pendingAdd.quantity,
+        shoppingListId: targetListId,
+      ));
+      dropLocal();
+      await _persistLocalCache();
+      _scheduleWatchResync();
+      return true;
+    }
+
+    final api = ref.read(apiServiceProvider);
+    final moved = item.copyWith(shoppingListId: targetListId);
+    try {
+      final resp = await api.updateShoppingItem(moved);
+      // Hat der Server die neue Liste übernommen? (Antwort enthält den
+      // Artikel mit seiner Liste; alte Server ohne Sammelantwort → glauben.)
+      var accepted = true;
+      for (final u in (resp?['updatedItems'] as List?) ?? const []) {
+        if (u is Map && u['id']?.toString() == item.id) {
+          accepted = u['shoppingListId']?.toString() == targetListId;
+        }
+      }
+      if (!accepted) {
+        LogManager.shared.log('↔️ Verschieben per PUT nicht übernommen '
+            '(${item.id}) — lege in Ziel-Liste neu an');
+        await _moveByRecreate(item, targetListId);
+      }
+    } catch (e) {
+      if (isNetworkError(e)) return false;
+      LogManager.shared.log('↔️ Verschieben per PUT fehlgeschlagen '
+          '(${item.id}): $e — lege in Ziel-Liste neu an');
+      try {
+        await _moveByRecreate(item, targetListId);
+      } catch (e2) {
+        LogManager.shared
+            .log('⚠️ Verschieben fehlgeschlagen (${item.id}): $e2');
+        if (isNetworkError(e2)) return false;
+        rethrow;
+      }
+    }
+    dropLocal();
+    await _persistLocalCache();
+    _scheduleWatchResync();
+    unawaited(ref.read(shoppingListsProvider.notifier).refresh());
+    unawaited(_silentRefresh());
+    return true;
+  }
+
+  /// Rückfall fürs Verschieben: in der Ziel-Liste anlegen, hier löschen.
+  /// Erst anlegen, dann löschen — schlägt das Anlegen fehl, bleibt der
+  /// Artikel wenigstens in der alten Liste.
+  Future<void> _moveByRecreate(ShoppingItem item, String targetListId) async {
+    final api = ref.read(apiServiceProvider);
+    await api.addShoppingItem(ShoppingItemCreate(
+      shoppingListId: targetListId,
+      note: item.note ?? '',
+      isFood: item.isFood,
+      quantity: item.quantity ?? 1,
+      foodId: item.food?.id,
+      unitId: item.unit?.id,
+      labelId: item.label?.id,
+      checked: item.checked,
+      recipeReferences: item.recipeReferences.isEmpty
+          ? null
+          : [
+              for (final r in item.recipeReferences)
+                {
+                  if (r['recipeId'] != null) 'recipeId': r['recipeId'],
+                  if (r['recipeQuantity'] != null)
+                    'recipeQuantity': r['recipeQuantity'],
+                  if (r['recipeScale'] != null) 'recipeScale': r['recipeScale'],
+                  if (r['recipeNote'] != null) 'recipeNote': r['recipeNote'],
+                }
+            ],
+    ));
+    await api.deleteShoppingItem(item.id);
+  }
+
   int? _nextPosition(String listId) {
     final current = ref.read(apiServiceProvider).settings.shoppingListId;
     if (listId.isEmpty || listId != current) return null;
@@ -1731,8 +1868,12 @@ class ShoppingListNotifier extends AsyncNotifier<List<ShoppingItem>> {
       label: label,
       quantity: quantity,
     );
-    _appendLocal(dummy);
-    await _persistLocalCache();
+    // Nur in der geöffneten Liste anzeigen — ein Artikel für eine andere
+    // Liste (Issue #59) wartet nur in der Warteschlange.
+    if (_isActiveList(listId)) {
+      _appendLocal(dummy);
+      await _persistLocalCache();
+    }
     await ref.read(pendingShoppingChangesProvider.notifier).addAdd(
         PendingAddChange(
             id: localId,

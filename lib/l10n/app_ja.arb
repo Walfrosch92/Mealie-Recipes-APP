@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "献立表が他で変更されたため再読み込みしました。もう一度お試しください。",
   "mealplanReorderFailed": "並び順を変更できませんでした",
   "aiEnrichNonAiImports": "AIを使用せずにインポートしたレシピを補完",
-  "aiEnrichNonAiImportsDescription": "AIを使用せずに取り込んだレシピに、材料と調理手順の関連付けやタグの提案などの機能を追加します。"
+  "aiEnrichNonAiImportsDescription": "AIを使用せずに取り込んだレシピに、材料と調理手順の関連付けやタグの提案などの機能を追加します。",
+  "shoppingPickListTitle": "どのリストに追加しますか？",
+  "shoppingPerIngredientListHint": "材料の横にあるリストアイコンをタップすると、別のリストに送れます。",
+  "moveToListAction": "別のリストに移動",
+  "moveToListTitle": "どのリストに移動しますか？",
+  "movedToList": "{list}に移動しました",
+  "moveToListOffline": "移動にはインターネット接続が必要です。"
 }

@@ -5106,4 +5106,25 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'AI 없이 가져온 레시피를 AI로 개선해요. 예: 재료를 단계에 연결하고 태그를 제안';
+
+  @override
+  String get shoppingPickListTitle => '어느 목록에 추가할까요?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      '재료 옆의 목록 아이콘을 탭하면 다른 목록으로 보낼 수 있어요.';
+
+  @override
+  String get moveToListAction => '다른 목록으로 이동';
+
+  @override
+  String get moveToListTitle => '어느 목록으로 이동할까요?';
+
+  @override
+  String movedToList(String list) {
+    return '$list(으)로 이동했어요';
+  }
+
+  @override
+  String get moveToListOffline => '이동하려면 인터넷 연결이 필요해요.';
 }

@@ -1533,5 +1533,11 @@
   "mealplanReorderConflict": "Het maaltijdplan is intussen gewijzigd en opnieuw geladen. Probeer het nog eens.",
   "mealplanReorderFailed": "Volgorde kon niet worden gewijzigd",
   "aiEnrichNonAiImports": "Niet-AI Imports verrijken",
-  "aiEnrichNonAiImportsDescription": "Gebruikt AI om recepten die zonder recept zijn geïmporteerd te verbeteren, zoals het koppelen van ingrediënten aan stappen en het suggereren van labels"
+  "aiEnrichNonAiImportsDescription": "Gebruikt AI om recepten die zonder recept zijn geïmporteerd te verbeteren, zoals het koppelen van ingrediënten aan stappen en het suggereren van labels",
+  "shoppingPickListTitle": "Naar welke lijst?",
+  "shoppingPerIngredientListHint": "Tik op het lijstpictogram naast een ingrediënt om het naar een andere lijst te sturen.",
+  "moveToListAction": "Naar andere lijst verplaatsen",
+  "moveToListTitle": "Naar welke lijst verplaatsen?",
+  "movedToList": "Verplaatst naar {list}",
+  "moveToListOffline": "Voor verplaatsen is een internetverbinding nodig."
 }

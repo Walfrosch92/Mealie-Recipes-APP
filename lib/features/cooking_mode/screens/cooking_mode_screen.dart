@@ -2604,7 +2604,7 @@ class _NavSquare extends StatelessWidget {
 // wird die führende Zahl IM Text skaliert (`_scaledNote`), sonst das
 // `quantity`-Feld.
 String _scaledIngredientText(Ingredient ing, double m,
-    [UnitSystem? unitSystem]) {
+    [UnitSystem? unitSystem, bool includeFoodNote = true]) {
   final hasQty = (ing.quantity ?? 0) > 0;
   final hasUnit = ing.unit?.name?.isNotEmpty == true;
   final hasFood = ing.food?.name?.isNotEmpty == true;
@@ -2616,7 +2616,8 @@ String _scaledIngredientText(Ingredient ing, double m,
   // Gleiche Darstellung wie die Detailansicht (Abkürzung/Bruch je Einheit,
   // Plural, verlinkte Rezepte).
   final (:amount, :name) =
-      ingredientDisplayParts(ing, m, unitSystem: unitSystem);
+      ingredientDisplayParts(ing, m,
+          unitSystem: unitSystem, includeFoodNote: includeFoodNote);
   return '$amount $name'.trim();
 }
 
@@ -2799,11 +2800,14 @@ class _IngredientList extends ConsumerWidget {
         if (!ing.hasContent) return header ?? const SizedBox.shrink();
         final isGuest =
             ref.read(cookFriendsProvider).role == CookFriendsRole.guest;
+        // Notiz einer Zutat MIT Lebensmittel steht als eigene kleine Zeile
+        // darunter — deshalb NICHT zusätzlich „(Notiz)“ im Zeilentext
+        // (Issue #58: „65 g beurre (doux)“ + „doux“).
         final row = _IngredientRow(
           onOpenLinked: (_isLinkedRecipe(ing) && !isGuest)
               ? () => _cookLinkedRecipe(context, ref, ing, m)
               : null,
-          text: _scaledIngredientText(ing, m, unitSystem),
+          text: _scaledIngredientText(ing, m, unitSystem, false),
           trailing: ing.hasSubstitutions
               ? IngredientSubstitutionsButton(
                   ingredient: ing,

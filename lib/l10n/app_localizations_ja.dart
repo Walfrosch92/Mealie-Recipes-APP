@@ -5107,4 +5107,25 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'AIを使用せずに取り込んだレシピに、材料と調理手順の関連付けやタグの提案などの機能を追加します。';
+
+  @override
+  String get shoppingPickListTitle => 'どのリストに追加しますか？';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      '材料の横にあるリストアイコンをタップすると、別のリストに送れます。';
+
+  @override
+  String get moveToListAction => '別のリストに移動';
+
+  @override
+  String get moveToListTitle => 'どのリストに移動しますか？';
+
+  @override
+  String movedToList(String list) {
+    return '$listに移動しました';
+  }
+
+  @override
+  String get moveToListOffline => '移動にはインターネット接続が必要です。';
 }

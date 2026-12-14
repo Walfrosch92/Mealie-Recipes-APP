@@ -5319,6 +5319,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Utilise l\'IA pour améliorer les recettes importées sans elle, comme lier des ingrédients à des étapes et suggérer des étiquettes';
+
+  @override
+  String get shoppingPickListTitle => 'Dans quelle liste ?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Touchez l’icône de liste à côté d’un ingrédient pour l’envoyer dans une autre liste.';
+
+  @override
+  String get moveToListAction => 'Déplacer vers une autre liste';
+
+  @override
+  String get moveToListTitle => 'Déplacer vers quelle liste ?';
+
+  @override
+  String movedToList(String list) {
+    return 'Déplacé vers $list';
+  }
+
+  @override
+  String get moveToListOffline =>
+      'Le déplacement nécessite une connexion Internet.';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).

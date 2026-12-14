@@ -5282,4 +5282,25 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Bruker KI til å forbedre oppskrifter som er importert uten KI, for eksempel ved å koble ingredienser til trinn og foreslå stikkord';
+
+  @override
+  String get shoppingPickListTitle => 'Til hvilken liste?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Trykk på listeikonet ved en ingrediens for å sende den til en annen liste.';
+
+  @override
+  String get moveToListAction => 'Flytt til en annen liste';
+
+  @override
+  String get moveToListTitle => 'Flytt til hvilken liste?';
+
+  @override
+  String movedToList(String list) {
+    return 'Flyttet til $list';
+  }
+
+  @override
+  String get moveToListOffline => 'Flytting krever internettforbindelse.';
 }

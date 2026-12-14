@@ -5046,6 +5046,26 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       '使用 AI 改进未通过 AI 导入的食谱，例如将食材关联到步骤并建议标签';
+
+  @override
+  String get shoppingPickListTitle => '添加到哪个清单？';
+
+  @override
+  String get shoppingPerIngredientListHint => '点按食材旁的清单图标，可将其发送到其他清单。';
+
+  @override
+  String get moveToListAction => '移动到其他清单';
+
+  @override
+  String get moveToListTitle => '移动到哪个清单？';
+
+  @override
+  String movedToList(String list) {
+    return '已移动到$list';
+  }
+
+  @override
+  String get moveToListOffline => '移动需要网络连接。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10094,4 +10114,24 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get aiEnrichNonAiImportsDescription =>
       '使用 AI 改善未透過 AI 匯入的食譜，例如將食材連結到步驟並建議標籤';
+
+  @override
+  String get shoppingPickListTitle => '加入哪個清單？';
+
+  @override
+  String get shoppingPerIngredientListHint => '點一下食材旁的清單圖示，即可傳送到其他清單。';
+
+  @override
+  String get moveToListAction => '移至其他清單';
+
+  @override
+  String get moveToListTitle => '要移至哪個清單？';
+
+  @override
+  String movedToList(String list) {
+    return '已移至$list';
+  }
+
+  @override
+  String get moveToListOffline => '移動需要網路連線。';
 }

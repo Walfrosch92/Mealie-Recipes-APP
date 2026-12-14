@@ -5262,4 +5262,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'Uses AI to improve recipes imported without it, such as linking ingredients to steps and suggesting tags';
+
+  @override
+  String get shoppingPickListTitle => 'Add to which list?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Tap the list icon next to an ingredient to send it to a different list.';
+
+  @override
+  String get moveToListAction => 'Move to another list';
+
+  @override
+  String get moveToListTitle => 'Move to which list?';
+
+  @override
+  String movedToList(String list) {
+    return 'Moved to $list';
+  }
+
+  @override
+  String get moveToListOffline => 'Moving needs an internet connection.';
 }

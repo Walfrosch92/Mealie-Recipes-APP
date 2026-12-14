@@ -1540,5 +1540,11 @@
   "mealplanReorderConflict": "Plan posiłków został w międzyczasie zmieniony i ponownie wczytany. Spróbuj jeszcze raz.",
   "mealplanReorderFailed": "Nie udało się zmienić kolejności",
   "aiEnrichNonAiImports": "Wzbogacaj importy bez AI",
-  "aiEnrichNonAiImportsDescription": "Używa AI do ulepszania przepisów zaimportowanych bez niej, np. łącząc składniki z krokami i sugerując tagi"
+  "aiEnrichNonAiImportsDescription": "Używa AI do ulepszania przepisów zaimportowanych bez niej, np. łącząc składniki z krokami i sugerując tagi",
+  "shoppingPickListTitle": "Do której listy?",
+  "shoppingPerIngredientListHint": "Stuknij ikonę listy obok składnika, aby wysłać go do innej listy.",
+  "moveToListAction": "Przenieś do innej listy",
+  "moveToListTitle": "Do której listy przenieść?",
+  "movedToList": "Przeniesiono do: {list}",
+  "moveToListOffline": "Przenoszenie wymaga połączenia z internetem."
 }

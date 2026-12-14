@@ -5280,4 +5280,26 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get aiEnrichNonAiImportsDescription =>
       'MI segítségével javítja a nélküle importált recepteket, például összekapcsolja a hozzávalókat a lépésekkel és címkéket javasol';
+
+  @override
+  String get shoppingPickListTitle => 'Melyik listára?';
+
+  @override
+  String get shoppingPerIngredientListHint =>
+      'Koppints az összetevő melletti lista ikonra, hogy másik listára küldd.';
+
+  @override
+  String get moveToListAction => 'Áthelyezés másik listára';
+
+  @override
+  String get moveToListTitle => 'Melyik listára helyezzük át?';
+
+  @override
+  String movedToList(String list) {
+    return 'Áthelyezve ide: $list';
+  }
+
+  @override
+  String get moveToListOffline =>
+      'Az áthelyezéshez internetkapcsolat szükséges.';
 }

@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "Madplanen er blevet ændret i mellemtiden og er genindlæst. Prøv igen.",
   "mealplanReorderFailed": "Rækkefølgen kunne ikke ændres",
   "aiEnrichNonAiImports": "Berig ikke-AI-importerede opskrifter",
-  "aiEnrichNonAiImportsDescription": "Benytter AI til at forbedre opskrifter, der er importeret uden AI, såsom ved at linke ingredienser til tilberedningsskridt og foreslå mærkater"
+  "aiEnrichNonAiImportsDescription": "Benytter AI til at forbedre opskrifter, der er importeret uden AI, såsom ved at linke ingredienser til tilberedningsskridt og foreslå mærkater",
+  "shoppingPickListTitle": "Til hvilken liste?",
+  "shoppingPerIngredientListHint": "Tryk på listeikonet ved en ingrediens for at sende den til en anden liste.",
+  "moveToListAction": "Flyt til en anden liste",
+  "moveToListTitle": "Flyt til hvilken liste?",
+  "movedToList": "Flyttet til {list}",
+  "moveToListOffline": "Flytning kræver internetforbindelse."
 }

@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "餐點計畫在此期間已變更並已重新載入。請再試一次。",
   "mealplanReorderFailed": "無法變更順序",
   "aiEnrichNonAiImports": "使用 AI 豐富非 AI 匯入",
-  "aiEnrichNonAiImportsDescription": "使用 AI 改善未透過 AI 匯入的食譜，例如將食材連結到步驟並建議標籤"
+  "aiEnrichNonAiImportsDescription": "使用 AI 改善未透過 AI 匯入的食譜，例如將食材連結到步驟並建議標籤",
+  "shoppingPickListTitle": "加入哪個清單？",
+  "shoppingPerIngredientListHint": "點一下食材旁的清單圖示，即可傳送到其他清單。",
+  "moveToListAction": "移至其他清單",
+  "moveToListTitle": "要移至哪個清單？",
+  "movedToList": "已移至{list}",
+  "moveToListOffline": "移動需要網路連線。"
 }

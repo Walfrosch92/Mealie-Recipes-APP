@@ -11,6 +11,8 @@ import '../../../shared/widgets/gradient_button.dart';
 import '../../recipes/providers/recipes_provider.dart';
 import '../../shopping_list/providers/shopping_list_provider.dart';
 import '../../shopping_list/providers/shopping_lists_provider.dart';
+import '../../shopping_list/widgets/shopping_list_switch_sheet.dart'
+    show showShoppingListPickSheet;
 import '../providers/recipe_match_provider.dart';
 import 'recipe_match_screen.dart' show RecipeMatchOnHandPill, RecipeMatchThumb;
 
@@ -30,8 +32,14 @@ class RecipeMatchShoppingScreen extends ConsumerStatefulWidget {
   /// Portionen-Faktor je Rezept-ID zu [recipes] (z. B. Summe der geplanten
   /// Portionen im Essensplan); fehlt ein Eintrag, gilt 1.
   final Map<String, double> scales;
+
+  /// Vorauswahl je Rezept-ID (Index in `recipeIngredient`), z. B. die in der
+  /// Detailansicht angehakten Zutaten. Gesetzt = genau diese sind an, auch
+  /// wenn sie „Im Haushalt vorrätig" sind (bewusst angehakt). Ohne = alle
+  /// außer vorrätigen.
+  final Map<String, Set<int>>? preselected;
   const RecipeMatchShoppingScreen(
-      {super.key, this.recipes, this.scales = const {}});
+      {super.key, this.recipes, this.scales = const {}, this.preselected});
 
   @override
   ConsumerState<RecipeMatchShoppingScreen> createState() =>
@@ -48,6 +56,48 @@ class _RecipeMatchShoppingScreenState
   /// statt Auswahl: neu aufs Tablett gelegte Rezepte sind dann komplett an.
   final Map<String, Set<int>> _deselected = {};
 
+  /// Issue #59 (nur bei mehreren Listen sichtbar): Ziel-Liste für diesen
+  /// Vorgang (null = aktive Liste aus den Einstellungen) und abweichende
+  /// Liste je Zutat (Rezept-ID → Index → Listen-ID). Die aktive Liste der
+  /// App bleibt dabei unverändert.
+  String? _defaultListId;
+  final Map<String, Map<int, String>> _listOverrides = {};
+
+  String _listFor(RecipeDetail r, int i, String defaultId) =>
+      _listOverrides[r.id]?[i] ?? defaultId;
+
+  Future<void> _pickDefaultList(String current) async {
+    final l = AppLocalizations.of(context)!;
+    final id = await showShoppingListPickSheet(context,
+        title: l.shoppingPickListTitle, selectedId: current);
+    if (id == null || !mounted) return;
+    setState(() {
+      _defaultListId = id;
+      // Zutaten, die schon auf die neue Standardliste zeigen, folgen ihr.
+      for (final m in _listOverrides.values) {
+        m.removeWhere((_, v) => v == id);
+      }
+    });
+  }
+
+  Future<void> _pickIngredientList(
+      RecipeDetail r, int i, String defaultId) async {
+    final l = AppLocalizations.of(context)!;
+    final id = await showShoppingListPickSheet(context,
+        title: l.shoppingPickListTitle, selectedId: _listFor(r, i, defaultId));
+    if (id == null || !mounted) return;
+    setState(() {
+      final m = _listOverrides.putIfAbsent(r.id, () => <int, String>{});
+      if (id == defaultId) {
+        m.remove(i);
+      } else {
+        m[i] = id;
+        // Wer eine Liste aussucht, will die Zutat auch haben.
+        _deselected[r.id]?.remove(i);
+      }
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -63,6 +113,14 @@ class _RecipeMatchShoppingScreenState
           final all = ref.read(recipesProvider).valueOrNull ?? const [];
           for (final r in widget.recipes ??
               ref.read(recipeMatchProvider).trayRecipes(all)) {
+            final pre = widget.preselected?[r.id];
+            if (pre != null) {
+              _deselected[r.id] = {
+                for (final i in _contentIndices(r))
+                  if (!pre.contains(i)) i,
+              };
+              continue;
+            }
             _deselected[r.id] = {
               for (var i = 0; i < r.recipeIngredient.length; i++)
                 if (r.recipeIngredient[i].hasContent &&
@@ -110,17 +168,23 @@ class _RecipeMatchShoppingScreenState
     var failed = 0;
     try {
       for (final r in recipes) {
-        final picked = [
-          for (final i in _contentIndices(r))
-            if (_isSelected(r, i)) r.recipeIngredient[i],
-        ];
-        if (picked.isEmpty) continue;
-        failed += await notifier.addRecipe(
-          shoppingListId: listId,
-          recipe: r,
-          multiplier: _scaleOf(st, r.id),
-          ingredients: picked,
-        );
+        // Nach Ziel-Liste gruppieren (Issue #59): je Liste EIN Aufruf, so
+        // trägt jede betroffene Liste das Rezept unter „verknüpfte Rezepte".
+        final byList = <String, List<Ingredient>>{};
+        for (final i in _contentIndices(r)) {
+          if (!_isSelected(r, i)) continue;
+          byList
+              .putIfAbsent(_listFor(r, i, listId), () => <Ingredient>[])
+              .add(r.recipeIngredient[i]);
+        }
+        for (final e in byList.entries) {
+          failed += await notifier.addRecipe(
+            shoppingListId: e.key,
+            recipe: r,
+            multiplier: _scaleOf(st, r.id),
+            ingredients: e.value,
+          );
+        }
       }
       await notifier.refresh();
     } finally {
@@ -128,7 +192,8 @@ class _RecipeMatchShoppingScreenState
     }
     if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
-    Navigator.of(context).pop();
+    // true = hinzugefügt (die Detailansicht nimmt dann ihre Haken zurück).
+    Navigator.of(context).pop(true);
     messenger.showSnackBar(SnackBar(
       content: Text(failed > 0
           ? l.addIngredientsFailedCount(failed)
@@ -144,13 +209,21 @@ class _RecipeMatchShoppingScreenState
     final all =
         ref.watch(recipesProvider).valueOrNull ?? const <RecipeDetail>[];
     final recipes = widget.recipes ?? st.trayRecipes(all);
-    final listId =
+    final activeId =
         ref.watch(settingsProvider).valueOrNull?.shoppingListId ?? '';
     final lists = ref.watch(shoppingListsProvider).valueOrNull ?? const [];
-    String listName = '';
-    for (final m in lists) {
-      if (m['id'] == listId) listName = (m['name'] as String?) ?? '';
-    }
+    // Gewählte Standardliste nur, solange es sie noch gibt.
+    final listId =
+        (_defaultListId != null && lists.any((m) => m['id'] == _defaultListId))
+            ? _defaultListId!
+            : activeId;
+    final names = <String, String>{
+      for (final m in lists)
+        if (m['id'] is String) m['id'] as String: shoppingListName(m),
+    };
+    final listName = names[listId] ?? '';
+    // Listen-Auswahl nur, wenn der Haushalt mehrere Listen hat (Issue #59).
+    final multi = lists.length > 1 && listId.isNotEmpty;
 
     var total = 0;
     var selected = 0;
@@ -171,34 +244,48 @@ class _RecipeMatchShoppingScreenState
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 12),
-                      decoration: BoxDecoration(
-                        color: context.appCard,
+                    Material(
+                      color: Colors.transparent,
+                      child: InkWell(
                         borderRadius: BorderRadius.circular(AppTokens.rSm),
-                        border: Border.all(color: context.appSeparator),
-                      ),
-                      child: Row(children: [
-                        const Icon(Icons.shopping_cart_rounded,
-                            size: 18, color: Color(0xFF2E9E57)),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                              listId.isEmpty
-                                  ? l.recipeMatchNoList
-                                  : '${l.recipeMatchList}: $listName',
-                              style: TextStyle(
-                                  color: listId.isEmpty
-                                      ? context.appFgSub
-                                      : context.appFg,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600)),
+                        onTap: multi ? () => _pickDefaultList(listId) : null,
+                        child: Ink(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 12),
+                          decoration: BoxDecoration(
+                            color: context.appCard,
+                            borderRadius: BorderRadius.circular(AppTokens.rSm),
+                            border: Border.all(color: context.appSeparator),
+                          ),
+                          child: Row(children: [
+                            const Icon(Icons.shopping_cart_rounded,
+                                size: 18, color: Color(0xFF2E9E57)),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                  listId.isEmpty
+                                      ? l.recipeMatchNoList
+                                      : '${l.recipeMatchList}: $listName',
+                                  style: TextStyle(
+                                      color: listId.isEmpty
+                                          ? context.appFgSub
+                                          : context.appFg,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600)),
+                            ),
+                            if (multi)
+                              Icon(Icons.unfold_more_rounded,
+                                  size: 20, color: context.appFgSub),
+                          ]),
                         ),
-                      ]),
+                      ),
                     ),
                     const SizedBox(height: 8),
-                    Text(l.recipeMatchOnHandHint,
+                    Text(
+                        multi
+                            ? '${l.recipeMatchOnHandHint} '
+                                '${l.shoppingPerIngredientListHint}'
+                            : l.recipeMatchOnHandHint,
                         style: TextStyle(
                             color: context.appFgSub,
                             fontSize: 13,
@@ -214,6 +301,18 @@ class _RecipeMatchShoppingScreenState
                             _onHand?.call(r.recipeIngredient[i]) ?? false,
                         onToggle: (i) => _toggle(r, i),
                         onToggleAll: () => _toggleAll(r),
+                        // Nur bei mehreren Listen: Ziel-Liste je Zutat.
+                        overrideListName: multi
+                            ? (i) {
+                                final id = _listOverrides[r.id]?[i];
+                                return id == null || id == listId
+                                    ? null
+                                    : (names[id] ?? '');
+                              }
+                            : null,
+                        onPickList: multi
+                            ? (i) => _pickIngredientList(r, i, listId)
+                            : null,
                       ),
                       const SizedBox(height: 12),
                     ],
@@ -247,7 +346,14 @@ class _RecipeBlock extends StatelessWidget {
   final bool Function(int) isOnHand;
   final void Function(int) onToggle;
   final VoidCallback onToggleAll;
+
+  /// Name der abweichenden Ziel-Liste einer Zutat (null = Standardliste).
+  /// Beide null = Haushalt hat nur eine Liste → keine Listen-Auswahl.
+  final String? Function(int)? overrideListName;
+  final void Function(int)? onPickList;
   const _RecipeBlock({
+    this.overrideListName,
+    this.onPickList,
     required this.recipe,
     required this.scale,
     required this.indices,
@@ -323,10 +429,74 @@ class _RecipeBlock extends StatelessWidget {
                 ),
                 if (isOnHand(i))
                   RecipeMatchOnHandPill(label: l.recipeMatchOnHand),
+                if (onPickList != null)
+                  _ListPickButton(
+                    name: overrideListName?.call(i),
+                    tooltip: l.shoppingPickListTitle,
+                    onTap: () => onPickList!(i),
+                  ),
               ]),
             );
           }),
       ]),
+    );
+  }
+}
+
+/// Listen-Knopf rechts an einer Zutat (Issue #59): dezentes Symbol, solange
+/// die Zutat der Standardliste folgt; mit abweichender Liste ein Chip mit
+/// deren Namen.
+class _ListPickButton extends StatelessWidget {
+  final String? name;
+  final String tooltip;
+  final VoidCallback onTap;
+  const _ListPickButton(
+      {required this.name, required this.tooltip, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final n = name;
+    return Tooltip(
+      message: tooltip,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        child: Padding(
+          padding: const EdgeInsets.only(left: 6),
+          child: n == null
+              ? Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: Icon(Icons.playlist_add_rounded,
+                      size: 20, color: context.appFgTertiary),
+                )
+              : Container(
+                  constraints: const BoxConstraints(maxWidth: 120),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppTokens.accent.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    const Icon(Icons.shopping_cart_rounded,
+                        size: 12, color: AppTokens.accentDeep),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(n,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              color: AppTokens.accentDeep,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700)),
+                    ),
+                  ]),
+                ),
+        ),
+      ),
     );
   }
 }

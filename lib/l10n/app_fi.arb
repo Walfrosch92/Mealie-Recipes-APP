@@ -1521,5 +1521,11 @@
   "mealplanReorderConflict": "Ateriasuunnitelma muuttui sillä välin ja ladattiin uudelleen. Yritä uudelleen.",
   "mealplanReorderFailed": "Järjestystä ei voitu muuttaa",
   "aiEnrichNonAiImports": "Rikasta muut kuin tekoälytuonnit",
-  "aiEnrichNonAiImportsDescription": "Parantaa ilman tekoälyä tuotuja reseptejä tekoälyllä, esimerkiksi linkittämällä ainesosat vaiheisiin ja ehdottamalla tunnisteita"
+  "aiEnrichNonAiImportsDescription": "Parantaa ilman tekoälyä tuotuja reseptejä tekoälyllä, esimerkiksi linkittämällä ainesosat vaiheisiin ja ehdottamalla tunnisteita",
+  "shoppingPickListTitle": "Mille listalle?",
+  "shoppingPerIngredientListHint": "Napauta ainesosan vieressä olevaa listakuvaketta lähettääksesi sen toiselle listalle.",
+  "moveToListAction": "Siirrä toiselle listalle",
+  "moveToListTitle": "Mille listalle siirretään?",
+  "movedToList": "Siirretty listalle {list}",
+  "moveToListOffline": "Siirtäminen vaatii internetyhteyden."
 }

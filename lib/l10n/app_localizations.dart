@@ -9269,6 +9269,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Uses AI to improve recipes imported without it, such as linking ingredients to steps and suggesting tags'**
   String get aiEnrichNonAiImportsDescription;
+
+  /// No description provided for @shoppingPickListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to which list?'**
+  String get shoppingPickListTitle;
+
+  /// No description provided for @shoppingPerIngredientListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the list icon next to an ingredient to send it to a different list.'**
+  String get shoppingPerIngredientListHint;
+
+  /// No description provided for @moveToListAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another list'**
+  String get moveToListAction;
+
+  /// No description provided for @moveToListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to which list?'**
+  String get moveToListTitle;
+
+  /// No description provided for @movedToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {list}'**
+  String movedToList(String list);
+
+  /// No description provided for @moveToListOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving needs an internet connection.'**
+  String get moveToListOffline;
 }
 
 class _AppLocalizationsDelegate
