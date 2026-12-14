@@ -15,6 +15,10 @@ dependencies:
   # die Global*Localizations aus flutter/flutter_localizations sind veraltet).
   material_ui: ^1.13.0
   cupertino_ui: ^1.1.8
+  # Schrift für die CupertinoIcons — wird von cupertino_ui/Framework-Widgets
+  # (Textfeld-Löschen, Navigationsleiste) gebraucht, auch wenn unser Code sie
+  # nicht direkt nutzt. Nicht entfernen (sonst leere Kästchen auf iOS).
+  cupertino_icons: ^2.0.0
 
   # State Management
   flutter_riverpod: ^2.5.1
