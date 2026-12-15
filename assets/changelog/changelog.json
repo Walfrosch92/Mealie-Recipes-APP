@@ -34,7 +34,8 @@
       "title": "Fixes",
       "items": [
         "Cooking mode: an ingredient with a food and a note no longer shows the note twice – it now appears only once, on the small line below the ingredient.",
-        "Recipe Match: the tray can now be pulled up or down by grabbing anywhere on it – the handle, the title, the hint or the buttons – instead of only the recipe list."
+        "Recipe Match: the tray can now be pulled up or down by grabbing anywhere on it – the handle, the title, the hint or the buttons – instead of only the recipe list.",
+        "With a separate home Wi-Fi address set up, recipe share links, QR codes, invite and password reset links and the meal plan calendar feed now always use your regular server address instead of the local one, so they also work outside your home network."
       ]
     }
   ]

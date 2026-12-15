@@ -31,9 +31,12 @@ Future<void> showRecipeShareLinkDialog(
         builder: (_) => RecipeShareLinkDialog(recipe: recipe));
 
 /// Basis der Webapp-Links: `{server}/g/{gruppe}`.
+/// Immer die eingetragene Standard-Adresse, nie die WLAN-Adresse — der Link
+/// ist für andere gedacht, die das Heimnetz nicht erreichen.
 String recipeWebBase(WidgetRef ref) {
-  final server = (ref.read(settingsProvider).valueOrNull?.serverUrl ?? '')
-      .replaceAll(RegExp(r'/+$'), '');
+  final server =
+      (ref.read(settingsProvider).valueOrNull?.primaryServerUrl ?? '')
+          .replaceAll(RegExp(r'/+$'), '');
   final group = ref.read(currentUserProvider)?['groupSlug']?.toString() ?? '';
   return '$server/g/$group';
 }

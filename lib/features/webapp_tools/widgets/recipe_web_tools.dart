@@ -23,9 +23,11 @@ import 'tool_widgets.dart';
 
 /// Link der Webapp zu diesem Rezept bzw. Freigabe-Token
 /// (`{server}/g/{groupSlug}/…`, wie RecipeDialogShare).
+/// Standard-Adresse statt WLAN-Adresse (Links gehen nach außen).
 String _webBase(WidgetRef ref) {
-  final server = (ref.read(settingsProvider).valueOrNull?.serverUrl ?? '')
-      .replaceAll(RegExp(r'/+$'), '');
+  final server =
+      (ref.read(settingsProvider).valueOrNull?.primaryServerUrl ?? '')
+          .replaceAll(RegExp(r'/+$'), '');
   final group = ref.read(currentUserProvider)?['groupSlug']?.toString() ?? '';
   return '$server/g/$group';
 }

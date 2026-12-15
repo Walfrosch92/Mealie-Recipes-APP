@@ -2106,7 +2106,9 @@ class ApiService {
   String mealplanIcalFeedUrl(String token, Map<String, List<String>> query) {
     // Wie recipeAssetUrl: Server-URL + Pfad (ein Unterpfad in der
     // Server-URL bleibt erhalten, Uri.resolve würde ihn verwerfen).
-    final server = settings.serverUrl.replaceAll(RegExp(r'/+$'), '');
+    // Standard-Adresse statt WLAN-Adresse: ein zu Hause abonnierter Feed
+    // muss auch unterwegs funktionieren.
+    final server = settings.primaryServerUrl.replaceAll(RegExp(r'/+$'), '');
     final uri =
         Uri.parse('$server${_path('/api/households/mealplans/ical/$token')}');
     return query.isEmpty

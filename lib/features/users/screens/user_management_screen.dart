@@ -569,7 +569,9 @@ class _AdminUserSheetState extends ConsumerState<_AdminUserSheet> {
       final token = await ref
           .read(apiServiceProvider)
           .createPasswordResetToken(_email.text.trim());
-      final server = ref.read(settingsProvider).valueOrNull?.serverUrl ?? '';
+      // Standard-Adresse statt WLAN-Adresse (Link geht nach außen).
+      final server =
+          ref.read(settingsProvider).valueOrNull?.primaryServerUrl ?? '';
       final link = '$server/reset-password/?token=$token';
       await Clipboard.setData(ClipboardData(text: link));
       messenger.showSnackBar(SnackBar(
@@ -1245,7 +1247,9 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           uses: uses < 1 ? 1 : uses,
           groupId: _groups.isEmpty ? null : _groupId,
           householdId: _groups.isEmpty ? null : _householdId);
-      final server = ref.read(settingsProvider).valueOrNull?.serverUrl ?? '';
+      // Standard-Adresse statt WLAN-Adresse (Link geht nach außen).
+      final server =
+          ref.read(settingsProvider).valueOrNull?.primaryServerUrl ?? '';
       if (!mounted) return;
       setState(() {
         _token = token;
