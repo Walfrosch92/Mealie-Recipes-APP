@@ -198,7 +198,7 @@ class _BackupsScreenState extends ConsumerState<BackupsScreen> {
               for (final b in backups)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.inventory_2_rounded,
+                  leading: Icon(Icons.inventory_2_rounded,
                       color: AppTokens.accentDeep),
                   title: Text(b['name']?.toString() ?? '',
                       style: TextStyle(

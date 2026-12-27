@@ -71,7 +71,7 @@ class RecipeSortSheet extends StatelessWidget {
                                     ? FontWeight.w700
                                     : FontWeight.w500)),
                         trailing: opt.$1 == current
-                            ? const Icon(Icons.check_circle_rounded,
+                            ? Icon(Icons.check_circle_rounded,
                                 color: AppTokens.accentDeep)
                             : null,
                         onTap: () => onSelect(opt.$1),

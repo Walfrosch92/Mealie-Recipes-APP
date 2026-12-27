@@ -15,6 +15,7 @@ import 'features/recipes/providers/detail_sections.dart';
 import 'features/recipes/providers/recipes_provider.dart'
     show initialRecipeSortProvider, kRecipeSortKey, recipeSortFromName;
 import 'features/timer/providers/timer_provider.dart';
+import 'shared/theme/app_colors.dart';
 
 /// Alles, was zum AKTIVEN Konto gehört und vor dem ersten Frame bereitstehen
 /// muss, plus der ProviderScope darum. Läuft beim Start und nach jedem
@@ -165,12 +166,12 @@ class _SwitchingView extends StatelessWidget {
       textDirection: TextDirection.ltr,
       child: ColoredBox(
         color: dark ? const Color(0xFF0E0C0A) : const Color(0xFFFAF7F2),
-        child: const Center(
+        child: Center(
           child: SizedBox(
             width: 28,
             height: 28,
             child: CircularProgressIndicator(
-                strokeWidth: 3, color: Color(0xFFFF8A00)),
+                strokeWidth: 3, color: AppTokens.accent),
           ),
         ),
       ),

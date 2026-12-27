@@ -491,7 +491,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                   borderRadius: BorderRadius.circular(AppTokens.rXs),
                 ),
                 child: Text(l.offlineBadge,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppTokens.accentDeep,
                         fontSize: 11,
                         fontWeight: FontWeight.w600)),
@@ -1050,7 +1050,7 @@ class _ListNoteBanner extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 1),
               child: Icon(Icons.info_outline_rounded,
                   size: 18, color: AppTokens.accentDeep),
@@ -1782,7 +1782,7 @@ class _ItemRowState extends ConsumerState<_ItemRow> {
                           key: const ValueKey(true),
                           width: 24,
                           height: 24,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: AppTokens.accentGradient,
                           ),
@@ -2019,8 +2019,7 @@ class _EditItemSheetState extends ConsumerState<_EditItemSheet> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppTokens.rSm),
-                borderSide:
-                    const BorderSide(color: AppTokens.accent, width: 1.5),
+                borderSide: BorderSide(color: AppTokens.accent, width: 1.5),
               ),
             ),
           ),
@@ -2509,7 +2508,7 @@ class _InputBar extends StatelessWidget {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppTokens.rSm),
-        borderSide: const BorderSide(color: AppTokens.accent, width: 1.5),
+        borderSide: BorderSide(color: AppTokens.accent, width: 1.5),
       ),
     );
   }

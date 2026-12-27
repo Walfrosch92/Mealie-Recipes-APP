@@ -133,7 +133,7 @@ class _StepRow extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 1),
             child: done
-                ? const Icon(Icons.check_circle_rounded,
+                ? Icon(Icons.check_circle_rounded,
                     size: 16, color: AppTokens.accentDeep)
                 : Icon(Icons.radio_button_checked_rounded,
                     size: 16, color: AppTokens.accent.withValues(alpha: 0.9)),

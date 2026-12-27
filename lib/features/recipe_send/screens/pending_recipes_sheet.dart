@@ -217,7 +217,7 @@ class _PendingRecipesSheetState extends ConsumerState<PendingRecipesSheet> {
                   icon: const Icon(Icons.local_fire_department_rounded),
                   label: Text(l.pendingRecipesOpenCooking),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF9F0A),
+                    backgroundColor: AppTokens.accent,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor: context.appSurface2,
                     disabledForegroundColor: context.appFgSub,

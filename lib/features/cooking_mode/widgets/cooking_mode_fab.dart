@@ -7,6 +7,7 @@ import 'package:mealie_recipes/l10n/app_localizations.dart';
 import '../../../shared/widgets/draggable_overlay.dart';
 import '../../timer/providers/timer_provider.dart';
 import '../providers/cooking_session_provider.dart';
+import '../../../shared/theme/app_colors.dart';
 
 // Frei beweglicher Standort des Kochmodus-FAB (Delta zum Standard-Anker
 // unten-rechts). Provider-gehalten, damit die Position über alle Screens
@@ -56,7 +57,6 @@ class CookingModeFAB extends ConsumerStatefulWidget {
 class _CookingModeFABState extends ConsumerState<CookingModeFAB>
     with SingleTickerProviderStateMixin {
   static const _fabSize = 56.0;
-  static const _orange = Color(0xFFFF9500); // SwiftUI .orange
 
   late final AnimationController _pulse;
 
@@ -160,7 +160,7 @@ class _CookingModeFABState extends ConsumerState<CookingModeFAB>
             height: _fabSize,
             padding: const EdgeInsets.fromLTRB(18, 0, 6, 0),
             decoration: BoxDecoration(
-              color: _orange,
+              color: AppTokens.accent,
               borderRadius: BorderRadius.circular(_fabSize / 2),
               boxShadow: [
                 BoxShadow(
@@ -222,8 +222,8 @@ class _CookingModeFABState extends ConsumerState<CookingModeFAB>
       child: Center(
         child: Text(
           '$activeCount',
-          style: const TextStyle(
-            color: _orange,
+          style: TextStyle(
+            color: AppTokens.accent,
             fontSize: 11,
             fontWeight: FontWeight.bold,
             fontFeatures: [FontFeature.tabularFigures()],
@@ -254,7 +254,7 @@ class _CookingModeFABState extends ConsumerState<CookingModeFAB>
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: _orange.withValues(alpha: 0.5 * opacity),
+                      color: AppTokens.accent.withValues(alpha: 0.5 * opacity),
                       width: 3,
                     ),
                   ),
@@ -266,7 +266,7 @@ class _CookingModeFABState extends ConsumerState<CookingModeFAB>
             height: _fabSize,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: _orange,
+              color: AppTokens.accent,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.3),
@@ -295,8 +295,8 @@ class _CookingModeFABState extends ConsumerState<CookingModeFAB>
                 child: Center(
                   child: Text(
                     '$activeCount',
-                    style: const TextStyle(
-                      color: _orange,
+                    style: TextStyle(
+                      color: AppTokens.accent,
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
                       fontFeatures: [FontFeature.tabularFigures()],

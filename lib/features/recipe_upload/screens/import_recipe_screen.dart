@@ -910,8 +910,8 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(AppTokens.rSm),
-                            borderSide: const BorderSide(
-                                color: AppTokens.accent, width: 1.5),
+                            borderSide:
+                                BorderSide(color: AppTokens.accent, width: 1.5),
                           ),
                         ),
                       ),
@@ -1037,7 +1037,7 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.info_outline_rounded,
+                          Icon(Icons.info_outline_rounded,
                               color: AppTokens.accentDeep, size: 18),
                           const SizedBox(width: 8),
                           Expanded(
@@ -1147,8 +1147,8 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(AppTokens.rSm),
-                            borderSide: const BorderSide(
-                                color: AppTokens.accent, width: 1.5),
+                            borderSide:
+                                BorderSide(color: AppTokens.accent, width: 1.5),
                           ),
                         ),
                       ),
@@ -1291,7 +1291,7 @@ class _AiToggle extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 2),
               child: Icon(Icons.auto_awesome_rounded,
                   color: AppTokens.accentDeep, size: 20),

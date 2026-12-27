@@ -273,7 +273,7 @@ class ShoppingListsScreen extends ConsumerWidget {
                                       borderRadius: BorderRadius.circular(999),
                                     ),
                                     child: Text(l.activeListBadge,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             color: AppTokens.accentDeep,
                                             fontSize: 12,
                                             fontWeight: FontWeight.w800)),

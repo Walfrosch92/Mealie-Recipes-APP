@@ -371,11 +371,9 @@ class _FoodUnitEditSheetState extends ConsumerState<_FoodUnitEditSheet> {
             DropdownMenuItem<String?>(
               value: _kNewLabel,
               child: Row(children: [
-                const Icon(Icons.add_rounded,
-                    size: 18, color: AppTokens.accentDeep),
+                Icon(Icons.add_rounded, size: 18, color: AppTokens.accentDeep),
                 const SizedBox(width: 8),
-                Text(l.newLabel,
-                    style: const TextStyle(color: AppTokens.accentDeep)),
+                Text(l.newLabel, style: TextStyle(color: AppTokens.accentDeep)),
               ]),
             ),
             for (final lb in labels)

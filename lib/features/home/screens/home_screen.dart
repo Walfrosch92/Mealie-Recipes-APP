@@ -36,6 +36,7 @@ import '../../recipe_match/providers/recipe_match_provider.dart';
 import '../../webapp_tools/screens/update_screen.dart';
 import '../../webapp_tools/services/app_updater.dart';
 import '../../../core/utils/meal_types.dart';
+import '../../../shared/theme/app_accent.dart';
 
 /// Ein „Heute kochen"-Eintrag: das Rezept + ein Pillen-Label (geplante
 /// Mahlzeit-Art bzw. „Vorschlag"). [session] = im Kochmodus angefangen →
@@ -602,11 +603,11 @@ class _HeroCard extends StatelessWidget {
   }
 
   Widget _gradPlaceholder() => Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFE8B06A), Color(0xFFC2693A)],
+            colors: AppAccent.current.placeholderGradient,
           ),
         ),
         child: const Center(
@@ -657,7 +658,7 @@ class _CookingProgress extends StatelessWidget {
             value: progress,
             minHeight: 5,
             backgroundColor: white.withValues(alpha: 0.3),
-            valueColor: const AlwaysStoppedAnimation(AppTokens.accentLight),
+            valueColor: AlwaysStoppedAnimation(AppTokens.accentLight),
           ),
         ),
       ],
@@ -711,13 +712,13 @@ class _HeroMeta extends StatelessWidget {
 // Quick-Access-Kacheln
 // ---------------------------------------------------------------------------
 
-enum _TileColor { orange, green, blue, purple }
+enum _TileColor { accent, green, blue, purple }
 
 extension on _TileColor {
   List<Color> get grad {
     switch (this) {
-      case _TileColor.orange:
-        return const [Color(0xFFFFE2BC), Color(0xFFFFC074)];
+      case _TileColor.accent:
+        return AppAccent.current.tileGradient;
       case _TileColor.green:
         return const [Color(0xFFCFEFD6), Color(0xFF94D9A6)];
       case _TileColor.blue:
@@ -729,8 +730,8 @@ extension on _TileColor {
 
   Color get iconColor {
     switch (this) {
-      case _TileColor.orange:
-        return const Color(0xFF8A4B00);
+      case _TileColor.accent:
+        return AppAccent.current.tileIcon;
       case _TileColor.green:
         return const Color(0xFF1E6B38);
       case _TileColor.blue:
@@ -851,9 +852,9 @@ class _Tile extends StatelessWidget {
                   decoration: BoxDecoration(
                     gradient: AppTokens.accentGradient,
                     borderRadius: BorderRadius.circular(999),
-                    boxShadow: const [
+                    boxShadow: [
                       BoxShadow(
-                          color: Color(0x59FF7800),
+                          color: AppTokens.accentGlow.withAlpha(0x59),
                           blurRadius: 8,
                           offset: Offset(0, 3))
                     ],
@@ -1086,7 +1087,7 @@ List<_QuickItem> _allTilesUnfiltered(BuildContext context, AppLocalizations l,
         int? updateCount,
         int? matchCount}) =>
     <_QuickItem>[
-      _QuickItem('recipes', Icons.restaurant_menu_rounded, _TileColor.orange,
+      _QuickItem('recipes', Icons.restaurant_menu_rounded, _TileColor.accent,
           l.recipes, recipeCount, () => context.go('/recipes')),
       _QuickItem(
           'shopping',
@@ -1097,18 +1098,18 @@ List<_QuickItem> _allTilesUnfiltered(BuildContext context, AppLocalizations l,
           () => context.go('/shopping')),
       _QuickItem('mealplan', Icons.event_rounded, _TileColor.blue,
           _clean(l.essensplan), null, () => context.go('/mealplan')),
-      _QuickItem('import', Icons.add_rounded, _TileColor.orange, l.importRecipe,
+      _QuickItem('import', Icons.add_rounded, _TileColor.accent, l.importRecipe,
           null, () => context.push('/import')),
       _QuickItem('cookfriends', Icons.group_add_rounded, _TileColor.blue,
           l.cookFriends, null, () => context.push('/cook-friends')),
       _QuickItem('timeline', Icons.timeline_rounded, _TileColor.blue,
           l.timelineTitle, null, () => context.push('/timeline')),
-      _QuickItem('favorites', Icons.favorite_rounded, _TileColor.orange,
+      _QuickItem('favorites', Icons.favorite_rounded, _TileColor.accent,
           l.favoritesTitle, null, () => context.push('/favorites')),
       _QuickItem('recent', Icons.history_rounded, _TileColor.green,
           l.recentlyViewedTitle, null, () => context.push('/recent')),
       // Zahl = Rezepte auf dem Tablett.
-      _QuickItem('recipematch', Icons.style_rounded, _TileColor.orange,
+      _QuickItem('recipematch', Icons.style_rounded, _TileColor.accent,
           l.recipeMatchTitle, matchCount, () => context.push('/recipe-match')),
       _QuickItem('weekplanner', Icons.auto_fix_high_rounded, _TileColor.blue,
           l.weekPlannerTitle, null, () => context.push('/week-planner')),
@@ -1120,11 +1121,11 @@ List<_QuickItem> _allTilesUnfiltered(BuildContext context, AppLocalizations l,
           null, () => context.push('/organizers/tools')),
       _QuickItem('categories', Icons.category_rounded, _TileColor.purple,
           l.categories, null, () => context.push('/organizers/categories')),
-      _QuickItem('tags', Icons.sell_rounded, _TileColor.orange, l.tags, null,
+      _QuickItem('tags', Icons.sell_rounded, _TileColor.accent, l.tags, null,
           () => context.push('/organizers/tags')),
       _QuickItem('foods', kAppleIcon, _TileColor.green, l.foodsTitle, null,
           () => context.push('/data/foods')),
-      _QuickItem('units', kMeasuringCupIcon, _TileColor.orange, l.unitsTitle,
+      _QuickItem('units', kMeasuringCupIcon, _TileColor.accent, l.unitsTitle,
           null, () => context.push('/data/units')),
       _QuickItem('labels', Icons.label_rounded, _TileColor.purple,
           l.labelsTitle, null, () => context.push('/data/labels')),
@@ -1141,13 +1142,13 @@ List<_QuickItem> _allTilesUnfiltered(BuildContext context, AppLocalizations l,
           l.aiProvidersTitle, null, () => context.push('/ai-providers')),
       // Webapp-Werkzeuge — nur in den Desktop-Apps (Windows/macOS).
       if (PlatformFeatures.webAppTools) ...[
-        _QuickItem('bulkimport', Icons.playlist_add_rounded, _TileColor.orange,
+        _QuickItem('bulkimport', Icons.playlist_add_rounded, _TileColor.accent,
             l.bulkImportTitle, null, () => context.push('/bulk-import')),
         _QuickItem('migrations', Icons.move_down_rounded, _TileColor.blue,
             l.migrationsTitle, null, () => context.push('/migrations')),
         _QuickItem('recipedata', Icons.dataset_rounded, _TileColor.purple,
             l.recipeDataTitle, null, () => context.push('/recipe-data')),
-        _QuickItem('recipeactions', Icons.bolt_rounded, _TileColor.orange,
+        _QuickItem('recipeactions', Icons.bolt_rounded, _TileColor.accent,
             l.recipeActionsTitle, null, () => context.push('/recipe-actions')),
         _QuickItem('webhooks', Icons.webhook_rounded, _TileColor.green,
             l.webhooksTitle, null, () => context.push('/webhooks')),

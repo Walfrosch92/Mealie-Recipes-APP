@@ -29,6 +29,7 @@ import '../../../core/api/api_service.dart';
 import '../../../core/services/log_manager.dart';
 import '../../../core/utils/ingredient_display.dart' as ingdisp;
 import '../../../core/utils/yield_format.dart';
+import '../../../shared/theme/app_accent.dart';
 import '../../../shared/theme/app_colors.dart';
 import '../../../shared/widgets/liquid_glass.dart' show GlassTabBar;
 import '../../../shared/widgets/animations.dart';
@@ -786,7 +787,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   borderRadius: BorderRadius.circular(AppTokens.rSm),
                   color: AppTokens.accent.withValues(alpha: 0.12),
                 ),
-                child: const Icon(Icons.devices_rounded,
+                child: Icon(Icons.devices_rounded,
                     color: AppTokens.accentDeep, size: 20),
               ),
               title: Text(l.sendToDevice,
@@ -807,7 +808,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   borderRadius: BorderRadius.circular(AppTokens.rSm),
                   color: AppTokens.accent.withValues(alpha: 0.12),
                 ),
-                child: const Icon(Icons.sync_rounded,
+                child: Icon(Icons.sync_rounded,
                     color: AppTokens.accentDeep, size: 20),
               ),
               title: Text(l.reloadRecipe,
@@ -830,7 +831,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
                     color: AppTokens.accent.withValues(alpha: 0.12),
                   ),
-                  child: const Icon(Icons.straighten_rounded,
+                  child: Icon(Icons.straighten_rounded,
                       color: AppTokens.accentDeep, size: 20),
                 ),
                 title: Text(l.unitSystemTitle,
@@ -887,7 +888,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
                     color: AppTokens.accent.withValues(alpha: 0.12),
                   ),
-                  child: const Icon(Icons.print_rounded,
+                  child: Icon(Icons.print_rounded,
                       color: AppTokens.accentDeep, size: 20),
                 ),
                 title: Text(l.printAction,
@@ -907,7 +908,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   borderRadius: BorderRadius.circular(AppTokens.rSm),
                   color: AppTokens.accent.withValues(alpha: 0.12),
                 ),
-                child: const Icon(Icons.qr_code_2_rounded,
+                child: Icon(Icons.qr_code_2_rounded,
                     color: AppTokens.accentDeep, size: 20),
               ),
               title: Text(l.recipeShareLinkMenu,
@@ -934,7 +935,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       borderRadius: BorderRadius.circular(AppTokens.rSm),
                       color: AppTokens.accent.withValues(alpha: 0.12),
                     ),
-                    child: const Icon(Icons.bolt_rounded,
+                    child: Icon(Icons.bolt_rounded,
                         color: AppTokens.accentDeep, size: 20),
                   ),
                   title: Text(l.recipeActionsTitle,
@@ -958,7 +959,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
                     color: AppTokens.accent.withValues(alpha: 0.12),
                   ),
-                  child: const Icon(Icons.dashboard_customize_rounded,
+                  child: Icon(Icons.dashboard_customize_rounded,
                       color: AppTokens.accentDeep, size: 20),
                 ),
                 title: Text(l.recipeWebToolsMenu,
@@ -977,7 +978,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   borderRadius: BorderRadius.circular(AppTokens.rSm),
                   color: AppTokens.accent.withValues(alpha: 0.12),
                 ),
-                child: const Icon(Icons.edit_rounded,
+                child: Icon(Icons.edit_rounded,
                     color: AppTokens.accentDeep, size: 20),
               ),
               title: Text(l.edit,
@@ -1304,9 +1305,9 @@ class _SegmentControl extends StatelessWidget {
                   gradient: active ? AppTokens.accentGradient : null,
                   borderRadius: BorderRadius.circular(AppTokens.rXs),
                   boxShadow: active
-                      ? const [
+                      ? [
                           BoxShadow(
-                              color: Color(0x40FF7800),
+                              color: AppTokens.accentGlow.withAlpha(0x40),
                               blurRadius: 10,
                               offset: Offset(0, 3))
                         ]
@@ -1444,7 +1445,7 @@ class _PortionStepper extends StatelessWidget {
                 child: Text(
                   _fmtServings(current),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontFamily: 'PlusJakartaSans',
                       color: AppTokens.accentDeep,
                       fontSize: 15,
@@ -1578,7 +1579,7 @@ class _IngredientsContent extends StatelessWidget {
                             if (amount.isNotEmpty)
                               TextSpan(
                                 text: '$amount ',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppTokens.accentDeep,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
@@ -1610,7 +1611,7 @@ class _IngredientsContent extends StatelessWidget {
                           behavior: HitTestBehavior.opaque,
                           onTap: () => context
                               .push('/recipes/${ing.referencedRecipe!.id}'),
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.only(left: 8),
                             child: Icon(Icons.menu_book_rounded,
                                 size: 20, color: AppTokens.accentDeep),
@@ -1733,13 +1734,13 @@ class _InstructionsContent extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: Row(children: [
-                              const Icon(Icons.timer_outlined,
+                              Icon(Icons.timer_outlined,
                                   size: 15, color: AppTokens.accentDeep),
                               const SizedBox(width: 4),
                               Text(
                                 formatStepDuration(step.durationSeconds!,
                                     AppLocalizations.of(context)!.minutesShort),
-                                style: const TextStyle(
+                                style: TextStyle(
                                     color: AppTokens.accentDeep,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600),
@@ -2606,11 +2607,11 @@ class _HeroHeader extends StatelessWidget {
   }
 
   Widget _placeholder() => Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFE8B06A), Color(0xFFC2693A)],
+            colors: AppAccent.current.placeholderGradient,
           ),
         ),
         child: const Center(
@@ -2854,9 +2855,9 @@ class _StartCookingCTA extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: AppTokens.accentGradient,
             borderRadius: BorderRadius.circular(AppTokens.rMd),
-            boxShadow: const [
+            boxShadow: [
               BoxShadow(
-                  color: Color(0x73FF7800),
+                  color: AppTokens.accentGlow.withAlpha(0x73),
                   blurRadius: 22,
                   offset: Offset(0, 10)),
             ],
@@ -2943,7 +2944,7 @@ class _OriginalUrlButton extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.open_in_new_rounded,
+                Icon(Icons.open_in_new_rounded,
                     size: 16, color: AppTokens.accentDeep),
                 const SizedBox(width: 8),
                 Flexible(
@@ -2952,7 +2953,7 @@ class _OriginalUrlButton extends StatelessWidget {
                   child: Text(host,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: AppTokens.accentDeep,
                           fontSize: 14,
                           fontWeight: FontWeight.w700)),
@@ -2988,16 +2989,16 @@ class _UnitSystemChip extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppTokens.rLg),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.straighten_rounded,
+              Icon(Icons.straighten_rounded,
                   size: 15, color: AppTokens.accentDeep),
               const SizedBox(width: 6),
               Text(label,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: AppTokens.accentDeep,
                       fontSize: 13,
                       fontWeight: FontWeight.w700)),
               const SizedBox(width: 2),
-              const Icon(Icons.expand_more_rounded,
+              Icon(Icons.expand_more_rounded,
                   size: 16, color: AppTokens.accentDeep),
             ]),
           ),

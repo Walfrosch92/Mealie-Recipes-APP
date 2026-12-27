@@ -249,7 +249,7 @@ class SavedAccountAvatar extends StatelessWidget {
       width: radius * 2,
       height: radius * 2,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
           shape: BoxShape.circle, gradient: AppTokens.accentGradient),
       child: Text(initial,
           style: TextStyle(

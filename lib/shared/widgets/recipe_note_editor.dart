@@ -197,8 +197,7 @@ class RecipeNoteCard extends StatelessWidget {
             // Akzentstreifen: Notizen als Hinweise erkennbar
             Container(
               width: 4,
-              decoration:
-                  const BoxDecoration(gradient: AppTokens.accentGradient),
+              decoration: BoxDecoration(gradient: AppTokens.accentGradient),
             ),
             Expanded(
               child: Padding(
@@ -300,11 +299,11 @@ class AddNoteButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.add_circle_outline_rounded,
+              Icon(Icons.add_circle_outline_rounded,
                   size: 20, color: AppTokens.accentDeep),
               const SizedBox(width: 8),
               Text(l.addNote,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: AppTokens.accentDeep,
                       fontWeight: FontWeight.w700,
                       fontSize: 14)),

@@ -931,7 +931,7 @@ class _PlanWeekHint extends StatelessWidget {
                         color: context.appFgSub, fontSize: 13, height: 1.3)),
                 const SizedBox(height: 4),
                 Text('${l.weekPlannerTitle} ›',
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppTokens.accentDeep,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
@@ -987,7 +987,7 @@ class _OtherWeeksCardState extends ConsumerState<_OtherWeeksCard> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
                   child: Row(children: [
-                    const Icon(Icons.info_outline_rounded,
+                    Icon(Icons.info_outline_rounded,
                         color: AppTokens.accentDeep, size: 16),
                     const SizedBox(width: 6),
                     Expanded(
@@ -1136,7 +1136,7 @@ class _WholeWeekSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(children: [
-                const Icon(Icons.date_range_rounded,
+                Icon(Icons.date_range_rounded,
                     size: 18, color: AppTokens.accentDeep),
                 const SizedBox(width: 8),
                 Expanded(
@@ -1269,7 +1269,7 @@ class _DaySection extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Row(children: [
-                const Icon(Icons.local_fire_department_rounded,
+                Icon(Icons.local_fire_department_rounded,
                     size: 14, color: AppTokens.accentDeep),
                 const SizedBox(width: 4),
                 Text(
@@ -1493,7 +1493,7 @@ class _EmptyDaySection extends ConsumerWidget {
             ),
             if (isToday)
               Text(l.today,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: AppTokens.accentDeep,
                       fontSize: 12,
                       fontWeight: FontWeight.w700)),
@@ -1645,7 +1645,7 @@ class _MealEntryCard extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(_slotName(entry.entryType, l).toUpperCase(),
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: AppTokens.accentDeep,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
@@ -2025,7 +2025,7 @@ class _MealNoteTextState extends ConsumerState<_MealNoteText> {
                 padding: const EdgeInsets.only(top: 2, bottom: 2, right: 12),
                 child: Text(
                   _expanded ? l.mealplanNoteLess : l.mealplanNoteMore,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: AppTokens.accentDeep,
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600),
@@ -2188,11 +2188,10 @@ class _ServingsPill extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppTokens.rXs),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.people_alt_rounded,
-              size: 14, color: AppTokens.accentDeep),
+          Icon(Icons.people_alt_rounded, size: 14, color: AppTokens.accentDeep),
           const SizedBox(width: 5),
           Text('${formatQuantity(base * scale)} ${l.servings}',
-              style: const TextStyle(
+              style: TextStyle(
                   color: AppTokens.accentDeep,
                   fontSize: 12,
                   fontWeight: FontWeight.w600)),

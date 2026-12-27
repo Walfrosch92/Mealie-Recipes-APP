@@ -338,7 +338,7 @@ class _MealDiceSettingsSheetState
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.info_outline_rounded,
+                  Icon(Icons.info_outline_rounded,
                       size: 18, color: AppTokens.accentDeep),
                   const SizedBox(width: 8),
                   Expanded(
@@ -392,8 +392,7 @@ class _MealieRulesSection extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(AppTokens.rSm)),
             child: ListTile(
               onTap: () => _open(context, r),
-              leading:
-                  const Icon(Icons.rule_rounded, color: AppTokens.accentDeep),
+              leading: Icon(Icons.rule_rounded, color: AppTokens.accentDeep),
               title: Text(
                   '${ruleDayLabel(context, r.day)} · '
                   '${ruleEntryTypeLabel(l, r.entryType)}',

@@ -191,8 +191,7 @@ class _DesktopUpdateTriggerState extends ConsumerState<DesktopUpdateTrigger> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: ctx.appCard,
-        icon: const Icon(Icons.system_update_rounded,
-            color: AppTokens.accentDeep),
+        icon: Icon(Icons.system_update_rounded, color: AppTokens.accentDeep),
         title: Text(l.updateAvailable(version)),
         content: Text(l.updateAvailableDescription),
         actions: [

@@ -248,7 +248,7 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.visible,
                     softWrap: false,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppTokens.accentDeep,
                         fontSize: 15,
                         fontWeight: FontWeight.w700)),
@@ -979,8 +979,7 @@ class _AddRecipeSheetState extends ConsumerState<_AddRecipeSheet> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
-                    borderSide:
-                        const BorderSide(color: AppTokens.accent, width: 1.5),
+                    borderSide: BorderSide(color: AppTokens.accent, width: 1.5),
                   ),
                 ),
               ),
@@ -1042,7 +1041,7 @@ class _EmptyStateView extends StatelessWidget {
           child: Text(l.done,
               maxLines: 1,
               softWrap: false,
-              style: const TextStyle(
+              style: TextStyle(
                   color: AppTokens.accentDeep, fontWeight: FontWeight.w700)),
         ),
         title: Text(l.cookingMode,
@@ -1068,7 +1067,7 @@ class _EmptyStateView extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: AppTokens.accent.withValues(alpha: 0.12),
                   ),
-                  child: const Icon(Icons.ramen_dining_rounded,
+                  child: Icon(Icons.ramen_dining_rounded,
                       size: 48, color: AppTokens.accentDeep),
                 ),
                 const SizedBox(height: 20),
@@ -1150,11 +1149,11 @@ class _TimerOverlayBarState extends ConsumerState<_TimerOverlayBar> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.add_circle_outline_rounded,
+                    Icon(Icons.add_circle_outline_rounded,
                         color: AppTokens.accentDeep, size: 15),
                     const SizedBox(width: 5),
                     Text(widget.l.timer,
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: AppTokens.accentDeep,
                             fontSize: 13,
                             fontWeight: FontWeight.w700)),
@@ -1229,7 +1228,7 @@ void showAddTimerSheet(
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
                     borderSide:
-                        const BorderSide(color: AppTokens.accent, width: 1.5)),
+                        BorderSide(color: AppTokens.accent, width: 1.5)),
               ),
             ),
             const SizedBox(height: 12),
@@ -1241,7 +1240,7 @@ void showAddTimerSheet(
                 const Spacer(),
                 IconButton(
                   tooltip: AppLocalizations.of(context)!.a11yDecrease,
-                  icon: const Icon(Icons.remove_circle_outline_rounded,
+                  icon: Icon(Icons.remove_circle_outline_rounded,
                       color: AppTokens.accentDeep),
                   onPressed: () =>
                       setS(() => minutes = (minutes - 1).clamp(1, maxMinutes)),
@@ -1254,7 +1253,7 @@ void showAddTimerSheet(
                         fontWeight: FontWeight.w800)),
                 IconButton(
                   tooltip: AppLocalizations.of(context)!.a11yIncrease,
-                  icon: const Icon(Icons.add_circle_outline_rounded,
+                  icon: Icon(Icons.add_circle_outline_rounded,
                       color: AppTokens.accentDeep),
                   onPressed: () =>
                       setS(() => minutes = (minutes + 1).clamp(1, maxMinutes)),
@@ -1749,7 +1748,7 @@ class CookProgressBar extends StatelessWidget {
             // (DecoratedBox ohne Kind) nur lockere Vorgaben und schrumpft auf
             // Höhe 0 → der Balken war nie zu sehen.
             heightFactor: 1.0,
-            child: const DecoratedBox(
+            child: DecoratedBox(
               decoration: BoxDecoration(gradient: AppTokens.accentGradient),
             ),
           ),
@@ -2129,9 +2128,9 @@ class _StepView extends ConsumerWidget {
                     decoration: BoxDecoration(
                       gradient: AppTokens.accentGradient,
                       borderRadius: BorderRadius.circular(999),
-                      boxShadow: const [
+                      boxShadow: [
                         BoxShadow(
-                            color: Color(0x59FF7800),
+                            color: AppTokens.accentGlow.withAlpha(0x59),
                             blurRadius: 12,
                             offset: Offset(0, 4))
                       ],
@@ -2180,12 +2179,12 @@ class _StepView extends ConsumerWidget {
           if (section != null) ...[
             Row(
               children: [
-                const Icon(Icons.segment_rounded,
+                Icon(Icons.segment_rounded,
                     color: AppTokens.accentDeep, size: 22),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(section,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: 'PlusJakartaSans',
                           color: AppTokens.accentDeep,
                           fontSize: 20,
@@ -2406,9 +2405,9 @@ class _StepTimerChips extends ConsumerWidget {
             decoration: BoxDecoration(
               gradient: AppTokens.accentGradient,
               borderRadius: BorderRadius.circular(AppTokens.rSm),
-              boxShadow: const [
+              boxShadow: [
                 BoxShadow(
-                    color: Color(0x40FF7800),
+                    color: AppTokens.accentGlow.withAlpha(0x40),
                     blurRadius: 10,
                     offset: Offset(0, 3))
               ],
@@ -3072,7 +3071,7 @@ class _ExpandableHintState extends State<_ExpandableHint> {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text('${widget.count}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: AppTokens.accentDeep,
                             fontSize: 12,
                             fontWeight: FontWeight.w800)),
@@ -3512,7 +3511,7 @@ class _StepTextState extends State<_StepText> {
       ),
       content: Row(
         children: [
-          const Icon(Icons.shopping_basket_rounded,
+          Icon(Icons.shopping_basket_rounded,
               color: AppTokens.accentDeep, size: 20),
           const SizedBox(width: 10),
           Expanded(

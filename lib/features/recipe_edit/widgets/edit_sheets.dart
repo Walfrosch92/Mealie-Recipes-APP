@@ -88,7 +88,7 @@ class _RecipePickerSheetState extends ConsumerState<_RecipePickerSheet> {
               itemBuilder: (_, i) {
                 final r = list[i];
                 return ListTile(
-                  leading: const Icon(Icons.menu_book_rounded,
+                  leading: Icon(Icons.menu_book_rounded,
                       color: AppTokens.accentDeep),
                   title: Text(r.name, style: TextStyle(color: context.appFg)),
                   onTap: () => Navigator.pop(
@@ -171,7 +171,7 @@ class _OwnerPickerSheet extends ConsumerWidget {
                                   color: context.appFgSub, fontSize: 12))
                           : null,
                       trailing: u['id'] == selectedId
-                          ? const Icon(Icons.check_rounded,
+                          ? Icon(Icons.check_rounded,
                               color: AppTokens.accentDeep)
                           : null,
                       onTap: () => Navigator.pop(context, u['id']?.toString()),
@@ -565,7 +565,7 @@ class _ParsedTile extends StatelessWidget {
           if (isNew)
             TextSpan(
                 text: '  ${l.parsedNewBadge}',
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppTokens.accentDeep,
                     fontSize: 11,
                     fontWeight: FontWeight.w700)),

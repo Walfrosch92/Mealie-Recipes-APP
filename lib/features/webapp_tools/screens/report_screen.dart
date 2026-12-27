@@ -30,7 +30,7 @@ Widget reportStatusIcon(String? status) => switch (status) {
           color: Color(0xFF2E9E57), size: 20),
       'failure' =>
         const Icon(Icons.cancel_rounded, color: Color(0xFFD9443A), size: 20),
-      'partial' => const Icon(Icons.remove_circle_rounded,
+      'partial' => Icon(Icons.remove_circle_rounded,
           color: AppTokens.accentDeep, size: 20),
       _ => const SizedBox(
           width: 18,

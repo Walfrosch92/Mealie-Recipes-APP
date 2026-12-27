@@ -475,7 +475,7 @@ class _AddMealEntryScreenState extends ConsumerState<AddMealEntryScreen> {
             backgroundColor: ctx.appCard,
             title: Row(
               children: [
-                const Icon(Icons.casino_rounded, color: AppTokens.accentDeep),
+                Icon(Icons.casino_rounded, color: AppTokens.accentDeep),
                 const SizedBox(width: 10),
                 Expanded(child: Text(l.mealDiceAutoHintTitle)),
               ],
@@ -711,7 +711,7 @@ class _AddMealEntryScreenState extends ConsumerState<AddMealEntryScreen> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.calendar_today_rounded,
+                            Icon(Icons.calendar_today_rounded,
                                 size: 15, color: AppTokens.accentDeep),
                             const SizedBox(width: 7),
                             Text(

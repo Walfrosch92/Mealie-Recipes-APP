@@ -6,6 +6,7 @@ import 'features/users/screens/api_tokens_screen.dart';
 import 'dart:async';
 
 import 'core/desktop/desktop_sidebar.dart';
+import 'shared/theme/app_colors.dart';
 import 'shared/widgets/app_back_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
@@ -1054,8 +1055,8 @@ class _MealieAppState extends ConsumerState<MealieApp>
       textTheme: textTheme,
       scaffoldBackgroundColor: bg,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFFFF8A00),
-        primary: const Color(0xFFFF8A00),
+        seedColor: AppTokens.accent,
+        primary: AppTokens.accent,
         brightness: brightness,
         surface: card,
       ),

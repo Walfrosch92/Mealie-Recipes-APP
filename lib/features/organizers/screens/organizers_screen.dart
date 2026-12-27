@@ -534,7 +534,7 @@ class _OrganizerCard extends StatelessWidget {
               if (usage > 0)
                 IconButton(
                   tooltip: l.organizerShowRecipes,
-                  icon: const Icon(Icons.manage_search_rounded,
+                  icon: Icon(Icons.manage_search_rounded,
                       color: AppTokens.accentDeep),
                   onPressed: () => context.go('/recipes?${switch (kind) {
                     OrganizerKind.category => 'category',

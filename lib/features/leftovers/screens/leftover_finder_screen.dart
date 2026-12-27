@@ -397,7 +397,7 @@ class _ChipWrap extends StatelessWidget {
                 Flexible(
                   child: Text(item.name,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: AppTokens.accentDeep,
                           fontSize: 13,
                           fontWeight: FontWeight.w600)),
@@ -406,7 +406,7 @@ class _ChipWrap extends StatelessWidget {
                 TapArea(
                   semanticLabel: AppLocalizations.of(context)!.a11yRemove,
                   onTap: () => onRemove(item),
-                  child: const Icon(Icons.close_rounded,
+                  child: Icon(Icons.close_rounded,
                       size: 16, color: AppTokens.accentDeep),
                 ),
               ]),
