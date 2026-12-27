@@ -225,6 +225,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       BuildContext context, RecipeDetail recipe, AppSettings? settings) {
     final l = AppLocalizations.of(context)!;
     final unitSystem = ref.watch(unitSystemProvider);
+    final singlePage = settings?.singlePageRecipe ?? false;
 
     // Eingebettet (Desktop-Zweispalter in der Rezeptliste) liegt die Ansicht
     // in der Tab-Shell — die schwebende Tab-Leiste deckt dann den unteren
@@ -412,20 +413,32 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
 
                                 const SizedBox(height: 18),
 
-                                // Segment-Control: Zutaten | Zubereitung (wie im Mockup)
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16),
-                                  child: _SegmentControl(
-                                    labels: [l.ingredients, l.instructions],
-                                    selected: _detailTab,
-                                    onChanged: (i) =>
-                                        setState(() => _detailTab = i),
+                                // Segment-Control: Zutaten | Zubereitung (wie im Mockup).
+                                // Entfällt, wenn beides auf einer Seite steht (Einstellung).
+                                if (!singlePage) ...[
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16),
+                                    child: _SegmentControl(
+                                      labels: [l.ingredients, l.instructions],
+                                      selected: _detailTab,
+                                      onChanged: (i) =>
+                                          setState(() => _detailTab = i),
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 16),
+                                  const SizedBox(height: 16),
+                                ],
 
-                                if (_detailTab == 0) ...[
+                                if (singlePage || _detailTab == 0) ...[
+                                  if (singlePage)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 16),
+                                      child: SectionHeader(
+                                          icon: Icons
+                                              .format_list_bulleted_rounded,
+                                          title: l.ingredients),
+                                    ),
                                   // Portionen-Stepper
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
@@ -464,7 +477,17 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                                     },
                                   ),
                                   const SizedBox(height: 4),
-                                ] else ...[
+                                ],
+                                if (singlePage) const SizedBox(height: 20),
+                                if (singlePage || _detailTab == 1) ...[
+                                  if (singlePage)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 16),
+                                      child: SectionHeader(
+                                          icon: Icons.menu_book_rounded,
+                                          title: l.instructions),
+                                    ),
                                   _InstructionsContent(
                                     recipe: recipe,
                                     settings: settings,

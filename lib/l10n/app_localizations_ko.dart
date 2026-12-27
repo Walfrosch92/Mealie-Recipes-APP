@@ -1046,6 +1046,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get showRecipeImagesSubtitle => '레시피 목록에 이미지를 표시해요';
 
   @override
+  String get singlePageRecipe => '레시피를 한 페이지에 표시';
+
+  @override
+  String get singlePageRecipeSubtitle => '재료와 지침을 탭 대신 위아래로 이어서 표시해요';
+
+  @override
   String get exactQuantities => '정확한 수량 추가';
 
   @override

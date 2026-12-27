@@ -331,6 +331,8 @@
   "value": "Arvo",
   "personalization": "Mukautus",
   "showRecipeImagesSubtitle": "Näyttää kuvat reseptiluettelossa",
+  "singlePageRecipe": "Resepti yhdellä sivulla",
+  "singlePageRecipeSubtitle": "Näyttää ainesosat ja ohjeet allekkain välilehtien sijaan",
   "exactQuantities": "Lisää tarkat määrät",
   "exactQuantitiesSubtitle": "Ainesosat ja kirjoitetut tuotteet säilyttävät määrän ja yksikön (esim. 200 g voita) sen sijaan, että jokainen olisi 1×",
   "remindToShop": "Muistuta ostoksista",

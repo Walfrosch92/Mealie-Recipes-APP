@@ -1075,6 +1075,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Affiche les images dans la liste des recettes';
 
   @override
+  String get singlePageRecipe => 'Recette sur une seule page';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Affiche les ingrédients et les instructions à la suite plutôt que dans des onglets';
+
+  @override
   String get exactQuantities => 'Ajouter les quantités exactes';
 
   @override

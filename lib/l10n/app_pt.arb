@@ -399,6 +399,8 @@
   "value": "Valor",
   "personalization": "Personalização",
   "showRecipeImagesSubtitle": "Mostra imagens na lista de receita",
+  "singlePageRecipe": "Receita em uma só página",
+  "singlePageRecipeSubtitle": "Mostra os ingredientes e o modo de preparo em sequência em vez de em abas",
   "exactQuantities": "Adicionar quantidades exatas",
   "exactQuantitiesSubtitle": "Ingredientes e itens digitados mantêm quantidade e unidade (ex.: 200 g de manteiga) em vez de 1x por item",
   "remindToShop": "Lembre-me de fazer compras",

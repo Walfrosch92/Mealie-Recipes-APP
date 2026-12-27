@@ -343,6 +343,8 @@
   "value": "Waarde",
   "personalization": "Personalisatie",
   "showRecipeImagesSubtitle": "Toont afbeeldingen in de receptenlijst",
+  "singlePageRecipe": "Recept op één pagina",
+  "singlePageRecipeSubtitle": "Toont ingrediënten en bereidingswijze onder elkaar in plaats van in tabbladen",
   "exactQuantities": "Exacte hoeveelheden toevoegen",
   "exactQuantitiesSubtitle": "Ingrediënten en ingetypte artikelen behouden hoeveelheid en eenheid (bijv. 200 g boter) in plaats van 1x per artikel",
   "remindToShop": "Herinner me om te winkelen",

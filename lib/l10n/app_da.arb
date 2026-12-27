@@ -331,6 +331,8 @@
   "value": "Værdi",
   "personalization": "Personalisering",
   "showRecipeImagesSubtitle": "Viser billeder i opskriftslisten",
+  "singlePageRecipe": "Opskrift på én side",
+  "singlePageRecipeSubtitle": "Viser ingredienser og instruktioner under hinanden i stedet for i faner",
   "exactQuantities": "Tilføj præcise mængder",
   "exactQuantitiesSubtitle": "Ingredienser og indtastede varer beholder mængde og enhed (f.eks. 200 g smør) i stedet for 1× pr. vare",
   "remindToShop": "Mind mig om at handle",

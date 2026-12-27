@@ -331,6 +331,8 @@
   "value": "Valore",
   "personalization": "Personalizzazione",
   "showRecipeImagesSubtitle": "Mostra le immagini nell'elenco delle ricette",
+  "singlePageRecipe": "Ricetta in un'unica pagina",
+  "singlePageRecipeSubtitle": "Mostra ingredienti e istruzioni uno sotto l'altro invece che in schede",
   "exactQuantities": "Aggiungi quantità esatte",
   "exactQuantitiesSubtitle": "Ingredienti e articoli digitati mantengono quantità e unità (es. 200 g burro) invece di 1× per articolo",
   "remindToShop": "Ricordami di fare la spesa",

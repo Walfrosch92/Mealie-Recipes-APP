@@ -87,6 +87,10 @@ class AppSettings {
   final String importPreset;
   final bool showRecipeImages;
 
+  /// Rezeptansicht: Zutaten und Zubereitung untereinander auf einer Seite
+  /// statt über die Umschalter Zutaten | Zubereitung (Standard: aus).
+  final bool singlePageRecipe;
+
   /// Tablets im Querformat: Seitenleiste links statt Tab-Leiste unten.
   final bool tabletSidebar;
   final bool enableLogging;
@@ -182,6 +186,7 @@ class AppSettings {
     this.importParseAfter = true,
     this.importPreset = 'thorough',
     this.showRecipeImages = true,
+    this.singlePageRecipe = false,
     this.tabletSidebar = true,
     this.enableLogging = false,
     this.isBiometricLockEnabled = false,
@@ -313,6 +318,7 @@ class AppSettings {
     bool? importParseAfter,
     String? importPreset,
     bool? showRecipeImages,
+    bool? singlePageRecipe,
     bool? tabletSidebar,
     bool? enableLogging,
     bool? isBiometricLockEnabled,
@@ -361,6 +367,7 @@ class AppSettings {
       importParseAfter: importParseAfter ?? this.importParseAfter,
       importPreset: importPreset ?? this.importPreset,
       showRecipeImages: showRecipeImages ?? this.showRecipeImages,
+      singlePageRecipe: singlePageRecipe ?? this.singlePageRecipe,
       tabletSidebar: tabletSidebar ?? this.tabletSidebar,
       enableLogging: enableLogging ?? this.enableLogging,
       isBiometricLockEnabled:

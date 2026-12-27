@@ -1068,6 +1068,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Viser billeder i opskriftslisten';
 
   @override
+  String get singlePageRecipe => 'Opskrift på én side';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Viser ingredienser og instruktioner under hinanden i stedet for i faner';
+
+  @override
   String get exactQuantities => 'Tilføj præcise mængder';
 
   @override

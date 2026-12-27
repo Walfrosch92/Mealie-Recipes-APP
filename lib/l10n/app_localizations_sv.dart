@@ -1069,6 +1069,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Visar bilder i receptlistan';
 
   @override
+  String get singlePageRecipe => 'Recept på en sida';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Visar ingredienser och instruktioner under varandra i stället för i flikar';
+
+  @override
   String get exactQuantities => 'Lägg till exakta mängder';
 
   @override

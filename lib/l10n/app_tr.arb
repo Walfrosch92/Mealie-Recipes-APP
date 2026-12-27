@@ -331,6 +331,8 @@
   "value": "Değer",
   "personalization": "Kişiselleştirme",
   "showRecipeImagesSubtitle": "Tarif listesinde görselleri gösterir",
+  "singlePageRecipe": "Tarif tek sayfada",
+  "singlePageRecipeSubtitle": "Malzemeleri ve yapılışı sekmeler yerine alt alta gösterir",
   "exactQuantities": "Tam miktarları ekle",
   "exactQuantitiesSubtitle": "Malzemeler ve yazılan ürünler, ürün başına 1× yerine miktar ve birimi korur (ör. 200 g tereyağı)",
   "remindToShop": "Alışverişi hatırlat",

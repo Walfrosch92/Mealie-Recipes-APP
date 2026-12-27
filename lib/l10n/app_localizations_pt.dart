@@ -1070,6 +1070,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Mostra imagens na lista de receita';
 
   @override
+  String get singlePageRecipe => 'Receita em uma só página';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Mostra os ingredientes e o modo de preparo em sequência em vez de em abas';
+
+  @override
   String get exactQuantities => 'Adicionar quantidades exatas';
 
   @override

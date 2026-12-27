@@ -350,6 +350,8 @@
   "value": "Wartość",
   "personalization": "Personalizacja",
   "showRecipeImagesSubtitle": "Pokazuje zdjęcia na liście przepisów",
+  "singlePageRecipe": "Przepis na jednej stronie",
+  "singlePageRecipeSubtitle": "Pokazuje składniki i instrukcje jedno pod drugim zamiast w kartach",
   "exactQuantities": "Dodawaj dokładne ilości",
   "exactQuantitiesSubtitle": "Składniki i wpisywane ręcznie artykuły zachowują ilość i jednostkę (np. 200 g masła) zamiast 1x na artykuł",
   "remindToShop": "Przypomnij mi o zakupach",

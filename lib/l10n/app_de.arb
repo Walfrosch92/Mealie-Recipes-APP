@@ -343,6 +343,8 @@
   "value": "Wert",
   "personalization": "Personalisierung",
   "showRecipeImagesSubtitle": "Zeigt Bilder in der Rezeptliste an",
+  "singlePageRecipe": "Rezept auf einer Seite",
+  "singlePageRecipeSubtitle": "Zeigt Zutaten und Zubereitung untereinander statt in Tabs",
   "exactQuantities": "Exakte Mengen übernehmen",
   "exactQuantitiesSubtitle": "Zutaten & eingetippte Artikel behalten Menge und Einheit (z. B. 200 g Butter) statt 1x pro Artikel",
   "remindToShop": "Erinnere mich zum Einkaufen",

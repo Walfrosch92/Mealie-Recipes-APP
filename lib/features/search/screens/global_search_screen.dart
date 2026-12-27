@@ -167,7 +167,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
         'personalization',
         Icons.palette_rounded,
         l.personalization,
-        [l.language, l.showRecipeImages]
+        [l.language, l.showRecipeImages, l.singlePageRecipe]
       ),
       ('security', Icons.lock_rounded, l.securitySettings, [l.biometricLock]),
       (

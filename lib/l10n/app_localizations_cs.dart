@@ -1067,6 +1067,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Zobrazuje obrázky v seznamu receptů';
 
   @override
+  String get singlePageRecipe => 'Recept na jedné stránce';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Zobrazuje ingredience a postup pod sebou místo na kartách';
+
+  @override
   String get exactQuantities => 'Přidávat přesná množství';
 
   @override

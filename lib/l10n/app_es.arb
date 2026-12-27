@@ -343,6 +343,8 @@
   "value": "Valor",
   "personalization": "Personalización",
   "showRecipeImagesSubtitle": "Muestra imágenes en la lista de recetas",
+  "singlePageRecipe": "Receta en una sola página",
+  "singlePageRecipeSubtitle": "Muestra los ingredientes y las instrucciones seguidos en lugar de en pestañas",
   "exactQuantities": "Añadir cantidades exactas",
   "exactQuantitiesSubtitle": "Los ingredientes y artículos escritos conservan cantidad y unidad (p. ej., 200 g de mantequilla) en lugar de 1x por artículo",
   "remindToShop": "Recuérdame ir de compras",

@@ -33,6 +33,7 @@ const Set<String> kDevicePrefsKeys = {
   'importParseAfter',
   'importPreset',
   'showRecipeImages',
+  'singlePageRecipe',
   'enableLogging',
   'isBiometricLockEnabled',
   'enableCriticalAlerts',

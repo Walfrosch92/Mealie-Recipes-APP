@@ -1070,6 +1070,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Tarif listesinde görselleri gösterir';
 
   @override
+  String get singlePageRecipe => 'Tarif tek sayfada';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Malzemeleri ve yapılışı sekmeler yerine alt alta gösterir';
+
+  @override
   String get exactQuantities => 'Tam miktarları ekle';
 
   @override

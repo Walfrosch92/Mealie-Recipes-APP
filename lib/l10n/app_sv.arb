@@ -331,6 +331,8 @@
   "value": "Värde",
   "personalization": "Anpassning",
   "showRecipeImagesSubtitle": "Visar bilder i receptlistan",
+  "singlePageRecipe": "Recept på en sida",
+  "singlePageRecipeSubtitle": "Visar ingredienser och instruktioner under varandra i stället för i flikar",
   "exactQuantities": "Lägg till exakta mängder",
   "exactQuantitiesSubtitle": "Ingredienser och inskrivna varor behåller mängd och enhet (t.ex. 200 g smör) i stället för 1× per vara",
   "remindToShop": "Påminn mig att handla",

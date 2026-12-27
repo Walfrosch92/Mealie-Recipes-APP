@@ -1067,6 +1067,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Shows images in the recipe list';
 
   @override
+  String get singlePageRecipe => 'Recipe on one page';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Shows ingredients and instructions below each other instead of in tabs';
+
+  @override
   String get exactQuantities => 'Add exact quantities';
 
   @override

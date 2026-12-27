@@ -1038,6 +1038,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get showRecipeImagesSubtitle => '在食谱列表中显示图片';
 
   @override
+  String get singlePageRecipe => '单页显示食谱';
+
+  @override
+  String get singlePageRecipeSubtitle => '将食材和做法上下排列显示，而不是分成标签页';
+
+  @override
   String get exactQuantities => '添加精确数量';
 
   @override
@@ -6105,6 +6111,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get showRecipeImagesSubtitle => '在食譜清單中顯示圖片';
+
+  @override
+  String get singlePageRecipe => '單頁顯示食譜';
+
+  @override
+  String get singlePageRecipeSubtitle => '將食材和做法上下排列顯示，而不是分成分頁';
 
   @override
   String get exactQuantities => '新增精確數量';

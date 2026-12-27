@@ -1069,6 +1069,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Näyttää kuvat reseptiluettelossa';
 
   @override
+  String get singlePageRecipe => 'Resepti yhdellä sivulla';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Näyttää ainesosat ja ohjeet allekkain välilehtien sijaan';
+
+  @override
   String get exactQuantities => 'Lisää tarkat määrät';
 
   @override

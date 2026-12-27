@@ -33,6 +33,7 @@ const _kImportVideoAi = 'importVideoAi';
 const _kImportParseAfter = 'importParseAfter';
 const _kImportPreset = 'importPreset';
 const _kShowRecipeImages = 'showRecipeImages';
+const _kSinglePageRecipe = 'singlePageRecipe';
 const _kTabletSidebar = 'tabletSidebar';
 const _kEnableLogging = 'enableLogging';
 const _kBiometricLock = 'isBiometricLockEnabled';
@@ -212,6 +213,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
         _ => 'create',
       },
       showRecipeImages: _prefs.getBool(_kShowRecipeImages) ?? true,
+      singlePageRecipe: _prefs.getBool(_kSinglePageRecipe) ?? false,
       tabletSidebar: _prefs.getBool(_kTabletSidebar) ?? true,
       enableLogging: _prefs.getBool(_kEnableLogging) ?? false,
       isBiometricLockEnabled: _prefs.getBool(_kBiometricLock) ?? false,
@@ -327,6 +329,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       _prefs.setBool(_kImportParseAfter, next.importParseAfter),
       _prefs.setString(_kImportPreset, next.importPreset),
       _prefs.setBool(_kShowRecipeImages, next.showRecipeImages),
+      _prefs.setBool(_kSinglePageRecipe, next.singlePageRecipe),
       _prefs.setBool(_kTabletSidebar, next.tabletSidebar),
       _prefs.setBool(_kEnableLogging, next.enableLogging),
       _prefs.setBool(_kBiometricLock, next.isBiometricLockEnabled),

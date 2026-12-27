@@ -331,6 +331,8 @@
   "value": "值",
   "personalization": "個人化",
   "showRecipeImagesSubtitle": "在食譜清單中顯示圖片",
+  "singlePageRecipe": "單頁顯示食譜",
+  "singlePageRecipeSubtitle": "將食材和做法上下排列顯示，而不是分成分頁",
   "exactQuantities": "新增精確數量",
   "exactQuantitiesSubtitle": "食材和輸入的品項會保留數量和單位（例如 200 g 奶油），而不是每項 1×",
   "remindToShop": "採買提醒",

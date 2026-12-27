@@ -1070,6 +1070,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Képek megjelenítése a receptlistában';
 
   @override
+  String get singlePageRecipe => 'Recept egy oldalon';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'A hozzávalókat és az elkészítést egymás alatt mutatja, nem külön füleken';
+
+  @override
   String get exactQuantities => 'Pontos mennyiségek hozzáadása';
 
   @override

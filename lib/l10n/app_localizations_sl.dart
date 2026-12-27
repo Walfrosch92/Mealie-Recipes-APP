@@ -1071,6 +1071,13 @@ class AppLocalizationsSl extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Prikaže slike na seznamu receptov';
 
   @override
+  String get singlePageRecipe => 'Recept na eni strani';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Prikaže sestavine in navodila eno pod drugim namesto v zavihkih';
+
+  @override
   String get exactQuantities => 'Dodaj natančne količine';
 
   @override

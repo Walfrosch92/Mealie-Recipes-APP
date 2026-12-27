@@ -419,6 +419,8 @@
   "value": "Value",
   "personalization": "Personalization",
   "showRecipeImagesSubtitle": "Shows images in the recipe list",
+  "singlePageRecipe": "Recipe on one page",
+  "singlePageRecipeSubtitle": "Shows ingredients and instructions below each other instead of in tabs",
   "exactQuantities": "Add exact quantities",
   "exactQuantitiesSubtitle": "Ingredients & typed items keep quantity and unit (e.g. 200 g butter) instead of 1x per item",
   "remindToShop": "Remind me to shop",

@@ -331,6 +331,8 @@
   "value": "Érték",
   "personalization": "Személyre szabás",
   "showRecipeImagesSubtitle": "Képek megjelenítése a receptlistában",
+  "singlePageRecipe": "Recept egy oldalon",
+  "singlePageRecipeSubtitle": "A hozzávalókat és az elkészítést egymás alatt mutatja, nem külön füleken",
   "exactQuantities": "Pontos mennyiségek hozzáadása",
   "exactQuantitiesSubtitle": "A hozzávalók és a beírt tételek megtartják a mennyiséget és a mértékegységet (pl. 200 g vaj) darabonkénti 1x helyett",
   "remindToShop": "Emlékeztess bevásárolni",

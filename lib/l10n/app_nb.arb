@@ -331,6 +331,8 @@
   "value": "Verdi",
   "personalization": "Tilpasning",
   "showRecipeImagesSubtitle": "Viser bilder i oppskriftslisten",
+  "singlePageRecipe": "Oppskrift på én side",
+  "singlePageRecipeSubtitle": "Viser ingredienser og instruksjoner under hverandre i stedet for i faner",
   "exactQuantities": "Legg til nøyaktige mengder",
   "exactQuantitiesSubtitle": "Ingredienser og innskrevne varer beholder mengde og enhet (f.eks. 200 g smør) i stedet for 1x per vare",
   "remindToShop": "Minn meg på å handle",

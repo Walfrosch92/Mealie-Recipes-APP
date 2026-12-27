@@ -1070,6 +1070,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показывает изображения в списке рецептов';
 
   @override
+  String get singlePageRecipe => 'Рецепт на одной странице';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Показывает ингредиенты и инструкции друг под другом, а не на вкладках';
+
+  @override
   String get exactQuantities => 'Добавлять точные количества';
 
   @override

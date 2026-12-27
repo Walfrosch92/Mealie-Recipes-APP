@@ -331,6 +331,8 @@
   "value": "값",
   "personalization": "개인 설정",
   "showRecipeImagesSubtitle": "레시피 목록에 이미지를 표시해요",
+  "singlePageRecipe": "레시피를 한 페이지에 표시",
+  "singlePageRecipeSubtitle": "재료와 지침을 탭 대신 위아래로 이어서 표시해요",
   "exactQuantities": "정확한 수량 추가",
   "exactQuantitiesSubtitle": "재료와 입력한 항목이 항목당 1× 대신 수량과 단위를 유지해요 (예: 200 g 버터)",
   "remindToShop": "장보기 알림",

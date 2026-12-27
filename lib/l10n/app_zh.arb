@@ -331,6 +331,8 @@
   "value": "值",
   "personalization": "个性化",
   "showRecipeImagesSubtitle": "在食谱列表中显示图片",
+  "singlePageRecipe": "单页显示食谱",
+  "singlePageRecipeSubtitle": "将食材和做法上下排列显示，而不是分成标签页",
   "exactQuantities": "添加精确数量",
   "exactQuantitiesSubtitle": "食材和输入的物品保留数量和单位（例如 200 g 黄油），而不是每件 1×",
   "remindToShop": "购物提醒",

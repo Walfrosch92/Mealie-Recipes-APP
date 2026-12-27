@@ -2121,6 +2121,18 @@ abstract class AppLocalizations {
   /// **'Shows images in the recipe list'**
   String get showRecipeImagesSubtitle;
 
+  /// No description provided for @singlePageRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe on one page'**
+  String get singlePageRecipe;
+
+  /// No description provided for @singlePageRecipeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows ingredients and instructions below each other instead of in tabs'**
+  String get singlePageRecipeSubtitle;
+
   /// No description provided for @exactQuantities.
   ///
   /// In en, this message translates to:

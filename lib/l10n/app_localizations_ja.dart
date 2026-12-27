@@ -1047,6 +1047,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'レシピ一覧に画像を表示します';
 
   @override
+  String get singlePageRecipe => 'レシピを1ページに表示';
+
+  @override
+  String get singlePageRecipeSubtitle => '材料と説明をタブで分けずに続けて表示します';
+
+  @override
   String get exactQuantities => '正確な分量で追加';
 
   @override

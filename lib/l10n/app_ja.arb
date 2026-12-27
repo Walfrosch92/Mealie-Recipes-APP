@@ -331,6 +331,8 @@
   "value": "値",
   "personalization": "カスタマイズ",
   "showRecipeImagesSubtitle": "レシピ一覧に画像を表示します",
+  "singlePageRecipe": "レシピを1ページに表示",
+  "singlePageRecipeSubtitle": "材料と説明をタブで分けずに続けて表示します",
   "exactQuantities": "正確な分量で追加",
   "exactQuantitiesSubtitle": "材料や入力したアイテムは、1 アイテムにつき 1× ではなく数量と単位を保持します（例：200 g バター）",
   "remindToShop": "買い物をリマインド",

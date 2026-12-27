@@ -331,6 +331,8 @@
   "value": "Hodnota",
   "personalization": "Přizpůsobení",
   "showRecipeImagesSubtitle": "Zobrazuje obrázky v seznamu receptů",
+  "singlePageRecipe": "Recept na jedné stránce",
+  "singlePageRecipeSubtitle": "Zobrazuje ingredience a postup pod sebou místo na kartách",
   "exactQuantities": "Přidávat přesná množství",
   "exactQuantitiesSubtitle": "Ingredience a napsané položky si ponechají množství a jednotku (např. 200 g máslo) místo 1× za položku",
   "remindToShop": "Připomenout nákup",

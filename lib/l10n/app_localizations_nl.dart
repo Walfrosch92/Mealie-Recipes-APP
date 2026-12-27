@@ -1069,6 +1069,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toont afbeeldingen in de receptenlijst';
 
   @override
+  String get singlePageRecipe => 'Recept op één pagina';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Toont ingrediënten en bereidingswijze onder elkaar in plaats van in tabbladen';
+
+  @override
   String get exactQuantities => 'Exacte hoeveelheden toevoegen';
 
   @override

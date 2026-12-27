@@ -331,6 +331,8 @@
   "value": "Vrednost",
   "personalization": "Prilagoditev",
   "showRecipeImagesSubtitle": "Prikaže slike na seznamu receptov",
+  "singlePageRecipe": "Recept na eni strani",
+  "singlePageRecipeSubtitle": "Prikaže sestavine in navodila eno pod drugim namesto v zavihkih",
   "exactQuantities": "Dodaj natančne količine",
   "exactQuantitiesSubtitle": "Sestavine in vneseni artikli ohranijo količino in enoto (npr. 200 g masla) namesto 1x na artikel",
   "remindToShop": "Opomni me na nakupovanje",

@@ -343,6 +343,8 @@
   "value": "Valeur",
   "personalization": "Personnalisation",
   "showRecipeImagesSubtitle": "Affiche les images dans la liste des recettes",
+  "singlePageRecipe": "Recette sur une seule page",
+  "singlePageRecipeSubtitle": "Affiche les ingrédients et les instructions à la suite plutôt que dans des onglets",
   "exactQuantities": "Ajouter les quantités exactes",
   "exactQuantitiesSubtitle": "Les ingrédients et articles saisis gardent quantité et unité (p. ex. 200 g de beurre) au lieu de 1x par article",
   "remindToShop": "Me rappeler de faire les courses",

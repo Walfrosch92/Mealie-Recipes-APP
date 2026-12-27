@@ -1067,6 +1067,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get showRecipeImagesSubtitle => 'Показує зображення в списку рецептів';
 
   @override
+  String get singlePageRecipe => 'Рецепт на одній сторінці';
+
+  @override
+  String get singlePageRecipeSubtitle =>
+      'Показує інгредієнти та інструкції одне під одним, а не на вкладках';
+
+  @override
   String get exactQuantities => 'Додавати точні кількості';
 
   @override

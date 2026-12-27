@@ -1218,6 +1218,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       },
                     ),
                     const SizedBox(height: 16),
+                    // Rezeptansicht: Zutaten + Zubereitung auf einer Seite.
+                    _ModernToggle(
+                      label: l.singlePageRecipe,
+                      subtitle: l.singlePageRecipeSubtitle,
+                      icon: Icons.view_agenda_outlined,
+                      value: ref.watch(settingsProvider.select(
+                              (s) => s.valueOrNull?.singlePageRecipe)) ??
+                          false,
+                      onChanged: (v) {
+                        final s = ref.read(settingsProvider).valueOrNull;
+                        if (s == null) return;
+                        ref
+                            .read(settingsProvider.notifier)
+                            .save(s.copyWith(singlePageRecipe: v));
+                      },
+                    ),
+                    const SizedBox(height: 16),
                     // Erscheinungsbild: System / Hell / Dunkel (wirkt sofort)
                     _ThemeModeRow(
                       current: ref.watch(settingsProvider
