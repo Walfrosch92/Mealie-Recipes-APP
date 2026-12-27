@@ -22,6 +22,8 @@
   "themeSystem": "System",
   "themeLight": "Lys",
   "themeDark": "Mørk",
+  "accentColor": "Aksentfarge",
+  "accentColorName": "{color, select, red{Rød} pink{Rosa} purple{Lilla} blue{Blå} teal{Blågrønn} green{Grønn} graphite{Grafitt} other{Oransje}}",
   "recipes": "Oppskrifter",
   "shoppingList": "🛒 Handleliste",
   "mealplan": "Måltidsplan",

@@ -22,6 +22,8 @@
   "themeSystem": "Система",
   "themeLight": "Светлая",
   "themeDark": "Темная",
+  "accentColor": "Цвет акцента",
+  "accentColorName": "{color, select, red{Красный} pink{Розовый} purple{Фиолетовый} blue{Синий} teal{Бирюзовый} green{Зелёный} graphite{Графитовый} other{Оранжевый}}",
   "recipes": "Рецепты",
   "shoppingList": "🛒 Список покупок",
   "mealplan": "План питания",

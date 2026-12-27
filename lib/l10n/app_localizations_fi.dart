@@ -81,6 +81,27 @@ class AppLocalizationsFi extends AppLocalizations {
   String get themeDark => 'Tumma';
 
   @override
+  String get accentColor => 'Korostusväri';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Punainen',
+        'pink': 'Pinkki',
+        'purple': 'Violetti',
+        'blue': 'Sininen',
+        'teal': 'Sinivihreä',
+        'green': 'Vihreä',
+        'graphite': 'Grafiitti',
+        'other': 'Oranssi',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Reseptit';
 
   @override

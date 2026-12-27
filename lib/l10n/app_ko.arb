@@ -22,6 +22,8 @@
   "themeSystem": "시스템",
   "themeLight": "라이트",
   "themeDark": "다크",
+  "accentColor": "강조 색상",
+  "accentColorName": "{color, select, red{빨간색} pink{분홍색} purple{보라색} blue{파란색} teal{청록색} green{초록색} graphite{흑연색} other{주황색}}",
   "recipes": "레시피",
   "shoppingList": "🛒 장보기 목록",
   "mealplan": "식단",

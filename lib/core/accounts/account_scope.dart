@@ -37,6 +37,7 @@ const Set<String> kDevicePrefsKeys = {
   'isBiometricLockEnabled',
   'enableCriticalAlerts',
   'themeMode',
+  'accentColor',
   'offlineRecipeImages',
   'hideMealDiceAutoHint',
   // Reine Anzeige-Zustände.

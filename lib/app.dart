@@ -84,6 +84,7 @@ import 'shared/widgets/offline_banner.dart';
 import 'core/services/connection_monitor.dart';
 import 'features/recipes/services/recipe_notes_sync.dart';
 import 'features/timeline/services/offline_cooked_queue.dart';
+import 'shared/theme/app_accent.dart';
 
 // ---------------------------------------------------------------------------
 // Router
@@ -894,6 +895,12 @@ class _MealieAppState extends ConsumerState<MealieApp>
     final themeModeName = settingsAsync.valueOrNull?.themeMode ??
         ref.watch(initialThemeModeProvider);
     NativeAppearance.apply(themeModeName);
+
+    // Akzentfarbe geändert → alles neu bauen (Standard/Start: app_root).
+    ref.listen(settingsProvider.select((s) => s.valueOrNull?.accentColor),
+        (_, id) {
+      if (id != null) AppAccent.apply(id, context);
+    });
 
     return MaterialApp.router(
       title: 'Mealie Recipes',

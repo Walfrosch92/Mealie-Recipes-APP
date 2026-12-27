@@ -22,6 +22,8 @@
   "themeSystem": "系统",
   "themeLight": "浅色",
   "themeDark": "深色",
+  "accentColor": "强调色",
+  "accentColorName": "{color, select, red{红色} pink{粉色} purple{紫色} blue{蓝色} teal{青色} green{绿色} graphite{石墨色} other{橙色}}",
   "recipes": "食谱",
   "shoppingList": "🛒 购物清单",
   "mealplan": "饮食计划",

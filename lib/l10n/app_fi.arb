@@ -22,6 +22,8 @@
   "themeSystem": "Järjestelmä",
   "themeLight": "Vaalea",
   "themeDark": "Tumma",
+  "accentColor": "Korostusväri",
+  "accentColorName": "{color, select, red{Punainen} pink{Pinkki} purple{Violetti} blue{Sininen} teal{Sinivihreä} green{Vihreä} graphite{Grafiitti} other{Oranssi}}",
   "recipes": "Reseptit",
   "shoppingList": "🛒 Ostoslista",
   "mealplan": "Ateriasuunnitelma",

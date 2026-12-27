@@ -82,6 +82,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeDark => 'Koyu';
 
   @override
+  String get accentColor => 'Vurgu rengi';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Kırmızı',
+        'pink': 'Pembe',
+        'purple': 'Mor',
+        'blue': 'Mavi',
+        'teal': 'Camgöbeği',
+        'green': 'Yeşil',
+        'graphite': 'Grafit',
+        'other': 'Turuncu',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Tarifler';
 
   @override

@@ -27,6 +27,8 @@
   "themeSystem": "Systeem",
   "themeLight": "Licht",
   "themeDark": "Donker",
+  "accentColor": "Accentkleur",
+  "accentColorName": "{color, select, red{Rood} pink{Roze} purple{Paars} blue{Blauw} teal{Blauwgroen} green{Groen} graphite{Grafiet} other{Oranje}}",
   "recipes": "Recepten",
   "shoppingList": "🛒 Boodschappenlijst",
   "mealplan": "Maaltijdplan",

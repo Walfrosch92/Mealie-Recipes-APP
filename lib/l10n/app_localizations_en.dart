@@ -81,6 +81,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeDark => 'Dark';
 
   @override
+  String get accentColor => 'Accent color';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Red',
+        'pink': 'Pink',
+        'purple': 'Purple',
+        'blue': 'Blue',
+        'teal': 'Teal',
+        'green': 'Green',
+        'graphite': 'Graphite',
+        'other': 'Orange',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Recipes';
 
   @override

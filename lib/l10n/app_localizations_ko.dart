@@ -81,6 +81,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get themeDark => '다크';
 
   @override
+  String get accentColor => '강조 색상';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': '빨간색',
+        'pink': '분홍색',
+        'purple': '보라색',
+        'blue': '파란색',
+        'teal': '청록색',
+        'green': '초록색',
+        'graphite': '흑연색',
+        'other': '주황색',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => '레시피';
 
   @override

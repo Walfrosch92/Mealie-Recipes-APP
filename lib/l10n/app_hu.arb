@@ -22,6 +22,8 @@
   "themeSystem": "Rendszer",
   "themeLight": "Világos",
   "themeDark": "Sötét",
+  "accentColor": "Kiemelőszín",
+  "accentColorName": "{color, select, red{Piros} pink{Rózsaszín} purple{Lila} blue{Kék} teal{Kékeszöld} green{Zöld} graphite{Grafit} other{Narancssárga}}",
   "recipes": "Receptek",
   "shoppingList": "🛒 Bevásárlólista",
   "mealplan": "Étkezési terv",

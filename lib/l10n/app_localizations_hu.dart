@@ -81,6 +81,27 @@ class AppLocalizationsHu extends AppLocalizations {
   String get themeDark => 'Sötét';
 
   @override
+  String get accentColor => 'Kiemelőszín';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Piros',
+        'pink': 'Rózsaszín',
+        'purple': 'Lila',
+        'blue': 'Kék',
+        'teal': 'Kékeszöld',
+        'green': 'Zöld',
+        'graphite': 'Grafit',
+        'other': 'Narancssárga',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Receptek';
 
   @override

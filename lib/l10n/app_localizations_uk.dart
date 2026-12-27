@@ -82,6 +82,27 @@ class AppLocalizationsUk extends AppLocalizations {
   String get themeDark => 'Темна';
 
   @override
+  String get accentColor => 'Колір акценту';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Червоний',
+        'pink': 'Рожевий',
+        'purple': 'Фіолетовий',
+        'blue': 'Синій',
+        'teal': 'Бірюзовий',
+        'green': 'Зелений',
+        'graphite': 'Графітовий',
+        'other': 'Помаранчевий',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Рецепти';
 
   @override

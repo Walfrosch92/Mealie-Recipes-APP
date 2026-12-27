@@ -33,6 +33,7 @@ import '../../shopping_list/providers/shopping_lists_provider.dart';
 import '../services/shopping_reminder_location_service.dart';
 import '../../timer/services/notification_service.dart';
 import '../../whats_new/whats_new.dart';
+import '../../../shared/theme/app_accent.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -1230,6 +1231,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ref
                             .read(settingsProvider.notifier)
                             .save(cur.copyWith(themeMode: m));
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    // Akzentfarbe (wirkt sofort)
+                    _AccentRow(
+                      current: ref.watch(settingsProvider
+                              .select((s) => s.valueOrNull?.accentColor)) ??
+                          'orange',
+                      onSelect: (id) {
+                        HapticFeedback.selectionClick();
+                        final cur = ref.read(settingsProvider).valueOrNull ??
+                            const AppSettings();
+                        ref
+                            .read(settingsProvider.notifier)
+                            .save(cur.copyWith(accentColor: id));
                       },
                     ),
                   ],
@@ -2680,6 +2696,63 @@ class _ThemeModeRow extends StatelessWidget {
               );
             }).toList(),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Akzentfarbe: ein Farbkreis je Vorgabe, der aktive mit Haken.
+class _AccentRow extends StatelessWidget {
+  final String current;
+  final ValueChanged<String> onSelect;
+  const _AccentRow({required this.current, required this.onSelect});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.color_lens_outlined, size: 18, color: context.appFgSub),
+            const SizedBox(width: 8),
+            Flexible(
+                child: Text(l.accentColor,
+                    style: TextStyle(
+                        color: context.appFg,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600))),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          children: [
+            for (final a in AppAccent.values)
+              Semantics(
+                button: true,
+                selected: a.id == current,
+                label: l.accentColorName(a.id),
+                child: TapArea(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: a.id == current ? null : () => onSelect(a.id),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle, gradient: a.gradient),
+                      child: a.id == current
+                          ? const Icon(Icons.check_rounded,
+                              size: 20, color: Colors.white)
+                          : null,
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
       ],
     );

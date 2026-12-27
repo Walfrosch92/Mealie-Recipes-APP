@@ -22,6 +22,8 @@
   "themeSystem": "系統",
   "themeLight": "淺色",
   "themeDark": "深色",
+  "accentColor": "強調色",
+  "accentColorName": "{color, select, red{紅色} pink{粉紅色} purple{紫色} blue{藍色} teal{藍綠色} green{綠色} graphite{石墨色} other{橙色}}",
   "recipes": "食譜",
   "shoppingList": "🛒 購物清單",
   "mealplan": "用餐計畫",

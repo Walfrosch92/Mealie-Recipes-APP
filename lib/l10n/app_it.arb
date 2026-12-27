@@ -22,6 +22,8 @@
   "themeSystem": "Sistema",
   "themeLight": "Chiaro",
   "themeDark": "Scuro",
+  "accentColor": "Colore principale",
+  "accentColorName": "{color, select, red{Rosso} pink{Rosa} purple{Viola} blue{Blu} teal{Ottanio} green{Verde} graphite{Grafite} other{Arancione}}",
   "recipes": "Ricette",
   "shoppingList": "🛒 Lista della spesa",
   "mealplan": "Piano alimentare",

@@ -51,6 +51,7 @@ const _kHomePinnedTiles = 'homePinnedTiles';
 const _kHomeTiles = 'homeTiles';
 const _kMoreTilesOrder = 'moreTilesOrder';
 const _kThemeMode = 'themeMode';
+const _kAccentColor = 'accentColor';
 const _kAddExactQuantities = 'addExactQuantities';
 const _kGuestMode = 'isGuestMode';
 const _kGeneratedApiTokenId = 'generatedApiTokenId';
@@ -231,6 +232,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       homeTiles: _prefs.getStringList(_kHomeTiles),
       moreTilesOrder: _prefs.getStringList(_kMoreTilesOrder) ?? [],
       themeMode: _prefs.getString(_kThemeMode) ?? 'system',
+      accentColor: _prefs.getString(_kAccentColor) ?? 'orange',
       addExactQuantities: _prefs.getBool(_kAddExactQuantities) ?? false,
       generatedApiTokenId: _prefs.getString(_kGeneratedApiTokenId) ?? '',
       // Gastmodus ist BEWUSST flüchtig — er übersteht keinen App-Neustart.
@@ -347,6 +349,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
         _prefs.setStringList(_kHomeTiles, next.homeTiles!),
       _prefs.setStringList(_kMoreTilesOrder, next.moreTilesOrder),
       _prefs.setString(_kThemeMode, next.themeMode),
+      _prefs.setString(_kAccentColor, next.accentColor),
       _prefs.setBool(_kAddExactQuantities, next.addExactQuantities),
       _prefs.setString(_kGeneratedApiTokenId, next.generatedApiTokenId),
       // Gastmodus NICHT als true persistieren — er ist flüchtig (siehe

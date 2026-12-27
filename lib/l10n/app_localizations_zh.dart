@@ -81,6 +81,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeDark => '深色';
 
   @override
+  String get accentColor => '强调色';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': '红色',
+        'pink': '粉色',
+        'purple': '紫色',
+        'blue': '蓝色',
+        'teal': '青色',
+        'green': '绿色',
+        'graphite': '石墨色',
+        'other': '橙色',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => '食谱';
 
   @override
@@ -5147,6 +5168,27 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get themeDark => '深色';
+
+  @override
+  String get accentColor => '強調色';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': '紅色',
+        'pink': '粉紅色',
+        'purple': '紫色',
+        'blue': '藍色',
+        'teal': '藍綠色',
+        'green': '綠色',
+        'graphite': '石墨色',
+        'other': '橙色',
+      },
+    );
+    return '$_temp0';
+  }
 
   @override
   String get recipes => '食譜';

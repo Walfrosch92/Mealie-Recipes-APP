@@ -27,6 +27,8 @@
   "themeSystem": "System",
   "themeLight": "Hell",
   "themeDark": "Dunkel",
+  "accentColor": "Akzentfarbe",
+  "accentColorName": "{color, select, red{Rot} pink{Rosa} purple{Lila} blue{Blau} teal{Petrol} green{Grün} graphite{Graphit} other{Orange}}",
   "recipes": "Rezepte",
   "shoppingList": "🛒 Einkaufsliste",
   "mealplan": "Essensplan",

@@ -22,6 +22,8 @@
   "themeSystem": "Sistem",
   "themeLight": "Aydınlık",
   "themeDark": "Koyu",
+  "accentColor": "Vurgu rengi",
+  "accentColorName": "{color, select, red{Kırmızı} pink{Pembe} purple{Mor} blue{Mavi} teal{Camgöbeği} green{Yeşil} graphite{Grafit} other{Turuncu}}",
   "recipes": "Tarifler",
   "shoppingList": "🛒 Alışveriş Listesi",
   "mealplan": "Öğün planı",

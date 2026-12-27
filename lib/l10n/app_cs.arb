@@ -22,6 +22,8 @@
   "themeSystem": "Systém",
   "themeLight": "Světlý",
   "themeDark": "Tmavý",
+  "accentColor": "Barva zvýraznění",
+  "accentColorName": "{color, select, red{Červená} pink{Růžová} purple{Fialová} blue{Modrá} teal{Modrozelená} green{Zelená} graphite{Grafitová} other{Oranžová}}",
   "recipes": "Recepty",
   "shoppingList": "🛒 Nákupní seznam",
   "mealplan": "Jídelníček",

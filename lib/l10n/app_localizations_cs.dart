@@ -81,6 +81,27 @@ class AppLocalizationsCs extends AppLocalizations {
   String get themeDark => 'Tmavý';
 
   @override
+  String get accentColor => 'Barva zvýraznění';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Červená',
+        'pink': 'Růžová',
+        'purple': 'Fialová',
+        'blue': 'Modrá',
+        'teal': 'Modrozelená',
+        'green': 'Zelená',
+        'graphite': 'Grafitová',
+        'other': 'Oranžová',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Recepty';
 
   @override

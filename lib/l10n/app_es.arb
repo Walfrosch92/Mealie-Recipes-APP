@@ -27,6 +27,8 @@
   "themeSystem": "Sistema",
   "themeLight": "Claro",
   "themeDark": "Oscuro",
+  "accentColor": "Color de acento",
+  "accentColorName": "{color, select, red{Rojo} pink{Rosa} purple{Morado} blue{Azul} teal{Turquesa} green{Verde} graphite{Grafito} other{Naranja}}",
   "recipes": "Recetas",
   "shoppingList": "🛒 Lista de compras",
   "mealplan": "Plan de comidas",

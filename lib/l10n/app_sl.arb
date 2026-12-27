@@ -22,6 +22,8 @@
   "themeSystem": "Sistemsko",
   "themeLight": "Svetlo",
   "themeDark": "Temno",
+  "accentColor": "Barva poudarkov",
+  "accentColorName": "{color, select, red{Rdeča} pink{Rožnata} purple{Vijolična} blue{Modra} teal{Modrozelena} green{Zelena} graphite{Grafitna} other{Oranžna}}",
   "recipes": "Recepti",
   "shoppingList": "🛒 Nakupovalni seznam",
   "mealplan": "Jedilnik",

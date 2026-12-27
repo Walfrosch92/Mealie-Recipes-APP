@@ -16,6 +16,7 @@ import 'features/recipes/providers/recipes_provider.dart'
     show initialRecipeSortProvider, kRecipeSortKey, recipeSortFromName;
 import 'features/timer/providers/timer_provider.dart';
 import 'shared/theme/app_colors.dart';
+import 'shared/theme/app_accent.dart';
 
 /// Alles, was zum AKTIVEN Konto gehört und vor dem ersten Frame bereitstehen
 /// muss, plus der ProviderScope darum. Läuft beim Start und nach jedem
@@ -70,6 +71,9 @@ Future<Widget> buildAppScope(
     match ??= cookingSessions.first;
     startLocation = '/cooking/${match.slug}';
   }
+
+  // Gleicher Key wie settings_provider._kAccentColor.
+  AppAccent.init(prefs.getString('accentColor'));
 
   return ProviderScope(
     overrides: [

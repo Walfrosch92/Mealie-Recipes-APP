@@ -267,6 +267,18 @@ abstract class AppLocalizations {
   /// **'Dark'**
   String get themeDark;
 
+  /// No description provided for @accentColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get accentColor;
+
+  /// No description provided for @accentColorName.
+  ///
+  /// In en, this message translates to:
+  /// **'{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} graphite{Graphite} other{Orange}}'**
+  String accentColorName(String color);
+
   /// No description provided for @recipes.
   ///
   /// In en, this message translates to:

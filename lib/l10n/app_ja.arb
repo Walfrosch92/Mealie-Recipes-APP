@@ -22,6 +22,8 @@
   "themeSystem": "システム",
   "themeLight": "ライト",
   "themeDark": "ダーク",
+  "accentColor": "アクセントカラー",
+  "accentColorName": "{color, select, red{赤} pink{ピンク} purple{紫} blue{青} teal{青緑} green{緑} graphite{グラファイト} other{オレンジ}}",
   "recipes": "レシピ",
   "shoppingList": "🛒 買い物リスト",
   "mealplan": "献立",
