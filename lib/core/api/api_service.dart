@@ -60,7 +60,11 @@ final apiServiceProvider = Provider<ApiService>((ref) {
   }));
   final settings =
       ref.read(settingsProvider).valueOrNull ?? const AppSettings();
-  return ApiService(settings);
+  // Vorlieben (Import-Optionen, Sprache) lösen keinen Neuaufbau aus — der
+  // Dienst liest sie deshalb bei jeder Anfrage frisch (Issue #65: Übersetzen
+  // ausgeschaltet, Foto-Import übersetzte trotzdem bis zum Neustart).
+  return ApiService(settings,
+      live: () => ref.read(settingsProvider).valueOrNull);
 });
 
 /// Hält den in `main()` vor `runApp` aus dem SharedPreferences-Cache
@@ -143,7 +147,21 @@ class ApiService {
       type: DioExceptionType.cancel,
       error: 'account switched');
 
-  ApiService(this.settings) {
+  /// Liefert die AKTUELLEN Einstellungen (nur vom apiServiceProvider
+  /// gesetzt). [settings] ist ein Schnappschuss der Server-Konfiguration.
+  final AppSettings? Function()? _live;
+
+  /// Vorlieben, die sich ohne Neuaufbau des Dienstes ändern können (Import-
+  /// Optionen, App-Sprache) — immer frisch lesen, nie aus [settings].
+  AppSettings get _prefs {
+    try {
+      return _live?.call() ?? settings;
+    } catch (_) {
+      return settings; // Provider schon entsorgt (alte Instanz)
+    }
+  }
+
+  ApiService(this.settings, {AppSettings? Function()? live}) : _live = live {
     _dio = Dio(BaseOptions(
       baseUrl: settings.serverUrl.isEmpty ? '' : settings.serverUrl,
       connectTimeout: const Duration(seconds: 15),
@@ -170,7 +188,7 @@ class ApiService {
           // die Webapp (api-client.ts) bei JEDER Anfrage. Mealie nimmt nur
           // exakte Codes wie „de-DE", sonst Englisch (lang/providers.py).
           options.headers.putIfAbsent('Accept-Language',
-              () => mealieLocaleFor(settings.selectedLanguage));
+              () => mealieLocaleFor(_prefs.selectedLanguage));
         }
         options.headers['Content-Type'] = 'application/json';
         LogManager.shared.log('🌐 ${options.method} ${options.uri}');
@@ -799,7 +817,7 @@ class ApiService {
     // Zielsprache des KI-Imports: die bewusst gewählte Importsprache, sonst
     // die App-Sprache (siehe AppSettings.effectiveImportLanguage).
     // Aus (Zahnrad im Import, #45) → kein Feld, Mealie übersetzt nicht.
-    final translate = settings.importTranslateLanguage;
+    final translate = _prefs.importTranslateLanguage;
     final queryParams = {
       if (translate != null) 'translateLanguage': translate,
     };
@@ -837,7 +855,7 @@ class ApiService {
           ],
       });
       final String slug;
-      if (settings.useImportStreamPhotos) {
+      if (_prefs.useImportStreamPhotos) {
         final resp = await _postAiStream(aiForm);
         final body = resp.data;
         if (body == null) throw const AiImportException(null);
@@ -993,7 +1011,7 @@ class ApiService {
     String url, {
     void Function(String message)? onProgress,
   }) async {
-    final translate = settings.importTranslateLanguage;
+    final translate = _prefs.importTranslateLanguage;
     final formData = FormData.fromMap({
       'url': url,
       // Ohne Feld spart Mealie den Übersetzungs-KI-Aufruf (Zahnrad, #45).
@@ -1034,7 +1052,7 @@ class ApiService {
           responseType: ResponseType.stream,
           headers: {
             'Accept': 'text/event-stream',
-            'Accept-Language': mealieLocaleFor(settings.selectedLanguage),
+            'Accept-Language': mealieLocaleFor(_prefs.selectedLanguage),
           },
           receiveTimeout: const Duration(minutes: 15),
         ),
@@ -1046,19 +1064,19 @@ class ApiService {
   /// „Kategorien & Tags": nur „neue anlegen" übernimmt sie — die Übernahme
   /// legt fehlende an, „nur vorhandene" lässt sich hier nicht abbilden.
   Map<String, bool> get _scrapeOrganizerFlags {
-    final on = settings.useImportOrganizers == 'create';
+    final on = _prefs.useImportOrganizers == 'create';
     return {'includeTags': on, 'includeCategories': on};
   }
 
   String get _createNewOrganizers =>
-      settings.useImportOrganizers == 'create' ? 'true' : 'false';
+      _prefs.useImportOrganizers == 'create' ? 'true' : 'false';
 
   /// Import-Option „Keine Kategorien & Tags" (#45): Mealies KI-Import
   /// (/create/ai) ordnet IMMER zu — die API hat keinen Schalter dafür. Mit
   /// `createNewOrganizers=false` sind es nur vorhandene; die entfernen wir
   /// hier wieder. Scheitert das, bleibt das Rezept trotzdem angelegt.
   Future<void> _dropAiOrganizersIfUnwanted(String slug) async {
-    if (settings.useImportOrganizers != 'none' || slug.isEmpty) return;
+    if (_prefs.useImportOrganizers != 'none' || slug.isEmpty) return;
     try {
       await _dio.patch(_path('/api/recipes/$slug'), data: {
         'tags': <Object>[],

@@ -45,7 +45,8 @@
         "Recipe Match: the tray can now be pulled up or down by grabbing anywhere on it – the handle, the title, the hint or the buttons – instead of only the recipe list.",
         "With a separate home Wi-Fi address set up, recipe share links, QR codes, invite and password reset links and the meal plan calendar feed now always use your regular server address instead of the local one, so they also work outside your home network.",
         "Android: home screen widgets no longer stay stuck on the white \"Mealie\" placeholder and show their content again.",
-        "The AI ingredient parser is offered again on Mealie 3.19 or newer when your group has an AI provider set up – also for regular members. If it is available, it is now preselected, so ingredients parsed right after an AI import go to the AI instead of the Brute parser."
+        "The AI ingredient parser is offered again on Mealie 3.19 or newer when your group has an AI provider set up – also for regular members. If it is available, it is now preselected, so ingredients parsed right after an AI import go to the AI instead of the Brute parser.",
+        "AI import: turning off translation (and the other import options in the gear menu) now takes effect immediately. Before, photo and link imports kept translating into the app language until the app was restarted."
       ]
     }
   ]
