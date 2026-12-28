@@ -27,7 +27,7 @@ class IngredientSectionHeader extends StatelessWidget {
           horizontalPadding, isFirst ? 8 : 20, horizontalPadding, 6),
       child: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           color: AppTokens.accentDeep,
           fontSize: 15,
           fontWeight: FontWeight.w700,

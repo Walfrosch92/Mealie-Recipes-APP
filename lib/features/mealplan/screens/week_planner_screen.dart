@@ -600,9 +600,9 @@ class _WeekPlannerScreenState extends ConsumerState<WeekPlannerScreen> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppTokens.rSm),
             boxShadow: on
-                ? const [
+                ? [
                     BoxShadow(
-                        color: Color(0x40FF7800),
+                        color: AppTokens.accentGlow.withAlpha(0x40),
                         blurRadius: 8,
                         offset: Offset(0, 3)),
                   ]

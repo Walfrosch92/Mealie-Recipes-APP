@@ -48,7 +48,7 @@ class IngredientSubstitutionsButton extends StatelessWidget {
               multiplier: multiplier,
               lineText: lineText);
         },
-        child: const Padding(
+        child: Padding(
           padding: EdgeInsets.only(left: 8, top: 1),
           child: Icon(Icons.swap_horiz_rounded,
               size: 22, color: AppTokens.accentDeep),
@@ -108,7 +108,7 @@ class _SubstitutionsSheet extends ConsumerWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 2, right: 10),
               child: Icon(Icons.swap_horiz_rounded,
                   size: 18, color: AppTokens.accentDeep),

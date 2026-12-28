@@ -771,7 +771,7 @@ class _CardFront extends StatelessWidget {
                       borderRadius: BorderRadius.circular(AppTokens.rXs),
                     ),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      const Icon(Icons.star_rounded,
+                      Icon(Icons.star_rounded,
                           size: 15, color: AppTokens.accentLight),
                       const SizedBox(width: 4),
                       Text(rating.toStringAsFixed(1),
@@ -1132,7 +1132,7 @@ class _CardSteps extends StatelessWidget {
                           width: 24,
                           height: 24,
                           alignment: Alignment.center,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: AppTokens.accentGradient,
                           ),
@@ -1194,7 +1194,7 @@ class _IngredientRow extends StatelessWidget {
           SizedBox(
             width: 78,
             child: Text(parts.amount,
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppTokens.accentDeep,
                     fontSize: 14,
                     fontWeight: FontWeight.w600)),

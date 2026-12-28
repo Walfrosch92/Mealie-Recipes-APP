@@ -6,6 +6,7 @@ import 'features/users/screens/api_tokens_screen.dart';
 import 'dart:async';
 
 import 'core/desktop/desktop_sidebar.dart';
+import 'shared/theme/app_colors.dart';
 import 'shared/widgets/app_back_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
@@ -83,6 +84,7 @@ import 'shared/widgets/offline_banner.dart';
 import 'core/services/connection_monitor.dart';
 import 'features/recipes/services/recipe_notes_sync.dart';
 import 'features/timeline/services/offline_cooked_queue.dart';
+import 'shared/theme/app_accent.dart';
 
 // ---------------------------------------------------------------------------
 // Router
@@ -894,6 +896,12 @@ class _MealieAppState extends ConsumerState<MealieApp>
         ref.watch(initialThemeModeProvider);
     NativeAppearance.apply(themeModeName);
 
+    // Akzentfarbe geändert → alles neu bauen (Standard/Start: app_root).
+    ref.listen(settingsProvider.select((s) => s.valueOrNull?.accentColor),
+        (_, id) {
+      if (id != null) AppAccent.apply(id, context);
+    });
+
     return MaterialApp.router(
       title: 'Mealie Recipes',
       debugShowCheckedModeBanner: false,
@@ -1054,8 +1062,8 @@ class _MealieAppState extends ConsumerState<MealieApp>
       textTheme: textTheme,
       scaffoldBackgroundColor: bg,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFFFF8A00),
-        primary: const Color(0xFFFF8A00),
+        seedColor: AppTokens.accent,
+        primary: AppTokens.accent,
         brightness: brightness,
         surface: card,
       ),

@@ -1533,7 +1533,7 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
                   ),
                   child: Row(children: [
-                    const Icon(Icons.cloud_off_rounded,
+                    Icon(Icons.cloud_off_rounded,
                         size: 18, color: AppTokens.accentDeep),
                     const SizedBox(width: 8),
                     Expanded(

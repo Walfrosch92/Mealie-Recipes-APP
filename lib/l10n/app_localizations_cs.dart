@@ -81,6 +81,27 @@ class AppLocalizationsCs extends AppLocalizations {
   String get themeDark => 'Tmavý';
 
   @override
+  String get accentColor => 'Barva zvýraznění';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Červená',
+        'pink': 'Růžová',
+        'purple': 'Fialová',
+        'blue': 'Modrá',
+        'teal': 'Modrozelená',
+        'green': 'Zelená',
+        'graphite': 'Grafitová',
+        'other': 'Oranžová',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Recepty';
 
   @override
@@ -939,6 +960,21 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'Importovat recept z URL';
+
+  @override
+  String get shareLinkImportHint =>
+      'Odkaz pro sdílení Mealie: recept se zkopíruje do vaší skupiny. Suroviny přijdou jako text a lze je poté analyzovat.';
+
+  @override
+  String get shareLinkImportButton => 'Uložit do mých receptů';
+
+  @override
+  String get shareLinkImportInvalid =>
+      'Tento odkaz pro sdílení je neplatný nebo vypršel.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Tento recept už je ve vaší skupině – otevírá se.';
 
   @override
   String get uploadingImage => 'Nahrávání...';

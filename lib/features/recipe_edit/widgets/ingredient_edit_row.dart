@@ -203,7 +203,7 @@ class IngredientEditRow extends StatelessWidget {
                 controller: item.title,
                 textCapitalization: TextCapitalization.sentences,
                 onChanged: (_) => onChanged(),
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppTokens.accentDeep, fontWeight: FontWeight.w700),
                 decoration: outlinedEditDecoration(
                   l.sectionTitleLabel,
@@ -237,7 +237,7 @@ class _LinkedRecipeField extends StatelessWidget {
       child: InputDecorator(
         decoration: outlinedEditDecoration(
           l.linkedRecipeLabel,
-          prefixIcon: const Icon(Icons.menu_book_rounded,
+          prefixIcon: Icon(Icons.menu_book_rounded,
               size: 18, color: AppTokens.accentDeep),
         ),
         child: Text(name,
@@ -277,7 +277,7 @@ class _SubstitutionsBlock extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(children: [
-            const Icon(Icons.swap_horiz_rounded,
+            Icon(Icons.swap_horiz_rounded,
                 size: 16, color: AppTokens.accentDeep),
             const SizedBox(width: 6),
             Flexible(

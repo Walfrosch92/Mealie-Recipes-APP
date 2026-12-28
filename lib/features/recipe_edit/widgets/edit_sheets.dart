@@ -88,7 +88,7 @@ class _RecipePickerSheetState extends ConsumerState<_RecipePickerSheet> {
               itemBuilder: (_, i) {
                 final r = list[i];
                 return ListTile(
-                  leading: const Icon(Icons.menu_book_rounded,
+                  leading: Icon(Icons.menu_book_rounded,
                       color: AppTokens.accentDeep),
                   title: Text(r.name, style: TextStyle(color: context.appFg)),
                   onTap: () => Navigator.pop(
@@ -171,7 +171,7 @@ class _OwnerPickerSheet extends ConsumerWidget {
                                   color: context.appFgSub, fontSize: 12))
                           : null,
                       trailing: u['id'] == selectedId
-                          ? const Icon(Icons.check_rounded,
+                          ? Icon(Icons.check_rounded,
                               color: AppTokens.accentDeep)
                           : null,
                       onTap: () => Navigator.pop(context, u['id']?.toString()),
@@ -294,6 +294,8 @@ class _ParseSheetState extends ConsumerState<_ParseSheet> {
       Localizations.localeOf(context).languageCode == 'en'
           ? IngredientParser.nlp
           : IngredientParser.brute;
+  /// Nutzer hat selbst einen Parser angetippt → keine Auto-Vorauswahl mehr.
+  bool _userPicked = false;
   List<ParsedIngredientLine>? _results;
   bool _busy = false;
   String? _error;
@@ -430,13 +432,22 @@ class _ParseSheetState extends ConsumerState<_ParseSheet> {
     final l = AppLocalizations.of(context)!;
     final info = ref.watch(serverInfoProvider).valueOrNull;
     final openai =
-        info != null && info.isNotEmpty && info.first['enableOpenai'] == true;
+        aiParserAvailable(info != null && info.isNotEmpty ? info.first : null);
     final parsers = [
       IngredientParser.nlp,
       IngredientParser.brute,
       if (openai) IngredientParser.openai,
       IngredientParser.app,
     ];
+    // KI-Parser vorauswählen, sobald verfügbar (Server-Info kann erst nach
+    // dem Öffnen eintreffen) — außer der Nutzer hat schon selbst gewählt.
+    if (openai && !_userPicked && !_busy && _results == null) {
+      _parser = IngredientParser.openai;
+    } else if (!openai && _parser == IngredientParser.openai && !_busy) {
+      _parser = Localizations.localeOf(context).languageCode == 'en'
+          ? IngredientParser.nlp
+          : IngredientParser.brute;
+    }
     String label(IngredientParser p) => switch (p) {
           IngredientParser.nlp => l.parserNlp,
           IngredientParser.brute => l.parserBrute,
@@ -472,6 +483,7 @@ class _ParseSheetState extends ConsumerState<_ParseSheet> {
                         ? null
                         : () => setState(() {
                               _parser = p;
+                              _userPicked = true;
                               _results = null;
                             }),
                   ),
@@ -565,7 +577,7 @@ class _ParsedTile extends StatelessWidget {
           if (isNew)
             TextSpan(
                 text: '  ${l.parsedNewBadge}',
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppTokens.accentDeep,
                     fontSize: 11,
                     fontWeight: FontWeight.w700)),

@@ -81,6 +81,27 @@ class AppLocalizationsNl extends AppLocalizations {
   String get themeDark => 'Donker';
 
   @override
+  String get accentColor => 'Accentkleur';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Rood',
+        'pink': 'Roze',
+        'purple': 'Paars',
+        'blue': 'Blauw',
+        'teal': 'Blauwgroen',
+        'green': 'Groen',
+        'graphite': 'Grafiet',
+        'other': 'Oranje',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Recepten';
 
   @override
@@ -939,6 +960,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'Recept importeren van URL';
+
+  @override
+  String get shareLinkImportHint =>
+      'Mealie-deellink: het recept wordt gekopieerd naar je eigen groep. Ingrediënten komen binnen als tekst en kunnen daarna worden geanalyseerd.';
+
+  @override
+  String get shareLinkImportButton => 'Opslaan in mijn recepten';
+
+  @override
+  String get shareLinkImportInvalid => 'Deze deellink is ongeldig of verlopen.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Dit recept staat al in je groep – het wordt geopend.';
 
   @override
   String get uploadingImage => 'Uploaden...';

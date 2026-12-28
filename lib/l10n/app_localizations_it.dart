@@ -82,6 +82,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get themeDark => 'Scuro';
 
   @override
+  String get accentColor => 'Colore principale';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Rosso',
+        'pink': 'Rosa',
+        'purple': 'Viola',
+        'blue': 'Blu',
+        'teal': 'Ottanio',
+        'green': 'Verde',
+        'graphite': 'Grafite',
+        'other': 'Arancione',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Ricette';
 
   @override
@@ -944,6 +965,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'Importa ricetta da URL';
+
+  @override
+  String get shareLinkImportHint =>
+      'Link di condivisione Mealie: la ricetta viene copiata nel tuo gruppo. Gli ingredienti arrivano come testo e possono essere analizzati in seguito.';
+
+  @override
+  String get shareLinkImportButton => 'Salva nelle mie ricette';
+
+  @override
+  String get shareLinkImportInvalid =>
+      'Questo link di condivisione non è valido o è scaduto.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Questa ricetta è già nel tuo gruppo: viene aperta.';
 
   @override
   String get uploadingImage => 'Caricamento...';

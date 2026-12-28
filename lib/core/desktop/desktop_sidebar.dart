@@ -523,7 +523,7 @@ class _DropSlot extends StatelessWidget {
         ),
         child: hovered && expanded
             ? Text(label,
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppTokens.accentDeep,
                     fontSize: 12,
                     fontWeight: FontWeight.w700))
@@ -552,7 +552,7 @@ class _AccountButton extends ConsumerWidget {
         ? CircleAvatar(
             radius: 17,
             backgroundColor: AppTokens.accent.withValues(alpha: 0.14),
-            child: const Icon(Icons.person_rounded,
+            child: Icon(Icons.person_rounded,
                 size: 20, color: AppTokens.accentDeep),
           )
         : UserAvatar(

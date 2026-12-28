@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_accent.dart';
+
 // ---------------------------------------------------------------------------
 // Premium-Redesign Design-Tokens.
 //
@@ -10,16 +12,12 @@ import 'package:material_ui/material_ui.dart';
 // ---------------------------------------------------------------------------
 
 class AppTokens {
-  // Akzent (Orange-Verlauf)
-  static const accent = Color(0xFFFF8A00);
-  static const accentDeep = Color(0xFFFF6A00);
-  static const accentLight = Color(0xFFFFB23E);
-  static const accentGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFFFFB23E), Color(0xFFFF8A00), Color(0xFFFF6A00)],
-    stops: [0.0, 0.45, 1.0],
-  );
+  // Akzent (Verlauf) — vom Nutzer wählbar, Standard Orange (AppAccent).
+  static Color get accent => AppAccent.current.base;
+  static Color get accentDeep => AppAccent.current.deep;
+  static Color get accentLight => AppAccent.current.light;
+  static LinearGradient get accentGradient => AppAccent.current.gradient;
+  static Color get accentGlow => AppAccent.current.glow;
 
   // Radien — die einzige Skala der App (Pillen/Kreise: 999).
   //   rXs  Chips, Badges, kleine Kacheln, Eingabefelder in Zeilen
@@ -49,7 +47,7 @@ class AppTokens {
   static const s6 = 32.0;
 
   // Bewertungssterne — überall dieselbe Farbe (Liste, Detail, Editor).
-  static const star = accent;
+  static Color get star => accent;
 
   /// Fehler-/Warntext und Löschen-Symbole: überall dasselbe kräftige Rot
   /// (die Theme-Fehlerfarbe ist im Dunkelmodus ein blasses Rosa).
@@ -63,7 +61,7 @@ class AppTokens {
   // Bearbeiten/Umbenennen neutral, Zweitaktion (Verschieben, Zusammenführen)
   // im Akzent, Löschen rot.
   static const swipeEdit = Color(0xFF8E8E93);
-  static const swipeSecondary = accentDeep;
+  static Color get swipeSecondary => accentDeep;
   static const swipeDelete = Colors.red;
 
   /// Breite des Aktionsbereichs: gleich breite Knöpfe, egal wie viele.
@@ -131,8 +129,10 @@ extension AppColors on BuildContext {
         ];
 
   /// Glühender Schatten für den primären Verlaufs-Akzent (CTAs, Counts).
-  List<BoxShadow> get appAccentGlow => const [
+  List<BoxShadow> get appAccentGlow => [
         BoxShadow(
-            color: Color(0x59FF7800), blurRadius: 24, offset: Offset(0, 10)),
+            color: AppTokens.accentGlow.withAlpha(0x59),
+            blurRadius: 24,
+            offset: Offset(0, 10)),
       ];
 }

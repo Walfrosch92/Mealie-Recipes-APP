@@ -125,7 +125,7 @@ class _Option extends StatelessWidget {
                 fontSize: 15,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500)),
         trailing: selected
-            ? const Icon(Icons.check_rounded, color: AppTokens.accentDeep)
+            ? Icon(Icons.check_rounded, color: AppTokens.accentDeep)
             : null,
         selected: selected,
         onTap: onTap,

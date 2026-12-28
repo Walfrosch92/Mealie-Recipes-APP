@@ -86,9 +86,9 @@ class _MealTypeChipRowState extends State<MealTypeChipRow> {
           color: isSelected ? null : context.appSurface2,
           borderRadius: BorderRadius.circular(AppTokens.rXs),
           boxShadow: isSelected
-              ? const [
+              ? [
                   BoxShadow(
-                      color: Color(0x40FF7800),
+                      color: AppTokens.accentGlow.withAlpha(0x40),
                       blurRadius: 10,
                       offset: Offset(0, 3))
                 ]

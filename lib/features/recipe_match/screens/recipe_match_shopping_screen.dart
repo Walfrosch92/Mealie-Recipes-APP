@@ -481,14 +481,14 @@ class _ListPickButton extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    const Icon(Icons.shopping_cart_rounded,
+                    Icon(Icons.shopping_cart_rounded,
                         size: 12, color: AppTokens.accentDeep),
                     const SizedBox(width: 4),
                     Flexible(
                       child: Text(n,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: AppTokens.accentDeep,
                               fontSize: 12,
                               fontWeight: FontWeight.w700)),

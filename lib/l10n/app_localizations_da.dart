@@ -82,6 +82,27 @@ class AppLocalizationsDa extends AppLocalizations {
   String get themeDark => 'Mørkt';
 
   @override
+  String get accentColor => 'Accentfarve';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Rød',
+        'pink': 'Pink',
+        'purple': 'Lilla',
+        'blue': 'Blå',
+        'teal': 'Blågrøn',
+        'green': 'Grøn',
+        'graphite': 'Grafit',
+        'other': 'Orange',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Opskrifter';
 
   @override
@@ -939,6 +960,21 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'Importér opskrift fra URL';
+
+  @override
+  String get shareLinkImportHint =>
+      'Mealie-delingslink: Opskriften kopieres til din egen gruppe. Ingredienser kommer som tekst og kan analyseres bagefter.';
+
+  @override
+  String get shareLinkImportButton => 'Gem i mine opskrifter';
+
+  @override
+  String get shareLinkImportInvalid =>
+      'Dette delingslink er ugyldigt eller udløbet.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Denne opskrift er allerede i din gruppe – den åbnes.';
 
   @override
   String get uploadingImage => 'Uploader...';

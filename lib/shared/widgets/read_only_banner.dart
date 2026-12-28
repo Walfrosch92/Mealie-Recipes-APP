@@ -21,7 +21,7 @@ class ReadOnlyBanner extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.lock_outline_rounded,
+          Icon(Icons.lock_outline_rounded,
               size: 18, color: AppTokens.accentDeep),
           const SizedBox(width: 10),
           Expanded(

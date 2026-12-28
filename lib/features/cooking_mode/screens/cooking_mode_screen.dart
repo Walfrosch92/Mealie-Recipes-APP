@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
 import '../../../core/api/api_service.dart';
+import '../../recipe_upload/services/recipe_copy_service.dart';
 import '../../../core/models/recipe_detail.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/providers/permissions_provider.dart';
@@ -248,7 +249,7 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.visible,
                     softWrap: false,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppTokens.accentDeep,
                         fontSize: 15,
                         fontWeight: FontWeight.w700)),
@@ -739,38 +740,20 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
     final api = ref.read(apiServiceProvider);
     messenger.showSnackBar(SnackBar(content: Text(l.uploadingRecipe)));
     try {
-      final created = await api.createRecipe({'name': recipe.name});
-      try {
-        await api.updateRecipe(
-            created.slug, _ownServerPayload(created, recipe));
-      } catch (_) {
-        // PATCH fehlgeschlagen → die eben angelegte leere Hülle wieder löschen,
-        // sonst sammeln sich bei jedem Fehlversuch Duplikate (Name (1),(2),…).
-        try {
-          await api.deleteRecipe(created.slug);
-        } catch (_) {/* best-effort cleanup */}
-        rethrow;
-      }
-      // Bild übernehmen. Bevorzugt die vom Host mitgesendeten Bildbytes
-      // (SharedRecipe.imageBase64) — die liegen auch dann vor, wenn Host & Gast
-      // UNTERSCHIEDLICHE Server nutzen (dann existiert recipe.id auf dem
-      // Gast-Server nicht, ein Fetch liefe ins 404). Fallback (gleicher
-      // Server): Original vom eigenen Server laden. Schlägt beides fehl, wird
-      // das Bild übersprungen — der Rest des Rezepts ist trotzdem gespeichert.
-      try {
+      // Bild: bevorzugt die vom Host mitgesendeten Bytes
+      // (SharedRecipe.imageBase64) — die liegen auch vor, wenn Host & Gast
+      // UNTERSCHIEDLICHE Server nutzen. Fallback (gleicher Server): Original
+      // vom eigenen Server laden.
+      await saveRecipeCopy(api, recipe, l, imageBytes: () async {
         final sharedB64 = ref
             .read(cookFriendsProvider)
             .sharedState
             ?.findRecipe(recipe.id)
             ?.imageBase64;
-        final List<int> bytes = (sharedB64 != null && sharedB64.isNotEmpty)
+        return (sharedB64 != null && sharedB64.isNotEmpty)
             ? base64Decode(sharedB64)
             : await api.fetchRecipeImageBytes(recipe.id);
-        if (bytes.isNotEmpty) {
-          await api.uploadRecipeImageBytes(created.slug, bytes,
-              extension: 'webp');
-        }
-      } catch (_) {/* Bild ist optional */}
+      });
       if (!mounted) return;
       messenger
           .showSnackBar(SnackBar(content: Text(l.recipeUploadedToOwnServer)));
@@ -789,92 +772,6 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
       if (!mounted) return;
       messenger.showSnackBar(SnackBar(content: Text(l.recipeUploadFailed)));
     }
-  }
-
-  /// Baut die Mealie-PATCH-Payload aus dem geteilten RecipeDetail — spiegelt
-  /// das Format aus RecipeEditScreen._buildPayload (Note-Ingredients mit
-  /// disableAmount, Instructions als {text,title,summary,ingredientReferences},
-  /// Zeiten als human-readable Strings). `created` liefert id/slug des neuen
-  /// Rezepts auf dem eigenen Server.
-  Map<String, dynamic> _ownServerPayload(
-      RecipeDetail created, RecipeDetail src) {
-    // Zeiten in der App-Sprache wie der Rezept-Editor (vorher immer
-    // Deutsch — Mealie speichert den Text, wie er kommt).
-    final l = AppLocalizations.of(context)!;
-    String minToStr(int? mins) {
-      final m = mins ?? 0;
-      if (m <= 0) return '';
-      final h = m ~/ 60;
-      final mm = m % 60;
-      return [
-        if (h > 0) l.durationHours(h),
-        if (mm > 0) l.durationMinutes(mm),
-      ].join(' ');
-    }
-
-    String fmtQty(double q) =>
-        q == q.truncateToDouble() ? q.truncate().toString() : q.toString();
-
-    final instructions = src.recipeInstructions
-        .where((i) => i.text.trim().isNotEmpty)
-        .map((i) => {
-              'text': i.text.trim(),
-              'title':
-                  (i.title?.trim().isEmpty ?? true) ? null : i.title!.trim(),
-              'summary': i.heading,
-              'ingredientReferences': <String>[],
-            })
-        .toList();
-
-    final ingredients = src.recipeIngredient
-        .map((ing) {
-          final parts = <String>[];
-          if ((ing.quantity ?? 0) > 0) parts.add(fmtQty(ing.quantity!));
-          if (ing.unit?.name?.isNotEmpty == true) parts.add(ing.unit!.name!);
-          if (ing.food?.name?.isNotEmpty == true) {
-            parts.add(ing.food!.name!);
-          } else if (ing.referencedRecipe != null) {
-            // Das Unterrezept liegt auf dem Host-Server; als Text mitnehmen.
-            parts.add(ing.referencedRecipe!.name);
-          }
-          if (ing.note?.isNotEmpty == true) parts.add(ing.note!);
-          return <String, dynamic>{
-            'note': parts.join(' ').trim(),
-            'disableAmount': true,
-            'quantity': 0,
-            'unit': null,
-            'food': null,
-            // Abschnitt („Knusperboden" …) mitnehmen, sonst geht die
-            // Gruppierung beim Speichern auf dem eigenen Server verloren.
-            'title': ing.sectionTitle,
-          };
-        })
-        .where((m) => (m['note'] as String).isNotEmpty || m['title'] != null)
-        .toList();
-
-    final prep = minToStr(src.prepTime);
-    final perform = minToStr(src.cookTime);
-    final total = minToStr(src.totalTime);
-
-    return <String, dynamic>{
-      'id': created.id,
-      'slug': created.slug,
-      'name': src.name,
-      'description':
-          (src.description?.isNotEmpty ?? false) ? src.description : null,
-      if (prep.isNotEmpty) 'prepTime': prep,
-      if (perform.isNotEmpty) 'performTime': perform,
-      if (total.isNotEmpty) 'totalTime': total,
-      if (src.recipeYield?.isNotEmpty ?? false) 'recipeYield': src.recipeYield,
-      'recipeInstructions': instructions,
-      'recipeIngredient': ingredients,
-      // Mealie verlangt bei jedem Note-Eintrag das Pflichtfeld `title` — fehlt
-      // es, antwortet der Server mit 422 (loc: [notes, n, title]). `n.title`
-      // ist im Modell ohnehin nicht-nullable.
-      if (src.notes.isNotEmpty)
-        'notes':
-            src.notes.map((n) => {'title': n.title, 'text': n.text}).toList(),
-    };
   }
 }
 
@@ -979,8 +876,7 @@ class _AddRecipeSheetState extends ConsumerState<_AddRecipeSheet> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
-                    borderSide:
-                        const BorderSide(color: AppTokens.accent, width: 1.5),
+                    borderSide: BorderSide(color: AppTokens.accent, width: 1.5),
                   ),
                 ),
               ),
@@ -1042,7 +938,7 @@ class _EmptyStateView extends StatelessWidget {
           child: Text(l.done,
               maxLines: 1,
               softWrap: false,
-              style: const TextStyle(
+              style: TextStyle(
                   color: AppTokens.accentDeep, fontWeight: FontWeight.w700)),
         ),
         title: Text(l.cookingMode,
@@ -1068,7 +964,7 @@ class _EmptyStateView extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: AppTokens.accent.withValues(alpha: 0.12),
                   ),
-                  child: const Icon(Icons.ramen_dining_rounded,
+                  child: Icon(Icons.ramen_dining_rounded,
                       size: 48, color: AppTokens.accentDeep),
                 ),
                 const SizedBox(height: 20),
@@ -1150,11 +1046,11 @@ class _TimerOverlayBarState extends ConsumerState<_TimerOverlayBar> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.add_circle_outline_rounded,
+                    Icon(Icons.add_circle_outline_rounded,
                         color: AppTokens.accentDeep, size: 15),
                     const SizedBox(width: 5),
                     Text(widget.l.timer,
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: AppTokens.accentDeep,
                             fontSize: 13,
                             fontWeight: FontWeight.w700)),
@@ -1229,7 +1125,7 @@ void showAddTimerSheet(
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
                     borderSide:
-                        const BorderSide(color: AppTokens.accent, width: 1.5)),
+                        BorderSide(color: AppTokens.accent, width: 1.5)),
               ),
             ),
             const SizedBox(height: 12),
@@ -1241,7 +1137,7 @@ void showAddTimerSheet(
                 const Spacer(),
                 IconButton(
                   tooltip: AppLocalizations.of(context)!.a11yDecrease,
-                  icon: const Icon(Icons.remove_circle_outline_rounded,
+                  icon: Icon(Icons.remove_circle_outline_rounded,
                       color: AppTokens.accentDeep),
                   onPressed: () =>
                       setS(() => minutes = (minutes - 1).clamp(1, maxMinutes)),
@@ -1254,7 +1150,7 @@ void showAddTimerSheet(
                         fontWeight: FontWeight.w800)),
                 IconButton(
                   tooltip: AppLocalizations.of(context)!.a11yIncrease,
-                  icon: const Icon(Icons.add_circle_outline_rounded,
+                  icon: Icon(Icons.add_circle_outline_rounded,
                       color: AppTokens.accentDeep),
                   onPressed: () =>
                       setS(() => minutes = (minutes + 1).clamp(1, maxMinutes)),
@@ -1749,7 +1645,7 @@ class CookProgressBar extends StatelessWidget {
             // (DecoratedBox ohne Kind) nur lockere Vorgaben und schrumpft auf
             // Höhe 0 → der Balken war nie zu sehen.
             heightFactor: 1.0,
-            child: const DecoratedBox(
+            child: DecoratedBox(
               decoration: BoxDecoration(gradient: AppTokens.accentGradient),
             ),
           ),
@@ -2129,9 +2025,9 @@ class _StepView extends ConsumerWidget {
                     decoration: BoxDecoration(
                       gradient: AppTokens.accentGradient,
                       borderRadius: BorderRadius.circular(999),
-                      boxShadow: const [
+                      boxShadow: [
                         BoxShadow(
-                            color: Color(0x59FF7800),
+                            color: AppTokens.accentGlow.withAlpha(0x59),
                             blurRadius: 12,
                             offset: Offset(0, 4))
                       ],
@@ -2180,12 +2076,12 @@ class _StepView extends ConsumerWidget {
           if (section != null) ...[
             Row(
               children: [
-                const Icon(Icons.segment_rounded,
+                Icon(Icons.segment_rounded,
                     color: AppTokens.accentDeep, size: 22),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(section,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: 'PlusJakartaSans',
                           color: AppTokens.accentDeep,
                           fontSize: 20,
@@ -2406,9 +2302,9 @@ class _StepTimerChips extends ConsumerWidget {
             decoration: BoxDecoration(
               gradient: AppTokens.accentGradient,
               borderRadius: BorderRadius.circular(AppTokens.rSm),
-              boxShadow: const [
+              boxShadow: [
                 BoxShadow(
-                    color: Color(0x40FF7800),
+                    color: AppTokens.accentGlow.withAlpha(0x40),
                     blurRadius: 10,
                     offset: Offset(0, 3))
               ],
@@ -3072,7 +2968,7 @@ class _ExpandableHintState extends State<_ExpandableHint> {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text('${widget.count}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: AppTokens.accentDeep,
                             fontSize: 12,
                             fontWeight: FontWeight.w800)),
@@ -3512,7 +3408,7 @@ class _StepTextState extends State<_StepText> {
       ),
       content: Row(
         children: [
-          const Icon(Icons.shopping_basket_rounded,
+          Icon(Icons.shopping_basket_rounded,
               color: AppTokens.accentDeep, size: 20),
           const SizedBox(width: 10),
           Expanded(

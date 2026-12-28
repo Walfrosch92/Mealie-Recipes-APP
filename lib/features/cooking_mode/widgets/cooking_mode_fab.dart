@@ -7,6 +7,7 @@ import 'package:mealie_recipes/l10n/app_localizations.dart';
 import '../../../shared/widgets/draggable_overlay.dart';
 import '../../timer/providers/timer_provider.dart';
 import '../providers/cooking_session_provider.dart';
+import '../../../shared/theme/app_accent.dart';
 
 // Frei beweglicher Standort des Kochmodus-FAB (Delta zum Standard-Anker
 // unten-rechts). Provider-gehalten, damit die Position über alle Screens
@@ -56,7 +57,8 @@ class CookingModeFAB extends ConsumerStatefulWidget {
 class _CookingModeFABState extends ConsumerState<CookingModeFAB>
     with SingleTickerProviderStateMixin {
   static const _fabSize = 56.0;
-  static const _orange = Color(0xFFFF9500); // SwiftUI .orange
+  // SwiftUI .orange (FF9500) beim Standard-Akzent, sonst die gewählte Farbe.
+  static Color get _orange => AppAccent.current.keepOrange(const Color(0xFFFF9500));
 
   late final AnimationController _pulse;
 
@@ -222,7 +224,7 @@ class _CookingModeFABState extends ConsumerState<CookingModeFAB>
       child: Center(
         child: Text(
           '$activeCount',
-          style: const TextStyle(
+          style: TextStyle(
             color: _orange,
             fontSize: 11,
             fontWeight: FontWeight.bold,
@@ -295,7 +297,7 @@ class _CookingModeFABState extends ConsumerState<CookingModeFAB>
                 child: Center(
                   child: Text(
                     '$activeCount',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: _orange,
                       fontSize: 11,
                       fontWeight: FontWeight.bold,

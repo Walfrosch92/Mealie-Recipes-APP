@@ -81,6 +81,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeDark => '深色';
 
   @override
+  String get accentColor => '强调色';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': '红色',
+        'pink': '粉色',
+        'purple': '紫色',
+        'blue': '蓝色',
+        'teal': '青色',
+        'green': '绿色',
+        'graphite': '石墨色',
+        'other': '橙色',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => '食谱';
 
   @override
@@ -913,6 +934,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => '从 URL 导入食谱';
+
+  @override
+  String get shareLinkImportHint =>
+      'Mealie 分享链接：食谱将复制到你自己的群组。食材以文本形式导入，之后可以解析。';
+
+  @override
+  String get shareLinkImportButton => '保存到我的食谱';
+
+  @override
+  String get shareLinkImportInvalid => '此分享链接无效或已过期。';
+
+  @override
+  String get shareLinkImportSameGroup => '此食谱已在你的群组中，正在打开。';
 
   @override
   String get uploadingImage => '上传中...';
@@ -5149,6 +5183,27 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get themeDark => '深色';
 
   @override
+  String get accentColor => '強調色';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': '紅色',
+        'pink': '粉紅色',
+        'purple': '紫色',
+        'blue': '藍色',
+        'teal': '藍綠色',
+        'green': '綠色',
+        'graphite': '石墨色',
+        'other': '橙色',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => '食譜';
 
   @override
@@ -5982,6 +6037,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get uploadFromUrlButton => '從 URL 匯入食譜';
+
+  @override
+  String get shareLinkImportHint =>
+      'Mealie 分享連結：食譜將複製到你自己的群組。食材以文字形式匯入，之後可以解析。';
+
+  @override
+  String get shareLinkImportButton => '儲存到我的食譜';
+
+  @override
+  String get shareLinkImportInvalid => '此分享連結無效或已過期。';
+
+  @override
+  String get shareLinkImportSameGroup => '此食譜已在你的群組中，正在開啟。';
 
   @override
   String get uploadingImage => '上傳中...';

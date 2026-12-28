@@ -170,7 +170,7 @@ class _RecipeAttachmentDropState extends ConsumerState<RecipeAttachmentDrop> {
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2))
                     else
-                      const Icon(Icons.attach_file_rounded,
+                      Icon(Icons.attach_file_rounded,
                           color: AppTokens.accentDeep),
                     const SizedBox(width: 8),
                     Text(l.desktopDropAsAttachment,

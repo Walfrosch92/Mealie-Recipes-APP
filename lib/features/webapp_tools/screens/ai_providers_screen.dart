@@ -258,7 +258,7 @@ class _AiProvidersScreenState extends ConsumerState<AiProvidersScreen> {
                 for (final p in providers)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.smart_toy_rounded,
+                    leading: Icon(Icons.smart_toy_rounded,
                         color: AppTokens.accentDeep),
                     title: Text(p['name']?.toString() ?? '',
                         style: TextStyle(

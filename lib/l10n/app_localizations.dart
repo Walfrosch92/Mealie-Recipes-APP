@@ -267,6 +267,18 @@ abstract class AppLocalizations {
   /// **'Dark'**
   String get themeDark;
 
+  /// No description provided for @accentColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get accentColor;
+
+  /// No description provided for @accentColorName.
+  ///
+  /// In en, this message translates to:
+  /// **'{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} graphite{Graphite} other{Orange}}'**
+  String accentColorName(String color);
+
   /// No description provided for @recipes.
   ///
   /// In en, this message translates to:
@@ -1892,6 +1904,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Import recipe from URL'**
   String get uploadFromUrlButton;
+
+  /// No description provided for @shareLinkImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mealie share link: the recipe is copied into your own group. Ingredients arrive as text and can be parsed afterwards.'**
+  String get shareLinkImportHint;
+
+  /// No description provided for @shareLinkImportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my recipes'**
+  String get shareLinkImportButton;
+
+  /// No description provided for @shareLinkImportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This share link is invalid or has expired.'**
+  String get shareLinkImportInvalid;
+
+  /// No description provided for @shareLinkImportSameGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'This recipe is already in your group – opening it.'**
+  String get shareLinkImportSameGroup;
 
   /// No description provided for @uploadingImage.
   ///

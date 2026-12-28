@@ -474,6 +474,14 @@ class ApiService {
     return Map<String, dynamic>.from(resp.data as Map);
   }
 
+  /// GET /api/groups/self — eigene Gruppe. Ab Mealie 3.19 mit
+  /// `aiProviderSettings {aiEnabled, imageProviderEnabled, …}` (ersetzt
+  /// `enableOpenai` aus /api/app/about). Braucht nur einen angemeldeten Nutzer.
+  Future<Map<String, dynamic>> fetchGroupSelf() async {
+    final resp = await _dio.get(_path('/api/groups/self'));
+    return Map<String, dynamic>.from(resp.data as Map);
+  }
+
   /// Zutaten mit dem Mealie-Parser zerlegen ([parser]: nlp, brute, openai).
   /// Liefert je Zeile ein ParsedIngredient {input, confidence, ingredient}.
   Future<List<Map<String, dynamic>>> parseIngredients(List<String> lines,
@@ -2548,6 +2556,36 @@ class ApiService {
 
   Future<void> deleteShareToken(String id) async =>
       _dio.delete(_path('/api/shared/recipes/$id'));
+
+  /// Server-Basis für einen Freigabe-Link: zeigt er auf den eigenen Server
+  /// (Standard-Adresse), die gerade aktive Adresse nehmen (im Heim-WLAN die
+  /// lokale). Fremde Server bleiben, wie sie sind — der Interceptor schickt
+  /// Token/Zusatz-Header ohnehin nur an den eigenen Server.
+  String sharedRecipeOrigin(String origin) {
+    String norm(String s) => s.trim().replaceAll(RegExp(r'/+$'), '');
+    final o = norm(origin);
+    if (o.toLowerCase() == norm(settings.primaryServerUrl).toLowerCase() &&
+        settings.serverUrl.trim().isNotEmpty) {
+      return norm(settings.serverUrl);
+    }
+    return o;
+  }
+
+  /// GET {origin}/api/recipes/shared/{token} — freigegebenes Rezept per
+  /// Freigabe-Token, ohne Anmeldung (der Token ist die Berechtigung), auch
+  /// aus einer anderen Gruppe. Liefert das volle Rezept-JSON.
+  Future<Map<String, dynamic>> fetchSharedRecipe(
+      String origin, String token) async {
+    final resp = await _dio
+        .get('${sharedRecipeOrigin(origin)}/api/recipes/shared/$token');
+    return _map(resp.data);
+  }
+
+  /// Originalbild eines freigegebenen Rezepts (Mealie-Medien sind öffentlich).
+  Future<List<int>> fetchSharedRecipeImage(
+          String origin, String recipeId) =>
+      fetchImageBytesFromUrl('${sharedRecipeOrigin(origin)}'
+          '/api/media/recipes/$recipeId/images/original.webp');
 
   // ── Haushalt: Webhooks / Benachrichtigungen / Rezept-Aktionen ───────────
 

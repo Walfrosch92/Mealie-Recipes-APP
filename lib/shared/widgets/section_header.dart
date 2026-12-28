@@ -85,7 +85,7 @@ class SectionHeader extends StatelessWidget {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text('$count',
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: AppTokens.accentDeep,
                             fontSize: 12,
                             fontWeight: FontWeight.w800)),
@@ -142,7 +142,7 @@ class SectionHeaderAction extends StatelessWidget {
               Icon(icon, size: 16, color: AppTokens.accentDeep),
               const SizedBox(width: 4),
               Text(label,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: AppTokens.accentDeep,
                       fontSize: 13,
                       fontWeight: FontWeight.w700)),
@@ -222,7 +222,7 @@ class SectionAddButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (busy)
-                const SizedBox(
+                SizedBox(
                   width: 18,
                   height: 18,
                   child: CircularProgressIndicator(
@@ -234,7 +234,7 @@ class SectionAddButton extends StatelessWidget {
               Flexible(
                 child: Text(label,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppTokens.accentDeep,
                         fontWeight: FontWeight.w700,
                         fontSize: 14)),

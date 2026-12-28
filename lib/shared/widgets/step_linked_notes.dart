@@ -59,11 +59,11 @@ class StepLinkedNotesButton extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.only(left: 8),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.sticky_note_2_outlined,
+            Icon(Icons.sticky_note_2_outlined,
                 size: 20, color: AppTokens.accentDeep),
             if (notes.length > 1)
               Text(' ${notes.length}',
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: AppTokens.accentDeep,
                       fontSize: 13,
                       fontWeight: FontWeight.w700)),

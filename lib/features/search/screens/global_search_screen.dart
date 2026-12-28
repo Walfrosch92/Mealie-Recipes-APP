@@ -167,7 +167,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
         'personalization',
         Icons.palette_rounded,
         l.personalization,
-        [l.language, l.showRecipeImages]
+        [l.language, l.showRecipeImages, l.accentColor]
       ),
       ('security', Icons.lock_rounded, l.securitySettings, [l.biometricLock]),
       (
@@ -332,7 +332,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
                   ? null
                   : IconButton(
                       tooltip: l.organizerShowRecipes,
-                      icon: const Icon(Icons.manage_search_rounded,
+                      icon: Icon(Icons.manage_search_rounded,
                           color: AppTokens.accentDeep),
                       // Rezept-Suche ist eine eigene Seite (push, mit
                       // Zurück), die Rezeptliste ein Tab (go).
@@ -420,7 +420,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                     IconButton(
                       tooltip: l.startCooking,
-                      icon: const Icon(Icons.soup_kitchen_rounded,
+                      icon: Icon(Icons.soup_kitchen_rounded,
                           color: AppTokens.accentDeep),
                       onPressed: _run(() {
                         ref
@@ -450,13 +450,13 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
             final all = _run(() => nav.go(recipesRoute(q: raw)));
             return sel(
                 ListTile(
-                  leading: const Icon(Icons.list_rounded,
-                      color: AppTokens.accentDeep),
+                  leading:
+                      Icon(Icons.list_rounded, color: AppTokens.accentDeep),
                   title: Text(l.globalSearchShowAllRecipes(recipes.length),
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: AppTokens.accentDeep,
                           fontWeight: FontWeight.w700)),
-                  trailing: const Icon(Icons.chevron_right_rounded,
+                  trailing: Icon(Icons.chevron_right_rounded,
                       color: AppTokens.accentDeep),
                   onTap: all,
                 ),

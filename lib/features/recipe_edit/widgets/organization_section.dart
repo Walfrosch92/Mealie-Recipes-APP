@@ -182,8 +182,7 @@ class _OrganizationContentState extends State<OrganizationContent> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(AppTokens.rSm),
-                    borderSide:
-                        const BorderSide(color: AppTokens.accent, width: 1.5),
+                    borderSide: BorderSide(color: AppTokens.accent, width: 1.5),
                   ),
                 ),
               ),

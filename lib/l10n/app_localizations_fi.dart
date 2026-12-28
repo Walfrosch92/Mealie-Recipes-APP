@@ -81,6 +81,27 @@ class AppLocalizationsFi extends AppLocalizations {
   String get themeDark => 'Tumma';
 
   @override
+  String get accentColor => 'Korostusväri';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Punainen',
+        'pink': 'Pinkki',
+        'purple': 'Violetti',
+        'blue': 'Sininen',
+        'teal': 'Sinivihreä',
+        'green': 'Vihreä',
+        'graphite': 'Grafiitti',
+        'other': 'Oranssi',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Reseptit';
 
   @override
@@ -939,6 +960,21 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'Tuo resepti URL-osoitteesta';
+
+  @override
+  String get shareLinkImportHint =>
+      'Mealie-jakolinkki: resepti kopioidaan omaan ryhmääsi. Ainesosat tulevat tekstinä ja ne voi jäsentää jälkikäteen.';
+
+  @override
+  String get shareLinkImportButton => 'Tallenna omiin resepteihin';
+
+  @override
+  String get shareLinkImportInvalid =>
+      'Tämä jakolinkki on virheellinen tai vanhentunut.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Tämä resepti on jo ryhmässäsi – se avataan.';
 
   @override
   String get uploadingImage => 'Ladataan...';

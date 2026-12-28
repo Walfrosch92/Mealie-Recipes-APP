@@ -154,8 +154,7 @@ class _ImportOptionsSheet extends ConsumerWidget {
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               activeTrackColor: AppTokens.accent,
-              secondary:
-                  const Icon(Icons.auto_fix_high, color: AppTokens.accentDeep),
+              secondary: Icon(Icons.auto_fix_high, color: AppTokens.accentDeep),
               title: Text(l.importParseAfterTitle),
               subtitle: Text(l.importParseAfterHint,
                   style: TextStyle(color: context.appFgSub, fontSize: 13)),
@@ -250,7 +249,7 @@ class _LanguageRow extends ConsumerWidget {
         '${importLanguageLabel(settings.importLanguage, settings.selectedLanguage)}';
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.translate_rounded, color: AppTokens.accentDeep),
+      leading: Icon(Icons.translate_rounded, color: AppTokens.accentDeep),
       title: Text(l.importLanguage,
           style: TextStyle(color: context.appFg, fontSize: 15)),
       trailing: Row(
@@ -308,8 +307,7 @@ class _CustomOptions extends StatelessWidget {
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           activeTrackColor: AppTokens.accent,
-          secondary:
-              const Icon(Icons.translate_rounded, color: AppTokens.accentDeep),
+          secondary: Icon(Icons.translate_rounded, color: AppTokens.accentDeep),
           title: Text(l.importTranslateTitle),
           value: settings.importTranslate,
           onChanged: (v) {
@@ -379,8 +377,7 @@ class _CustomOptions extends StatelessWidget {
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           activeTrackColor: AppTokens.accent,
-          secondary:
-              const Icon(Icons.stream_rounded, color: AppTokens.accentDeep),
+          secondary: Icon(Icons.stream_rounded, color: AppTokens.accentDeep),
           title: Text(l.importStreamPhotosTitle),
           subtitle: Text(l.importStreamPhotosHint, style: hint()),
           value: settings.importStreamPhotos,

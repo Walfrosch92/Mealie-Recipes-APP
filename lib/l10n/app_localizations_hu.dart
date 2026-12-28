@@ -81,6 +81,27 @@ class AppLocalizationsHu extends AppLocalizations {
   String get themeDark => 'Sötét';
 
   @override
+  String get accentColor => 'Kiemelőszín';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Piros',
+        'pink': 'Rózsaszín',
+        'purple': 'Lila',
+        'blue': 'Kék',
+        'teal': 'Kékeszöld',
+        'green': 'Zöld',
+        'graphite': 'Grafit',
+        'other': 'Narancssárga',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Receptek';
 
   @override
@@ -940,6 +961,21 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'Recept importálása URL-ből';
+
+  @override
+  String get shareLinkImportHint =>
+      'Mealie megosztási link: a recept átmásolódik a saját csoportodba. A hozzávalók szövegként érkeznek, utána elemezhetők.';
+
+  @override
+  String get shareLinkImportButton => 'Mentés a receptjeim közé';
+
+  @override
+  String get shareLinkImportInvalid =>
+      'Ez a megosztási link érvénytelen vagy lejárt.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Ez a recept már a csoportodban van – megnyitás.';
 
   @override
   String get uploadingImage => 'Feltöltés…';

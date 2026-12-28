@@ -27,6 +27,8 @@ import '../../recipes/providers/recipes_provider.dart';
 import '../../webapp_tools/widgets/tool_widgets.dart' show pickToolFile;
 import '../widgets/import_options_sheet.dart';
 import '../widgets/import_progress_panel.dart';
+import '../services/recipe_copy_service.dart';
+import 'package:dio/dio.dart' show DioException;
 
 // ---------------------------------------------------------------------------
 // Add Recipe / Upload — mirrors iOS RecipeUploadView 1:1
@@ -267,6 +269,12 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
       return;
     }
 
+    // Mealie-Freigabe-Link (auch aus einer anderen Gruppe/einem anderen
+    // Server): Rezept per Token holen und als Kopie in der eigenen Gruppe
+    // anlegen — kein Neu-Einlesen der Webseite.
+    final share = parseMealieShareLink(url);
+    if (share != null) return _importShareLink(share);
+
     _begin(_ImportKind.url);
     final api = ref.read(apiServiceProvider);
     final aiFailedText = AppLocalizations.of(context)!.aiImportFailed;
@@ -287,6 +295,51 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
       // Übersetzte Server-Meldung („KI nicht aktiviert" …) statt der rohen
       // DioException, sofern vorhanden.
       _showError(userErrorMessage(e, _useAi ? aiFailedText : null));
+    } finally {
+      _end();
+    }
+  }
+
+  /// Freigabe-Link → Kopie in der eigenen Gruppe (wie „Kochen mit Freunden →
+  /// auf eigenem Server speichern"). Zutaten kommen als Text an; mit
+  /// „Zutaten nach dem Import analysieren" öffnet danach der Parser.
+  Future<void> _importShareLink(MealieShareLink share) async {
+    _begin(_ImportKind.url);
+    final api = ref.read(apiServiceProvider);
+    final l = AppLocalizations.of(context)!;
+    try {
+      final Map<String, dynamic> json;
+      try {
+        json = await api.fetchSharedRecipe(share.origin, share.token);
+      } on DioException catch (e) {
+        // 404/422: Token abgelaufen, gelöscht oder kein gültiger Link.
+        final status = e.response?.statusCode;
+        if (status == 404 || status == 422) {
+          _showError(l.shareLinkImportInvalid);
+          return;
+        }
+        rethrow;
+      }
+      final src = RecipeDetail.fromJson(json);
+      // Schon in der eigenen Gruppe → nichts kopieren, Rezept öffnen.
+      final ownGroup =
+          ref.read(currentUserProvider)?['groupId']?.toString() ?? '';
+      if (ownGroup.isNotEmpty &&
+          json['groupId']?.toString() == ownGroup &&
+          src.id.isNotEmpty) {
+        _resetForm();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l.shareLinkImportSameGroup)));
+        context.push('/recipes/${src.id}');
+        return;
+      }
+      final created = await saveRecipeCopy(api, src, l,
+          imageBytes: () => api.fetchSharedRecipeImage(share.origin, src.id));
+      final detail = await _registerNewRecipe(created.id);
+      _finishImport(detail, created.id);
+    } catch (e) {
+      _showError(userErrorMessage(e, l.recipeUploadFailed));
     } finally {
       _end();
     }
@@ -832,6 +885,8 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
     final v332 = ref.watch(mealie332Provider);
     final streamPhotos =
         ref.watch(settingsProvider).valueOrNull?.useImportStreamPhotos ?? true;
+    // Mealie-Freigabe-Link im Feld → Kopie statt Webseiten-Import (ohne KI).
+    final isShareLink = parseMealieShareLink(_urlCtrl.text) != null;
     return Scaffold(
       backgroundColor: context.appBg,
       appBar: AppBar(
@@ -910,12 +965,28 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(AppTokens.rSm),
-                            borderSide: const BorderSide(
-                                color: AppTokens.accent, width: 1.5),
+                            borderSide:
+                                BorderSide(color: AppTokens.accent, width: 1.5),
                           ),
                         ),
                       ),
                       const SizedBox(height: 10),
+                      if (isShareLink) ...[
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(Icons.group_add_rounded,
+                                size: 18, color: AppTokens.accent),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(l.shareLinkImportHint,
+                                  style: TextStyle(
+                                      color: context.appFgSub, fontSize: 13)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                      ] else
                       // KI-Analyse (Mealie „Import with AI"): auch Rezeptvideos.
                       _AiToggle(
                         value: _useAi,
@@ -931,9 +1002,16 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                       AsyncActionButton(
                         expand: true,
                         showBusySpinner: false,
-                        icon: _useAi ? Icons.auto_awesome_rounded : Icons.link,
-                        label:
-                            _useAi ? l.aiImportButton : l.uploadFromUrlButton,
+                        icon: isShareLink
+                            ? Icons.group_add_rounded
+                            : _useAi
+                                ? Icons.auto_awesome_rounded
+                                : Icons.link,
+                        label: isShareLink
+                            ? l.shareLinkImportButton
+                            : _useAi
+                                ? l.aiImportButton
+                                : l.uploadFromUrlButton,
                         onPressed:
                             (_isUploading || _urlCtrl.text.trim().isEmpty)
                                 ? null
@@ -942,9 +1020,11 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                       if (_active == _ImportKind.url)
                         ImportProgressPanel(
                           key: _progressKey,
-                          steps: _useAi ? _aiSteps : const [],
-                          label: _useAi ? l.importStarting : l.importRunning,
-                          hint: _useAi ? l.aiImportRunning : null,
+                          steps: _useAi && !isShareLink ? _aiSteps : const [],
+                          label: _useAi && !isShareLink
+                              ? l.importStarting
+                              : l.importRunning,
+                          hint: _useAi && !isShareLink ? l.aiImportRunning : null,
                         ),
                     ],
                   ),
@@ -1037,7 +1117,7 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.info_outline_rounded,
+                          Icon(Icons.info_outline_rounded,
                               color: AppTokens.accentDeep, size: 18),
                           const SizedBox(width: 8),
                           Expanded(
@@ -1147,8 +1227,8 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(AppTokens.rSm),
-                            borderSide: const BorderSide(
-                                color: AppTokens.accent, width: 1.5),
+                            borderSide:
+                                BorderSide(color: AppTokens.accent, width: 1.5),
                           ),
                         ),
                       ),
@@ -1291,7 +1371,7 @@ class _AiToggle extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 2),
               child: Icon(Icons.auto_awesome_rounded,
                   color: AppTokens.accentDeep, size: 20),

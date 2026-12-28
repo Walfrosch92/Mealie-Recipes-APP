@@ -26,7 +26,15 @@
       "title": "Recipes",
       "items": [
         "Recipe Finder: with no foods or tools selected, it now right away shows recipes you can make with your ingredients on hand – just like the Mealie web app (Mealie 3.33 or newer).",
-        "The recipe editor can now set or clear the \"last made\" date by hand (Mealie 3.33 or newer)."
+        "The recipe editor can now set or clear the \"last made\" date by hand (Mealie 3.33 or newer).",
+        "Recipes shared from another Mealie group or server can now be saved to your own recipes: paste the Mealie share link into Import (or share it to the app) and tap \"Save to my recipes\". The recipe, including its image, is copied into your group without re-reading the web page. Ingredients arrive as text, and with \"Parse recipe ingredients after import\" on, the parser opens right away."
+      ]
+    },
+    {
+      "icon": "personalization",
+      "title": "Personalization",
+      "items": [
+        "You can now choose the app's accent color under Settings → Personalization: orange (default), red, pink, purple, blue, teal, green or graphite. The change applies right away. Warning, delete and success colors, shopping categories, widgets, the watch app and PDFs keep their colors. Thanks to Tom Parkinson for the contribution!"
       ]
     },
     {
@@ -35,7 +43,9 @@
       "items": [
         "Cooking mode: an ingredient with a food and a note no longer shows the note twice – it now appears only once, on the small line below the ingredient.",
         "Recipe Match: the tray can now be pulled up or down by grabbing anywhere on it – the handle, the title, the hint or the buttons – instead of only the recipe list.",
-        "With a separate home Wi-Fi address set up, recipe share links, QR codes, invite and password reset links and the meal plan calendar feed now always use your regular server address instead of the local one, so they also work outside your home network."
+        "With a separate home Wi-Fi address set up, recipe share links, QR codes, invite and password reset links and the meal plan calendar feed now always use your regular server address instead of the local one, so they also work outside your home network.",
+        "Android: home screen widgets no longer stay stuck on the white \"Mealie\" placeholder and show their content again.",
+        "The AI ingredient parser is offered again on Mealie 3.19 or newer when your group has an AI provider set up – also for regular members. If it is available, it is now preselected, so ingredients parsed right after an AI import go to the AI instead of the Brute parser."
       ]
     }
   ]

@@ -82,6 +82,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeDark => 'Koyu';
 
   @override
+  String get accentColor => 'Vurgu rengi';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Kırmızı',
+        'pink': 'Pembe',
+        'purple': 'Mor',
+        'blue': 'Mavi',
+        'teal': 'Camgöbeği',
+        'green': 'Yeşil',
+        'graphite': 'Grafit',
+        'other': 'Turuncu',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Tarifler';
 
   @override
@@ -940,6 +961,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'URL\'den tarif içe aktar';
+
+  @override
+  String get shareLinkImportHint =>
+      'Mealie paylaşım bağlantısı: tarif kendi grubunuza kopyalanır. Malzemeler metin olarak gelir ve sonradan ayrıştırılabilir.';
+
+  @override
+  String get shareLinkImportButton => 'Tariflerime kaydet';
+
+  @override
+  String get shareLinkImportInvalid =>
+      'Bu paylaşım bağlantısı geçersiz veya süresi dolmuş.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Bu tarif zaten grubunuzda – açılıyor.';
 
   @override
   String get uploadingImage => 'Yükleniyor...';

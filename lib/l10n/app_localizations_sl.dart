@@ -81,6 +81,27 @@ class AppLocalizationsSl extends AppLocalizations {
   String get themeDark => 'Temno';
 
   @override
+  String get accentColor => 'Barva poudarkov';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Rdeča',
+        'pink': 'Rožnata',
+        'purple': 'Vijolična',
+        'blue': 'Modra',
+        'teal': 'Modrozelena',
+        'green': 'Zelena',
+        'graphite': 'Grafitna',
+        'other': 'Oranžna',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Recepti';
 
   @override
@@ -941,6 +962,21 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'Uvozi recept iz URL-ja';
+
+  @override
+  String get shareLinkImportHint =>
+      'Povezava za deljenje Mealie: recept se kopira v vašo skupino. Sestavine pridejo kot besedilo in jih lahko nato razčlenite.';
+
+  @override
+  String get shareLinkImportButton => 'Shrani med moje recepte';
+
+  @override
+  String get shareLinkImportInvalid =>
+      'Ta povezava za deljenje je neveljavna ali je potekla.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Ta recept je že v vaši skupini – odpiram ga.';
 
   @override
   String get uploadingImage => 'Nalaganje…';

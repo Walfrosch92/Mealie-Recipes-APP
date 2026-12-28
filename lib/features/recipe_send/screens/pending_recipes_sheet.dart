@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mealie_recipes/l10n/app_localizations.dart';
 
 import '../../../shared/theme/app_colors.dart';
+import '../../../shared/theme/app_accent.dart';
 import '../../cooking_mode/providers/cooking_session_provider.dart';
 import '../services/recipe_send_service.dart';
 
@@ -217,7 +218,8 @@ class _PendingRecipesSheetState extends ConsumerState<PendingRecipesSheet> {
                   icon: const Icon(Icons.local_fire_department_rounded),
                   label: Text(l.pendingRecipesOpenCooking),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF9F0A),
+                    backgroundColor:
+                        AppAccent.current.keepOrange(const Color(0xFFFF9F0A)),
                     foregroundColor: Colors.white,
                     disabledBackgroundColor: context.appSurface2,
                     disabledForegroundColor: context.appFgSub,

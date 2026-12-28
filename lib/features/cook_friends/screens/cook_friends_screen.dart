@@ -596,7 +596,7 @@ class _HostRecipePickerState extends ConsumerState<_HostRecipePicker> {
                                   BorderRadius.circular(AppTokens.rSm),
                               color: AppTokens.accent.withValues(alpha: 0.12),
                             ),
-                            child: const Icon(Icons.restaurant_menu_rounded,
+                            child: Icon(Icons.restaurant_menu_rounded,
                                 color: AppTokens.accentDeep, size: 20),
                           ),
                           title: Text(r.name,

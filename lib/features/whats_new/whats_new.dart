@@ -254,7 +254,7 @@ class _WhatsNewSheetState extends State<_WhatsNewSheet> {
                             child: Container(
                               width: 5,
                               height: 5,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                   color: AppTokens.accent,
                                   shape: BoxShape.circle),
                             ),

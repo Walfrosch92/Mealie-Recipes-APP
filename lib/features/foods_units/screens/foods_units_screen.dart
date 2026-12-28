@@ -815,7 +815,7 @@ class _FoodUnitCard extends StatelessWidget {
             if (!selecting && kind == FoodUnitKind.food && usage > 0)
               IconButton(
                 tooltip: l.organizerShowRecipes,
-                icon: const Icon(Icons.manage_search_rounded,
+                icon: Icon(Icons.manage_search_rounded,
                     color: AppTokens.accentDeep),
                 // Kachel „Rezept-Suche“ mit dieser Zutat statt Rezeptliste.
                 onPressed: () => context.push(recipeFinderFoodRoute(

@@ -142,7 +142,7 @@ class _TaskImportScreenState extends ConsumerState<TaskImportScreen> {
         child: SafeArea(
           top: false,
           child: _loading
-              ? const Center(
+              ? Center(
                   child: CircularProgressIndicator(color: AppTokens.accent))
               : _error != null
                   ? _ErrorView(message: _error!, onRetry: _fetch, l: l)
@@ -211,7 +211,7 @@ class _TaskImportScreenState extends ConsumerState<TaskImportScreen> {
                     if (_selectedItems.isNotEmpty)
                       Text(
                         '${_selectedItems.length}/${items.length}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTokens.accentDeep,
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -372,7 +372,7 @@ class _ListPickerCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       child: Row(
         children: [
-          const Icon(Icons.list_rounded, color: AppTokens.accentDeep, size: 22),
+          Icon(Icons.list_rounded, color: AppTokens.accentDeep, size: 22),
           const SizedBox(width: 10),
           Expanded(
             child: DropdownButtonHideUnderline(

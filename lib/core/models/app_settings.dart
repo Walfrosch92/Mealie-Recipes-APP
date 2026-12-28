@@ -127,6 +127,9 @@ class AppSettings {
   /// App-Theme: 'system' (Default), 'light' oder 'dark'.
   final String themeMode;
 
+  /// Akzentfarbe (AppAccent.id), Standard 'orange'.
+  final String accentColor;
+
   /// Zutaten mit exakter Rezeptmenge zur Einkaufsliste hinzufügen
   /// (z. B. „200 g Butter") statt als 1x ganze Einheit („1 Butter").
   final bool addExactQuantities;
@@ -200,6 +203,7 @@ class AppSettings {
     this.homeTiles,
     this.moreTilesOrder = const [],
     this.themeMode = 'system',
+    this.accentColor = 'orange',
     this.addExactQuantities = false,
     this.isGuestMode = false,
     this.remindToShopEnabled = false,
@@ -331,6 +335,7 @@ class AppSettings {
     List<String>? homeTiles,
     List<String>? moreTilesOrder,
     String? themeMode,
+    String? accentColor,
     bool? addExactQuantities,
     bool? isGuestMode,
     bool? remindToShopEnabled,
@@ -382,6 +387,7 @@ class AppSettings {
       homeTiles: homeTiles ?? this.homeTiles,
       moreTilesOrder: moreTilesOrder ?? this.moreTilesOrder,
       themeMode: themeMode ?? this.themeMode,
+      accentColor: accentColor ?? this.accentColor,
       addExactQuantities: addExactQuantities ?? this.addExactQuantities,
       isGuestMode: isGuestMode ?? this.isGuestMode,
       remindToShopEnabled: remindToShopEnabled ?? this.remindToShopEnabled,

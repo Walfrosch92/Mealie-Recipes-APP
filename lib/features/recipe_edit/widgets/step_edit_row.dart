@@ -249,7 +249,7 @@ class StepEditRow extends StatelessWidget {
                 controller: item.title,
                 textCapitalization: TextCapitalization.sentences,
                 onChanged: (_) => onChanged(),
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppTokens.accentDeep, fontWeight: FontWeight.w700),
                 decoration: outlinedEditDecoration(
                   l.sectionTitleLabel,

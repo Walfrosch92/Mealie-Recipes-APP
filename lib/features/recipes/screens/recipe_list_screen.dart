@@ -30,9 +30,6 @@ import 'recipe_detail_screen.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../core/desktop/two_pane.dart';
 
-// Akzent für Tag-Tints (Orange, Premium-Redesign).
-const _accent = Color(0xFFFF8A00);
-
 // ---------------------------------------------------------------------------
 // Recipe List — 1:1 clone of iOS RecipeListView
 // ---------------------------------------------------------------------------
@@ -488,9 +485,9 @@ class _FilterChip extends StatelessWidget {
             width: 1,
           ),
           boxShadow: selected
-              ? const [
+              ? [
                   BoxShadow(
-                      color: Color(0x40FF7800),
+                      color: AppTokens.accentGlow.withAlpha(0x40),
                       blurRadius: 10,
                       offset: Offset(0, 3))
                 ]
@@ -880,10 +877,10 @@ class _RatingMeta extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.star_rounded, size: 13, color: AppTokens.star),
+        Icon(Icons.star_rounded, size: 13, color: AppTokens.star),
         const SizedBox(width: 4),
         Text(rating.toStringAsFixed(1),
-            style: const TextStyle(color: AppTokens.star, fontSize: 12)),
+            style: TextStyle(color: AppTokens.star, fontSize: 12)),
       ],
     );
   }
@@ -935,7 +932,7 @@ class _TagsRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
-        color: _accent.withValues(alpha: 0.12),
+        color: AppTokens.accent.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(AppTokens.rLg),
       ),
       child: Text(name,
@@ -943,8 +940,8 @@ class _TagsRow extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           strutStyle: const StrutStyle(
               fontSize: 12, height: 1.0, forceStrutHeight: true),
-          style: const TextStyle(
-              color: _accent,
+          style: TextStyle(
+              color: AppTokens.accent,
               fontSize: 12,
               height: 1.0,
               fontWeight: FontWeight.w600)),

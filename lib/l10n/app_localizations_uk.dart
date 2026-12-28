@@ -82,6 +82,27 @@ class AppLocalizationsUk extends AppLocalizations {
   String get themeDark => 'Темна';
 
   @override
+  String get accentColor => 'Колір акценту';
+
+  @override
+  String accentColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Червоний',
+        'pink': 'Рожевий',
+        'purple': 'Фіолетовий',
+        'blue': 'Синій',
+        'teal': 'Бірюзовий',
+        'green': 'Зелений',
+        'graphite': 'Графітовий',
+        'other': 'Помаранчевий',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recipes => 'Рецепти';
 
   @override
@@ -939,6 +960,20 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get uploadFromUrlButton => 'Імпортувати рецепт за URL';
+
+  @override
+  String get shareLinkImportHint =>
+      'Посилання Mealie для спільного доступу: рецепт буде скопійовано у вашу групу. Інгредієнти надійдуть текстом, їх можна розібрати пізніше.';
+
+  @override
+  String get shareLinkImportButton => 'Зберегти в мої рецепти';
+
+  @override
+  String get shareLinkImportInvalid => 'Це посилання недійсне або застаріле.';
+
+  @override
+  String get shareLinkImportSameGroup =>
+      'Цей рецепт уже є у вашій групі — відкриваю.';
 
   @override
   String get uploadingImage => 'Завантаження...';

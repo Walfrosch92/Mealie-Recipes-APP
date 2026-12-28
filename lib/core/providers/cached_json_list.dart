@@ -86,7 +86,8 @@ class _GroupMembersNotifier extends CachedJsonListNotifier {
 }
 
 /// Server-Infos (/api/app/about) als Ein-Element-Liste — Version und
-/// `enableOpenai`. Cache-first wie alles andere.
+/// `enableOpenai` (≤ 3.18), ergänzt um `aiProviderSettings` aus
+/// /api/groups/self (≥ 3.19). Cache-first wie alles andere.
 final serverInfoProvider =
     AsyncNotifierProvider<_ServerInfoNotifier, List<Map<String, dynamic>>>(
         _ServerInfoNotifier.new);
@@ -95,6 +96,27 @@ class _ServerInfoNotifier extends CachedJsonListNotifier {
   @override
   String get cacheKey => 'server_info';
   @override
-  Future<List<Map<String, dynamic>>> fetch(ApiService api) async =>
-      [await api.fetchServerInfo()];
+  Future<List<Map<String, dynamic>>> fetch(ApiService api) async {
+    final info = await api.fetchServerInfo();
+    try {
+      final group = await api.fetchGroupSelf();
+      if (group.containsKey('aiProviderSettings')) {
+        info['aiProviderSettings'] = group['aiProviderSettings'];
+      }
+    } catch (_) {/* alte Server / Fehler: nur /api/app/about */}
+    return [info];
+  }
+}
+
+/// KI-Zutatenparser verfügbar? Wie Mealie-Webapp: ab 3.19
+/// `aiProviderSettings.aiEnabled` (Gruppe hat Standard-Anbieter), davor
+/// `enableOpenai`. Entscheidet über den vorhandenen Schlüssel, ohne
+/// Versionsvergleich (Issue #61).
+bool aiParserAvailable(Map<String, dynamic>? info) {
+  if (info == null) return false;
+  if (info.containsKey('aiProviderSettings')) {
+    final s = info['aiProviderSettings'];
+    return s is Map && s['aiEnabled'] == true;
+  }
+  return info['enableOpenai'] == true;
 }
