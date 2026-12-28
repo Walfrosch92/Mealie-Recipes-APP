@@ -42,7 +42,7 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "accentColor": "Accent color",
-  "accentColorName": "{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} graphite{Graphite} other{Orange}}",
+  "accentColorName": "{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} custom{Custom color} other{Orange}}",
   "@accentColorName": {
     "placeholders": {
       "color": {
@@ -50,6 +50,9 @@
       }
     }
   },
+  "accentCustomHue": "Hue",
+  "accentCustomSaturation": "Saturation",
+  "accentCustomHint": "Brightness is adjusted automatically so text stays readable.",
   "recipes": "Recipes",
   "shoppingList": "🛒 Shopping List",
   "mealplan": "Meal Plan",

@@ -94,12 +94,22 @@ class AppLocalizationsNl extends AppLocalizations {
         'blue': 'Blauw',
         'teal': 'Blauwgroen',
         'green': 'Groen',
-        'graphite': 'Grafiet',
+        'custom': 'Eigen kleur',
         'other': 'Oranje',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Tint';
+
+  @override
+  String get accentCustomSaturation => 'Verzadiging';
+
+  @override
+  String get accentCustomHint =>
+      'De helderheid wordt automatisch aangepast zodat tekst leesbaar blijft.';
 
   @override
   String get recipes => 'Recepten';

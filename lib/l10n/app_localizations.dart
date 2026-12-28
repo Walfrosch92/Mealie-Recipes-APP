@@ -276,8 +276,26 @@ abstract class AppLocalizations {
   /// No description provided for @accentColorName.
   ///
   /// In en, this message translates to:
-  /// **'{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} graphite{Graphite} other{Orange}}'**
+  /// **'{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} custom{Custom color} other{Orange}}'**
   String accentColorName(String color);
+
+  /// No description provided for @accentCustomHue.
+  ///
+  /// In en, this message translates to:
+  /// **'Hue'**
+  String get accentCustomHue;
+
+  /// No description provided for @accentCustomSaturation.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturation'**
+  String get accentCustomSaturation;
+
+  /// No description provided for @accentCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness is adjusted automatically so text stays readable.'**
+  String get accentCustomHint;
 
   /// No description provided for @recipes.
   ///

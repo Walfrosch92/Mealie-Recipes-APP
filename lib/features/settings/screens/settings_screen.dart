@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import '../../../core/utils/app_languages.dart';
 import '../../../core/utils/platform_features.dart';
 import 'dart:async';
@@ -2702,7 +2703,9 @@ class _ThemeModeRow extends StatelessWidget {
   }
 }
 
-/// Akzentfarbe: ein Farbkreis je Vorgabe, der aktive mit Haken.
+/// Akzentfarbe: ein Farbkreis je Vorgabe, der aktive mit Haken; dahinter
+/// die eigene Farbe (Regenbogen-Kreis bzw. die gewählte Farbe), Antippen
+/// öffnet die Regler.
 class _AccentRow extends StatelessWidget {
   final String current;
   final ValueChanged<String> onSelect;
@@ -2711,6 +2714,47 @@ class _AccentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final active = AppAccent.byId(current);
+    // Alle Kreise in EINER Reihe: pro Kreis höchstens 40 pt (32 pt + Abstand),
+    // auf schmalen iPhones (SE, mini, 12–14: 303–318 pt Platz) etwas kleiner.
+    const count = 8; // 7 Vorgaben + eigene Farbe
+    assert(AppAccent.values.length + 1 == count);
+    late double slot;
+    Widget swatch({
+      required String label,
+      required bool selected,
+      required Gradient gradient,
+      required VoidCallback? onTap,
+      IconData? idleIcon,
+    }) =>
+        Semantics(
+          button: true,
+          selected: selected,
+          label: label,
+          child: TapArea(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: SizedBox(
+              width: slot,
+              height: slot,
+              child: Center(
+                child: Container(
+                  width: slot - 8,
+                  height: slot - 8,
+                  decoration:
+                      BoxDecoration(shape: BoxShape.circle, gradient: gradient),
+                  child: selected
+                      ? const Icon(Icons.check_rounded,
+                          size: 20, color: Colors.white)
+                      : (idleIcon == null
+                          ? null
+                          : Icon(idleIcon, size: 18, color: Colors.white)),
+                ),
+              ),
+            ),
+          ),
+        );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -2727,34 +2771,185 @@ class _AccentRow extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 6),
-        Wrap(
+        LayoutBuilder(builder: (context, constraints) {
+          slot = math.min(40.0, constraints.maxWidth / count);
+          return Row(
+            children: [
+              for (final a in AppAccent.values)
+                swatch(
+                  label: l.accentColorName(a.id),
+                  selected: !active.isCustom && a.id == active.id,
+                  gradient: a.gradient,
+                  onTap: !active.isCustom && a.id == active.id
+                      ? null
+                      : () => onSelect(a.id),
+                ),
+              // Eigene Farbe — auch wenn sie aktiv ist, öffnet Antippen die
+              // Regler (zum Nachjustieren).
+              swatch(
+                label: l.accentColorName('custom'),
+                selected: active.isCustom,
+                gradient: active.isCustom
+                    ? active.gradient
+                    : const SweepGradient(colors: [
+                        Color(0xFFFF3B30),
+                        Color(0xFFFFCC00),
+                        Color(0xFF34C759),
+                        Color(0xFF00C7BE),
+                        Color(0xFF007AFF),
+                        Color(0xFFAF52DE),
+                        Color(0xFFFF3B30),
+                      ]),
+                idleIcon: Icons.tune_rounded,
+                onTap: () async {
+                  final picked = await showModalBottomSheet<String>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (_) => _CustomAccentSheet(initial: active),
+                  );
+                  if (picked != null && picked != active.id) onSelect(picked);
+                },
+              ),
+            ],
+          );
+        }),
+      ],
+    );
+  }
+}
+
+/// Regler für die eigene Akzentfarbe: Farbton + Sättigung, Helligkeit
+/// bestimmt [AppAccent.custom] (Lesbarkeit). Vorschau lokal — übernommen
+/// (und die App neu gefärbt) wird erst mit „Anwenden".
+class _CustomAccentSheet extends StatefulWidget {
+  final AppAccent initial;
+  const _CustomAccentSheet({required this.initial});
+
+  @override
+  State<_CustomAccentSheet> createState() => _CustomAccentSheetState();
+}
+
+class _CustomAccentSheetState extends State<_CustomAccentSheet> {
+  late int _hue;
+  late int _sat;
+
+  @override
+  void initState() {
+    super.initState();
+    final (h, sat) = widget.initial.customHueSaturation;
+    _hue = h;
+    _sat = sat;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final preview = AppAccent.custom(_hue, _sat);
+    TextStyle label() => TextStyle(
+        color: context.appFg, fontSize: 14, fontWeight: FontWeight.w600);
+
+    Widget gradientBar(List<Color> colors) => Container(
+          height: 10,
+          margin: const EdgeInsets.symmetric(horizontal: 24),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            gradient: LinearGradient(colors: colors),
+          ),
+        );
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final a in AppAccent.values)
-              Semantics(
-                button: true,
-                selected: a.id == current,
-                label: l.accentColorName(a.id),
-                child: TapArea(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: a.id == current ? null : () => onSelect(a.id),
-                  child: Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle, gradient: a.gradient),
-                      child: a.id == current
-                          ? const Icon(Icons.check_rounded,
-                              size: 20, color: Colors.white)
-                          : null,
-                    ),
+            Text(l.accentColorName('custom'),
+                style: TextStyle(
+                    fontFamily: 'PlusJakartaSans',
+                    color: context.appFg,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800)),
+            const SizedBox(height: 16),
+            // Vorschau: Knopf mit weißer Schrift + Akzenttext.
+            Row(
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                  decoration: BoxDecoration(
+                    gradient: preview.gradient,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(l.apply,
+                      style: const TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.w700)),
+                ),
+                const SizedBox(width: 16),
+                Icon(Icons.star_rounded, color: preview.base),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(l.accentColor,
+                      style: TextStyle(
+                          color: preview.deep, fontWeight: FontWeight.w700)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            Text(l.accentCustomHue, style: label()),
+            const SizedBox(height: 8),
+            gradientBar([
+              for (var h = 0; h <= 360; h += 60)
+                HSLColor.fromAHSL(1, h % 360, 0.85, 0.55).toColor(),
+            ]),
+            Slider(
+              value: _hue.toDouble(),
+              max: 359,
+              activeColor: preview.base,
+              label: '$_hue°',
+              semanticFormatterCallback: (v) => '${v.round()}°',
+              onChanged: (v) => setState(() => _hue = v.round()),
+            ),
+            Text(l.accentCustomSaturation, style: label()),
+            const SizedBox(height: 8),
+            gradientBar([
+              AppAccent.custom(_hue, 0).base,
+              AppAccent.custom(_hue, 100).base,
+            ]),
+            Slider(
+              value: _sat.toDouble(),
+              max: 100,
+              activeColor: preview.base,
+              semanticFormatterCallback: (v) => '${v.round()} %',
+              onChanged: (v) => setState(() => _sat = v.round()),
+            ),
+            Text(l.accentCustomHint,
+                style: TextStyle(color: context.appFgSub, fontSize: 13)),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(l.cancel),
                   ),
                 ),
-              ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                        backgroundColor: preview.base,
+                        foregroundColor: Colors.white),
+                    onPressed: () =>
+                        Navigator.pop(context, AppAccent.customId(_hue, _sat)),
+                    child: Text(l.apply),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
-      ],
+      ),
     );
   }
 }

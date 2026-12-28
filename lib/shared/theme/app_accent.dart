@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 
@@ -5,8 +7,10 @@ import 'app_colors.dart';
 /// der Standard. [AppTokens] liest immer [current]; nach einem Wechsel müssen
 /// alle Widgets neu gebaut werden (siehe [apply]).
 ///
-/// Nur feste Vorgaben statt freier Farbwahl: `base` und `deep` tragen weiße
-/// Schrift und sind als Textfarbe auf hellem wie dunklem Grund lesbar.
+/// Feste Vorgaben plus eine eigene Farbe (Farbton + Sättigung). Bei der
+/// eigenen Farbe wählt die App die Helligkeit selbst ([AppAccent.custom]),
+/// damit `base` und `deep` weiße Schrift tragen und als Textfarbe auf hellem
+/// wie dunklem Grund lesbar bleiben.
 class AppAccent {
   const AppAccent._(this.id,
       {required this.light, required this.base, required this.deep});
@@ -45,10 +49,52 @@ class AppAccent {
       light: Color(0xFF39C66A),
       base: Color(0xFF2D9D54),
       deep: Color(0xFF278849));
-  static const graphite = AppAccent._('graphite',
-      light: Color(0xFFA4AFBD),
-      base: Color(0xFF7B8BA0),
-      deep: Color(0xFF687990));
+  /// Gespeicherter Wert der eigenen Farbe: `custom:H:S` (Farbton 0–359,
+  /// Sättigung 0–100).
+  static const customPrefix = 'custom:';
+
+  /// Startwert der eigenen Farbe (entspricht dem früheren „Graphit").
+  static const defaultCustomHue = 214;
+  static const defaultCustomSaturation = 15;
+
+  static String customId(int hue, int saturation) =>
+      '$customPrefix${hue.clamp(0, 359)}:${saturation.clamp(0, 100)}';
+
+  /// Eigene Farbe aus Farbton (0–359) und Sättigung (0–100). Die Helligkeit
+  /// wird so gesenkt, dass weiße Schrift auf `base` mindestens den Kontrast
+  /// des Standard-Oranges hat (≈ 2,4:1) und `deep` (Akzenttext) ≥ 3:1.
+  factory AppAccent.custom(int hue, int saturation) {
+    final h = hue.clamp(0, 359).toDouble();
+    final sat = saturation.clamp(0, 100) / 100;
+    Color hsl(double l) => HSLColor.fromAHSL(1, h, sat, l).toColor();
+    double onWhite(Color c) => 1.05 / (c.computeLuminance() + 0.05);
+    var l = 0.60;
+    while (l > 0.30 && onWhite(hsl(l)) < 2.4) {
+      l -= 0.01;
+    }
+    var ld = l - 0.06;
+    while (ld > 0.22 && onWhite(hsl(ld)) < 3.0) {
+      ld -= 0.01;
+    }
+    return AppAccent._(customId(hue, saturation),
+        light: hsl(math.min(l + 0.14, 0.78)), base: hsl(l), deep: hsl(ld));
+  }
+
+  bool get isCustom => id.startsWith(customPrefix);
+
+  /// (Farbton, Sättigung) der eigenen Farbe — auch als Startwert des Reglers,
+  /// wenn gerade eine Vorgabe aktiv ist.
+  (int, int) get customHueSaturation {
+    if (isCustom) {
+      final parts = id.substring(customPrefix.length).split(':');
+      if (parts.length == 2) {
+        final h = int.tryParse(parts[0]);
+        final sat = int.tryParse(parts[1]);
+        if (h != null && sat != null) return (h, sat);
+      }
+    }
+    return (defaultCustomHue, defaultCustomSaturation);
+  }
 
   static const values = [
     orange,
@@ -58,14 +104,25 @@ class AppAccent {
     blue,
     teal,
     green,
-    graphite,
   ];
 
   static AppAccent _current = orange;
   static AppAccent get current => _current;
 
-  static AppAccent byId(String? id) =>
-      values.firstWhere((a) => a.id == id, orElse: () => orange);
+  static AppAccent byId(String? id) {
+    if (id != null && id.startsWith(customPrefix)) {
+      final parts = id.substring(customPrefix.length).split(':');
+      final h = parts.isNotEmpty ? int.tryParse(parts[0]) : null;
+      final sat = parts.length > 1 ? int.tryParse(parts[1]) : null;
+      if (h != null && sat != null) return AppAccent.custom(h, sat);
+      return orange;
+    }
+    // Früheres „Graphit" (vor der eigenen Farbe) → gleichwertige eigene Farbe.
+    if (id == 'graphite') {
+      return AppAccent.custom(defaultCustomHue, defaultCustomSaturation);
+    }
+    return values.firstWhere((a) => a.id == id, orElse: () => orange);
+  }
 
   /// Vor dem ersten Build (App-Start), ohne Neuaufbau.
   static void init(String? id) => _current = byId(id);

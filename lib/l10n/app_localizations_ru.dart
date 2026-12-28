@@ -95,12 +95,22 @@ class AppLocalizationsRu extends AppLocalizations {
         'blue': 'Синий',
         'teal': 'Бирюзовый',
         'green': 'Зелёный',
-        'graphite': 'Графитовый',
+        'custom': 'Свой цвет',
         'other': 'Оранжевый',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Оттенок';
+
+  @override
+  String get accentCustomSaturation => 'Насыщенность';
+
+  @override
+  String get accentCustomHint =>
+      'Яркость подбирается автоматически, чтобы текст оставался читаемым.';
 
   @override
   String get recipes => 'Рецепты';

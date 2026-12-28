@@ -94,12 +94,22 @@ class AppLocalizationsCs extends AppLocalizations {
         'blue': 'Modrá',
         'teal': 'Modrozelená',
         'green': 'Zelená',
-        'graphite': 'Grafitová',
+        'custom': 'Vlastní barva',
         'other': 'Oranžová',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Odstín';
+
+  @override
+  String get accentCustomSaturation => 'Sytost';
+
+  @override
+  String get accentCustomHint =>
+      'Jas se upraví automaticky, aby text zůstal čitelný.';
 
   @override
   String get recipes => 'Recepty';

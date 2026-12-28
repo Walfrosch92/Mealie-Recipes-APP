@@ -95,12 +95,22 @@ class AppLocalizationsSv extends AppLocalizations {
         'blue': 'Blå',
         'teal': 'Blågrön',
         'green': 'Grön',
-        'graphite': 'Grafit',
+        'custom': 'Egen färg',
         'other': 'Orange',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Nyans';
+
+  @override
+  String get accentCustomSaturation => 'Mättnad';
+
+  @override
+  String get accentCustomHint =>
+      'Ljusstyrkan justeras automatiskt så att texten förblir läsbar.';
 
   @override
   String get recipes => 'Recept';

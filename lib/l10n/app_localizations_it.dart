@@ -95,12 +95,22 @@ class AppLocalizationsIt extends AppLocalizations {
         'blue': 'Blu',
         'teal': 'Ottanio',
         'green': 'Verde',
-        'graphite': 'Grafite',
+        'custom': 'Colore personalizzato',
         'other': 'Arancione',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Tonalità';
+
+  @override
+  String get accentCustomSaturation => 'Saturazione';
+
+  @override
+  String get accentCustomHint =>
+      'La luminosità viene regolata automaticamente per mantenere il testo leggibile.';
 
   @override
   String get recipes => 'Ricette';

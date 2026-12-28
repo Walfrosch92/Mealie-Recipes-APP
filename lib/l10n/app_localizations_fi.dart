@@ -94,12 +94,22 @@ class AppLocalizationsFi extends AppLocalizations {
         'blue': 'Sininen',
         'teal': 'Sinivihreä',
         'green': 'Vihreä',
-        'graphite': 'Grafiitti',
+        'custom': 'Oma väri',
         'other': 'Oranssi',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Sävy';
+
+  @override
+  String get accentCustomSaturation => 'Kylläisyys';
+
+  @override
+  String get accentCustomHint =>
+      'Kirkkaus säädetään automaattisesti, jotta teksti pysyy luettavana.';
 
   @override
   String get recipes => 'Reseptit';

@@ -94,12 +94,22 @@ class AppLocalizationsHu extends AppLocalizations {
         'blue': 'Kék',
         'teal': 'Kékeszöld',
         'green': 'Zöld',
-        'graphite': 'Grafit',
+        'custom': 'Saját szín',
         'other': 'Narancssárga',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Árnyalat';
+
+  @override
+  String get accentCustomSaturation => 'Telítettség';
+
+  @override
+  String get accentCustomHint =>
+      'A fényerőt az app automatikusan állítja be, hogy a szöveg olvasható maradjon.';
 
   @override
   String get recipes => 'Receptek';

@@ -34,7 +34,7 @@
       "icon": "personalization",
       "title": "Personalization",
       "items": [
-        "You can now choose the app's accent color under Settings → Personalization: orange (default), red, pink, purple, blue, teal, green or graphite. The change applies right away. Warning, delete and success colors, shopping categories, widgets, the watch app and PDFs keep their colors. Thanks to Tom Parkinson for the contribution!"
+        "You can now choose the app's accent color under Settings → Personalization: orange (default), red, pink, purple, blue, teal, green, or your own color with hue and saturation sliders – brightness is adjusted automatically so text stays readable. The change applies right away. Warning, delete and success colors, shopping categories, widgets, the watch app and PDFs keep their colors. Thanks to Tom Parkinson for the contribution!"
       ]
     },
     {

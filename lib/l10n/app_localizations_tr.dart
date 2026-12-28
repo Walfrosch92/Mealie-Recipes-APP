@@ -95,12 +95,22 @@ class AppLocalizationsTr extends AppLocalizations {
         'blue': 'Mavi',
         'teal': 'Camgöbeği',
         'green': 'Yeşil',
-        'graphite': 'Grafit',
+        'custom': 'Özel renk',
         'other': 'Turuncu',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Ton';
+
+  @override
+  String get accentCustomSaturation => 'Doygunluk';
+
+  @override
+  String get accentCustomHint =>
+      'Metnin okunabilir kalması için parlaklık otomatik olarak ayarlanır.';
 
   @override
   String get recipes => 'Tarifler';

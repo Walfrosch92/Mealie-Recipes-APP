@@ -94,12 +94,22 @@ class AppLocalizationsSl extends AppLocalizations {
         'blue': 'Modra',
         'teal': 'Modrozelena',
         'green': 'Zelena',
-        'graphite': 'Grafitna',
+        'custom': 'Lastna barva',
         'other': 'Oranžna',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Odtenek';
+
+  @override
+  String get accentCustomSaturation => 'Nasičenost';
+
+  @override
+  String get accentCustomHint =>
+      'Svetlost se samodejno prilagodi, da besedilo ostane berljivo.';
 
   @override
   String get recipes => 'Recepti';

@@ -94,12 +94,21 @@ class AppLocalizationsZh extends AppLocalizations {
         'blue': '蓝色',
         'teal': '青色',
         'green': '绿色',
-        'graphite': '石墨色',
+        'custom': '自定义颜色',
         'other': '橙色',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => '色相';
+
+  @override
+  String get accentCustomSaturation => '饱和度';
+
+  @override
+  String get accentCustomHint => '亮度会自动调整，以保证文字清晰可读。';
 
   @override
   String get recipes => '食谱';
@@ -5196,12 +5205,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
         'blue': '藍色',
         'teal': '藍綠色',
         'green': '綠色',
-        'graphite': '石墨色',
+        'custom': '自訂顏色',
         'other': '橙色',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => '色相';
+
+  @override
+  String get accentCustomSaturation => '飽和度';
+
+  @override
+  String get accentCustomHint => '亮度會自動調整，以確保文字清晰可讀。';
 
   @override
   String get recipes => '食譜';

@@ -94,12 +94,21 @@ class AppLocalizationsJa extends AppLocalizations {
         'blue': '青',
         'teal': '青緑',
         'green': '緑',
-        'graphite': 'グラファイト',
+        'custom': 'カスタムカラー',
         'other': 'オレンジ',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => '色相';
+
+  @override
+  String get accentCustomSaturation => '彩度';
+
+  @override
+  String get accentCustomHint => '文字が読みやすいように明るさは自動で調整されます。';
 
   @override
   String get recipes => 'レシピ';

@@ -95,12 +95,22 @@ class AppLocalizationsUk extends AppLocalizations {
         'blue': 'Синій',
         'teal': 'Бірюзовий',
         'green': 'Зелений',
-        'graphite': 'Графітовий',
+        'custom': 'Власний колір',
         'other': 'Помаранчевий',
       },
     );
     return '$_temp0';
   }
+
+  @override
+  String get accentCustomHue => 'Відтінок';
+
+  @override
+  String get accentCustomSaturation => 'Насиченість';
+
+  @override
+  String get accentCustomHint =>
+      'Яскравість підбирається автоматично, щоб текст залишався читабельним.';
 
   @override
   String get recipes => 'Рецепти';
