@@ -94,6 +94,7 @@ class AppLocalizationsSl extends AppLocalizations {
         'blue': 'Modra',
         'teal': 'Modrozelena',
         'green': 'Zelena',
+        'graphite': 'Grafitna',
         'custom': 'Lastna barva',
         'other': 'Oranžna',
       },

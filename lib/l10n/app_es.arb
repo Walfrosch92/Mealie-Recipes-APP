@@ -28,7 +28,7 @@
   "themeLight": "Claro",
   "themeDark": "Oscuro",
   "accentColor": "Color de acento",
-  "accentColorName": "{color, select, red{Rojo} pink{Rosa} purple{Morado} blue{Azul} teal{Turquesa} green{Verde} custom{Color personalizado} other{Naranja}}",
+  "accentColorName": "{color, select, red{Rojo} pink{Rosa} purple{Morado} blue{Azul} teal{Turquesa} green{Verde} graphite{Grafito} custom{Color personalizado} other{Naranja}}",
   "accentCustomHue": "Tono",
   "accentCustomSaturation": "Saturación",
   "accentCustomHint": "El brillo se ajusta automáticamente para que el texto siga siendo legible.",

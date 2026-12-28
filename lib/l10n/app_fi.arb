@@ -23,7 +23,7 @@
   "themeLight": "Vaalea",
   "themeDark": "Tumma",
   "accentColor": "Korostusväri",
-  "accentColorName": "{color, select, red{Punainen} pink{Pinkki} purple{Violetti} blue{Sininen} teal{Sinivihreä} green{Vihreä} custom{Oma väri} other{Oranssi}}",
+  "accentColorName": "{color, select, red{Punainen} pink{Pinkki} purple{Violetti} blue{Sininen} teal{Sinivihreä} green{Vihreä} graphite{Grafiitti} custom{Oma väri} other{Oranssi}}",
   "accentCustomHue": "Sävy",
   "accentCustomSaturation": "Kylläisyys",
   "accentCustomHint": "Kirkkaus säädetään automaattisesti, jotta teksti pysyy luettavana.",

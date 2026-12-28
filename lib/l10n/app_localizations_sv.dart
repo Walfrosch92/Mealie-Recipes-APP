@@ -95,6 +95,7 @@ class AppLocalizationsSv extends AppLocalizations {
         'blue': 'Blå',
         'teal': 'Blågrön',
         'green': 'Grön',
+        'graphite': 'Grafit',
         'custom': 'Egen färg',
         'other': 'Orange',
       },

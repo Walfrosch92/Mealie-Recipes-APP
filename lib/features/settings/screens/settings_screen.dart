@@ -2716,8 +2716,8 @@ class _AccentRow extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     final active = AppAccent.byId(current);
     // Alle Kreise in EINER Reihe: pro Kreis höchstens 40 pt (32 pt + Abstand),
-    // auf schmalen iPhones (SE, mini, 12–14: 303–318 pt Platz) etwas kleiner.
-    const count = 8; // 7 Vorgaben + eigene Farbe
+    // auf schmalen iPhones (SE/mini 303 pt, 12–14 318 pt Platz) kleiner.
+    const count = 9; // 8 Vorgaben + eigene Farbe
     assert(AppAccent.values.length + 1 == count);
     late double slot;
     Widget swatch({
@@ -2739,8 +2739,8 @@ class _AccentRow extends StatelessWidget {
               height: slot,
               child: Center(
                 child: Container(
-                  width: slot - 8,
-                  height: slot - 8,
+                  width: math.min(32, slot - 6),
+                  height: math.min(32, slot - 6),
                   decoration:
                       BoxDecoration(shape: BoxShape.circle, gradient: gradient),
                   child: selected
@@ -2804,6 +2804,9 @@ class _AccentRow extends StatelessWidget {
                 onTap: () async {
                   final picked = await showModalBottomSheet<String>(
                     context: context,
+                    // Über der Tab-Leiste öffnen (Tab-Screens liegen in einem
+                    // Branch-Navigator) — sonst verdeckt sie die Knöpfe.
+                    useRootNavigator: true,
                     isScrollControlled: true,
                     builder: (_) => _CustomAccentSheet(initial: active),
                   );

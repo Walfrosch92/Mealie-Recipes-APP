@@ -95,6 +95,7 @@ class AppLocalizationsTr extends AppLocalizations {
         'blue': 'Mavi',
         'teal': 'Camgöbeği',
         'green': 'Yeşil',
+        'graphite': 'Grafit',
         'custom': 'Özel renk',
         'other': 'Turuncu',
       },

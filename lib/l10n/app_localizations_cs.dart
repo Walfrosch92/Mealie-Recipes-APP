@@ -94,6 +94,7 @@ class AppLocalizationsCs extends AppLocalizations {
         'blue': 'Modrá',
         'teal': 'Modrozelená',
         'green': 'Zelená',
+        'graphite': 'Grafitová',
         'custom': 'Vlastní barva',
         'other': 'Oranžová',
       },

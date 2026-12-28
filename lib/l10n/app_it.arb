@@ -23,7 +23,7 @@
   "themeLight": "Chiaro",
   "themeDark": "Scuro",
   "accentColor": "Colore principale",
-  "accentColorName": "{color, select, red{Rosso} pink{Rosa} purple{Viola} blue{Blu} teal{Ottanio} green{Verde} custom{Colore personalizzato} other{Arancione}}",
+  "accentColorName": "{color, select, red{Rosso} pink{Rosa} purple{Viola} blue{Blu} teal{Ottanio} green{Verde} graphite{Grafite} custom{Colore personalizzato} other{Arancione}}",
   "accentCustomHue": "Tonalità",
   "accentCustomSaturation": "Saturazione",
   "accentCustomHint": "La luminosità viene regolata automaticamente per mantenere il testo leggibile.",

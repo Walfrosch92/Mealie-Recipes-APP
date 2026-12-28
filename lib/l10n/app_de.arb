@@ -28,7 +28,7 @@
   "themeLight": "Hell",
   "themeDark": "Dunkel",
   "accentColor": "Akzentfarbe",
-  "accentColorName": "{color, select, red{Rot} pink{Rosa} purple{Lila} blue{Blau} teal{Petrol} green{Grün} custom{Eigene Farbe} other{Orange}}",
+  "accentColorName": "{color, select, red{Rot} pink{Rosa} purple{Lila} blue{Blau} teal{Petrol} green{Grün} graphite{Graphit} custom{Eigene Farbe} other{Orange}}",
   "accentCustomHue": "Farbton",
   "accentCustomSaturation": "Sättigung",
   "accentCustomHint": "Die Helligkeit passt die App automatisch an, damit Schrift lesbar bleibt.",

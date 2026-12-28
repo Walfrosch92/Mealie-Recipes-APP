@@ -23,7 +23,7 @@
   "themeLight": "Lys",
   "themeDark": "Mørk",
   "accentColor": "Aksentfarge",
-  "accentColorName": "{color, select, red{Rød} pink{Rosa} purple{Lilla} blue{Blå} teal{Blågrønn} green{Grønn} custom{Egen farge} other{Oransje}}",
+  "accentColorName": "{color, select, red{Rød} pink{Rosa} purple{Lilla} blue{Blå} teal{Blågrønn} green{Grønn} graphite{Grafitt} custom{Egen farge} other{Oransje}}",
   "accentCustomHue": "Fargetone",
   "accentCustomSaturation": "Metning",
   "accentCustomHint": "Lysstyrken justeres automatisk slik at teksten forblir lesbar.",

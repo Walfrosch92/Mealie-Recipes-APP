@@ -95,6 +95,7 @@ class AppLocalizationsRu extends AppLocalizations {
         'blue': 'Синий',
         'teal': 'Бирюзовый',
         'green': 'Зелёный',
+        'graphite': 'Графитовый',
         'custom': 'Свой цвет',
         'other': 'Оранжевый',
       },

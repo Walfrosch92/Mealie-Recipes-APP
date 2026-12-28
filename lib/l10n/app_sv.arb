@@ -23,7 +23,7 @@
   "themeLight": "Ljust",
   "themeDark": "Mörkt",
   "accentColor": "Accentfärg",
-  "accentColorName": "{color, select, red{Röd} pink{Rosa} purple{Lila} blue{Blå} teal{Blågrön} green{Grön} custom{Egen färg} other{Orange}}",
+  "accentColorName": "{color, select, red{Röd} pink{Rosa} purple{Lila} blue{Blå} teal{Blågrön} green{Grön} graphite{Grafit} custom{Egen färg} other{Orange}}",
   "accentCustomHue": "Nyans",
   "accentCustomSaturation": "Mättnad",
   "accentCustomHint": "Ljusstyrkan justeras automatiskt så att texten förblir läsbar.",

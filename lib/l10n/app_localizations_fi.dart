@@ -94,6 +94,7 @@ class AppLocalizationsFi extends AppLocalizations {
         'blue': 'Sininen',
         'teal': 'Sinivihreä',
         'green': 'Vihreä',
+        'graphite': 'Grafiitti',
         'custom': 'Oma väri',
         'other': 'Oranssi',
       },

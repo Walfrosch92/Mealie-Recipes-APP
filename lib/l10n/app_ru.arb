@@ -23,7 +23,7 @@
   "themeLight": "Светлая",
   "themeDark": "Темная",
   "accentColor": "Цвет акцента",
-  "accentColorName": "{color, select, red{Красный} pink{Розовый} purple{Фиолетовый} blue{Синий} teal{Бирюзовый} green{Зелёный} custom{Свой цвет} other{Оранжевый}}",
+  "accentColorName": "{color, select, red{Красный} pink{Розовый} purple{Фиолетовый} blue{Синий} teal{Бирюзовый} green{Зелёный} graphite{Графитовый} custom{Свой цвет} other{Оранжевый}}",
   "accentCustomHue": "Оттенок",
   "accentCustomSaturation": "Насыщенность",
   "accentCustomHint": "Яркость подбирается автоматически, чтобы текст оставался читаемым.",

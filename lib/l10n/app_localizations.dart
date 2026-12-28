@@ -276,7 +276,7 @@ abstract class AppLocalizations {
   /// No description provided for @accentColorName.
   ///
   /// In en, this message translates to:
-  /// **'{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} custom{Custom color} other{Orange}}'**
+  /// **'{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} graphite{Graphite} custom{Custom color} other{Orange}}'**
   String accentColorName(String color);
 
   /// No description provided for @accentCustomHue.

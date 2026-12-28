@@ -96,6 +96,7 @@ class AppLocalizationsPt extends AppLocalizations {
         'blue': 'Azul',
         'teal': 'Turquesa',
         'green': 'Verde',
+        'graphite': 'Grafite',
         'custom': 'Cor personalizada',
         'other': 'Laranja',
       },

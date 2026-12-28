@@ -95,6 +95,7 @@ class AppLocalizationsDe extends AppLocalizations {
         'blue': 'Blau',
         'teal': 'Petrol',
         'green': 'Grün',
+        'graphite': 'Graphit',
         'custom': 'Eigene Farbe',
         'other': 'Orange',
       },

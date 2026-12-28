@@ -23,7 +23,7 @@
   "themeLight": "Svetlo",
   "themeDark": "Temno",
   "accentColor": "Barva poudarkov",
-  "accentColorName": "{color, select, red{Rdeča} pink{Rožnata} purple{Vijolična} blue{Modra} teal{Modrozelena} green{Zelena} custom{Lastna barva} other{Oranžna}}",
+  "accentColorName": "{color, select, red{Rdeča} pink{Rožnata} purple{Vijolična} blue{Modra} teal{Modrozelena} green{Zelena} graphite{Grafitna} custom{Lastna barva} other{Oranžna}}",
   "accentCustomHue": "Odtenek",
   "accentCustomSaturation": "Nasičenost",
   "accentCustomHint": "Svetlost se samodejno prilagodi, da besedilo ostane berljivo.",

@@ -95,6 +95,7 @@ class AppLocalizationsDa extends AppLocalizations {
         'blue': 'Blå',
         'teal': 'Blågrøn',
         'green': 'Grøn',
+        'graphite': 'Grafit',
         'custom': 'Egen farve',
         'other': 'Orange',
       },

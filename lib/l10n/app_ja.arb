@@ -23,7 +23,7 @@
   "themeLight": "ライト",
   "themeDark": "ダーク",
   "accentColor": "アクセントカラー",
-  "accentColorName": "{color, select, red{赤} pink{ピンク} purple{紫} blue{青} teal{青緑} green{緑} custom{カスタムカラー} other{オレンジ}}",
+  "accentColorName": "{color, select, red{赤} pink{ピンク} purple{紫} blue{青} teal{青緑} green{緑} graphite{グラファイト} custom{カスタムカラー} other{オレンジ}}",
   "accentCustomHue": "色相",
   "accentCustomSaturation": "彩度",
   "accentCustomHint": "文字が読みやすいように明るさは自動で調整されます。",

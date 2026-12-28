@@ -23,7 +23,7 @@
   "themeLight": "Aydınlık",
   "themeDark": "Koyu",
   "accentColor": "Vurgu rengi",
-  "accentColorName": "{color, select, red{Kırmızı} pink{Pembe} purple{Mor} blue{Mavi} teal{Camgöbeği} green{Yeşil} custom{Özel renk} other{Turuncu}}",
+  "accentColorName": "{color, select, red{Kırmızı} pink{Pembe} purple{Mor} blue{Mavi} teal{Camgöbeği} green{Yeşil} graphite{Grafit} custom{Özel renk} other{Turuncu}}",
   "accentCustomHue": "Ton",
   "accentCustomSaturation": "Doygunluk",
   "accentCustomHint": "Metnin okunabilir kalması için parlaklık otomatik olarak ayarlanır.",

@@ -94,6 +94,7 @@ class AppLocalizationsNl extends AppLocalizations {
         'blue': 'Blauw',
         'teal': 'Blauwgroen',
         'green': 'Groen',
+        'graphite': 'Grafiet',
         'custom': 'Eigen kleur',
         'other': 'Oranje',
       },

@@ -95,6 +95,7 @@ class AppLocalizationsNb extends AppLocalizations {
         'blue': 'Blå',
         'teal': 'Blågrønn',
         'green': 'Grønn',
+        'graphite': 'Grafitt',
         'custom': 'Egen farge',
         'other': 'Oransje',
       },

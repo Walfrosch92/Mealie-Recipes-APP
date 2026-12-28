@@ -49,11 +49,16 @@ class AppAccent {
       light: Color(0xFF39C66A),
       base: Color(0xFF2D9D54),
       deep: Color(0xFF278849));
+  static const graphite = AppAccent._('graphite',
+      light: Color(0xFFA4AFBD),
+      base: Color(0xFF7B8BA0),
+      deep: Color(0xFF687990));
+
   /// Gespeicherter Wert der eigenen Farbe: `custom:H:S` (Farbton 0–359,
   /// Sättigung 0–100).
   static const customPrefix = 'custom:';
 
-  /// Startwert der eigenen Farbe (entspricht dem früheren „Graphit").
+  /// Startwert der Regler für die eigene Farbe (Farbton/Sättigung wie Graphit).
   static const defaultCustomHue = 214;
   static const defaultCustomSaturation = 15;
 
@@ -104,6 +109,7 @@ class AppAccent {
     blue,
     teal,
     green,
+    graphite,
   ];
 
   static AppAccent _current = orange;
@@ -116,10 +122,6 @@ class AppAccent {
       final sat = parts.length > 1 ? int.tryParse(parts[1]) : null;
       if (h != null && sat != null) return AppAccent.custom(h, sat);
       return orange;
-    }
-    // Früheres „Graphit" (vor der eigenen Farbe) → gleichwertige eigene Farbe.
-    if (id == 'graphite') {
-      return AppAccent.custom(defaultCustomHue, defaultCustomSaturation);
     }
     return values.firstWhere((a) => a.id == id, orElse: () => orange);
   }

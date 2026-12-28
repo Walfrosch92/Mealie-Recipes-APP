@@ -94,6 +94,7 @@ class AppLocalizationsJa extends AppLocalizations {
         'blue': '青',
         'teal': '青緑',
         'green': '緑',
+        'graphite': 'グラファイト',
         'custom': 'カスタムカラー',
         'other': 'オレンジ',
       },

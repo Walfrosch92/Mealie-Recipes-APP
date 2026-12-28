@@ -95,6 +95,7 @@ class AppLocalizationsUk extends AppLocalizations {
         'blue': 'Синій',
         'teal': 'Бірюзовий',
         'green': 'Зелений',
+        'graphite': 'Графітовий',
         'custom': 'Власний колір',
         'other': 'Помаранчевий',
       },

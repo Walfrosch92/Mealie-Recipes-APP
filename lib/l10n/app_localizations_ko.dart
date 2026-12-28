@@ -94,6 +94,7 @@ class AppLocalizationsKo extends AppLocalizations {
         'blue': '파란색',
         'teal': '청록색',
         'green': '초록색',
+        'graphite': '흑연색',
         'custom': '사용자 지정 색상',
         'other': '주황색',
       },

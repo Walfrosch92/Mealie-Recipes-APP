@@ -94,6 +94,7 @@ class AppLocalizationsHu extends AppLocalizations {
         'blue': 'Kék',
         'teal': 'Kékeszöld',
         'green': 'Zöld',
+        'graphite': 'Grafit',
         'custom': 'Saját szín',
         'other': 'Narancssárga',
       },

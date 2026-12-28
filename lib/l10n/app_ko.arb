@@ -23,7 +23,7 @@
   "themeLight": "라이트",
   "themeDark": "다크",
   "accentColor": "강조 색상",
-  "accentColorName": "{color, select, red{빨간색} pink{분홍색} purple{보라색} blue{파란색} teal{청록색} green{초록색} custom{사용자 지정 색상} other{주황색}}",
+  "accentColorName": "{color, select, red{빨간색} pink{분홍색} purple{보라색} blue{파란색} teal{청록색} green{초록색} graphite{흑연색} custom{사용자 지정 색상} other{주황색}}",
   "accentCustomHue": "색조",
   "accentCustomSaturation": "채도",
   "accentCustomHint": "텍스트가 잘 보이도록 밝기가 자동으로 조정됩니다.",
