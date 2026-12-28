@@ -2822,8 +2822,8 @@ class _AccentRow extends StatelessWidget {
 }
 
 /// Regler für die eigene Akzentfarbe: Farbton + Sättigung, Helligkeit
-/// bestimmt [AppAccent.custom] (Lesbarkeit). Vorschau lokal — übernommen
-/// (und die App neu gefärbt) wird erst mit „Anwenden".
+/// bestimmt [AppAccent.custom] (Lesbarkeit). Regler und Übernehmen-Knopf
+/// zeigen die Farbe live — die App färbt sich erst mit „Übernehmen" um.
 class _CustomAccentSheet extends StatefulWidget {
   final AppAccent initial;
   const _CustomAccentSheet({required this.initial});
@@ -2874,31 +2874,6 @@ class _CustomAccentSheetState extends State<_CustomAccentSheet> {
                     fontSize: 18,
                     fontWeight: FontWeight.w800)),
             const SizedBox(height: 16),
-            // Vorschau: Knopf mit weißer Schrift + Akzenttext.
-            Row(
-              children: [
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-                  decoration: BoxDecoration(
-                    gradient: preview.gradient,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(l.apply,
-                      style: const TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.w700)),
-                ),
-                const SizedBox(width: 16),
-                Icon(Icons.star_rounded, color: preview.base),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(l.accentColor,
-                      style: TextStyle(
-                          color: preview.deep, fontWeight: FontWeight.w700)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
             Text(l.accentCustomHue, style: label()),
             const SizedBox(height: 8),
             gradientBar([
