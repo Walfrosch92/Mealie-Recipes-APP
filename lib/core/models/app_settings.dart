@@ -130,6 +130,10 @@ class AppSettings {
   /// Akzentfarbe (AppAccent.id), Standard 'orange'.
   final String accentColor;
 
+  /// Schriftgröße der ganzen App als Faktor auf die Systemschrift
+  /// (1.0 = bisherige Größe, Standard). Siehe [kTextScaleOptions].
+  final double textScale;
+
   /// Zutaten mit exakter Rezeptmenge zur Einkaufsliste hinzufügen
   /// (z. B. „200 g Butter") statt als 1x ganze Einheit („1 Butter").
   final bool addExactQuantities;
@@ -204,6 +208,7 @@ class AppSettings {
     this.moreTilesOrder = const [],
     this.themeMode = 'system',
     this.accentColor = 'orange',
+    this.textScale = 1.0,
     this.addExactQuantities = false,
     this.isGuestMode = false,
     this.remindToShopEnabled = false,
@@ -336,6 +341,7 @@ class AppSettings {
     List<String>? moreTilesOrder,
     String? themeMode,
     String? accentColor,
+    double? textScale,
     bool? addExactQuantities,
     bool? isGuestMode,
     bool? remindToShopEnabled,
@@ -388,6 +394,7 @@ class AppSettings {
       moreTilesOrder: moreTilesOrder ?? this.moreTilesOrder,
       themeMode: themeMode ?? this.themeMode,
       accentColor: accentColor ?? this.accentColor,
+      textScale: textScale ?? this.textScale,
       addExactQuantities: addExactQuantities ?? this.addExactQuantities,
       isGuestMode: isGuestMode ?? this.isGuestMode,
       remindToShopEnabled: remindToShopEnabled ?? this.remindToShopEnabled,

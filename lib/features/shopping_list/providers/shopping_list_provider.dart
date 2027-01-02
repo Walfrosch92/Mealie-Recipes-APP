@@ -37,6 +37,11 @@ import 'shopping_lists_provider.dart';
 
 final shoppingOfflineProvider = StateProvider<bool>((ref) => false);
 
+/// Vollbild der Einkaufsliste (⋮-Menü): blendet Eingabe, Kategorie-Chips,
+/// „Einkauf abschließen“ und die Tab-Leiste aus (app.dart _TabShell) und
+/// zeigt kompaktere Zeilen. Nur für die laufende Sitzung.
+final shoppingFullscreenProvider = StateProvider<bool>((ref) => false);
+
 /// Offline und für die aktive Liste liegt nichts im Cache — die Liste ist
 /// also UNBEKANNT, nicht leer. Die UI zeigt dann einen Offline-Hinweis statt
 /// „Einkauf erledigt" (Issue #40).

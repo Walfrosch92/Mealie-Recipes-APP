@@ -84,6 +84,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get accentColor => '강조 색상';
 
   @override
+  String get textSize => '글자 크기';
+
+  @override
+  String get textSizeDefault => '기본';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5077,6 +5083,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => '모든 항목 선택';
+
+  @override
+  String get shoppingFullscreen => '전체 화면';
+
+  @override
+  String get shoppingFullscreenExit => '전체 화면 종료';
 
   @override
   String get shoppingUncheckAll => '모든 항목 선택 해제';

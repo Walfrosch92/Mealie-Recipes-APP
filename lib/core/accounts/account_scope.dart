@@ -38,6 +38,7 @@ const Set<String> kDevicePrefsKeys = {
   'enableCriticalAlerts',
   'themeMode',
   'accentColor',
+  'textScale',
   'offlineRecipeImages',
   'hideMealDiceAutoHint',
   // Reine Anzeige-Zustände.

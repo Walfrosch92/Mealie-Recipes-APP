@@ -85,6 +85,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accentColor => 'Colore principale';
 
   @override
+  String get textSize => 'Dimensione del testo';
+
+  @override
+  String get textSizeDefault => 'Predefinita';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5271,6 +5277,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => 'Seleziona Tutti Gli Elementi';
+
+  @override
+  String get shoppingFullscreen => 'Schermo intero';
+
+  @override
+  String get shoppingFullscreenExit => 'Esci da schermo intero';
 
   @override
   String get shoppingUncheckAll => 'Deseleziona tutti gli elementi';

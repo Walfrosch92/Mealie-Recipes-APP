@@ -85,6 +85,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get accentColor => 'Колір акценту';
 
   @override
+  String get textSize => 'Розмір тексту';
+
+  @override
+  String get textSizeDefault => 'За замовчуванням';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5304,6 +5310,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => 'Відмітити всі елементи';
+
+  @override
+  String get shoppingFullscreen => 'Повноекранний режим';
+
+  @override
+  String get shoppingFullscreenExit => 'Вийти з повноекранного режиму';
 
   @override
   String get shoppingUncheckAll => 'Зняти відмітку з усіх елементів';

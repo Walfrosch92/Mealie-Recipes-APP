@@ -84,6 +84,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get accentColor => 'Korostusväri';
 
   @override
+  String get textSize => 'Tekstin koko';
+
+  @override
+  String get textSizeDefault => 'Oletus';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5248,6 +5254,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => 'Valitse kaikki kohteet';
+
+  @override
+  String get shoppingFullscreen => 'Koko näyttö';
+
+  @override
+  String get shoppingFullscreenExit => 'Poistu koko näytöstä';
 
   @override
   String get shoppingUncheckAll => 'Poista valinta kaikista kohdista';

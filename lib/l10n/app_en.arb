@@ -42,6 +42,11 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "accentColor": "Accent color",
+  "textSize": "Text size",
+  "textSizeDefault": "Default",
+  "@textSize": {
+    "description": "Settings → Personalization: app-wide text size (factor on system text size)"
+  },
   "accentColorName": "{color, select, red{Red} pink{Pink} purple{Purple} blue{Blue} teal{Teal} green{Green} graphite{Graphite} custom{Custom color} other{Orange}}",
   "@accentColorName": {
     "placeholders": {
@@ -3364,6 +3369,8 @@
   "unitSystemHint": "Display only – the recipe itself stays unchanged. Like the Mealie web app, the choice applies to all recipes on this device.",
   "unitSystemUnavailable": "None of this recipe's units can be converted. Conversion needs a standardization on the unit in Mealie (Foods & Units → unit → Standardization).",
   "shoppingCheckAll": "Check All Items",
+  "shoppingFullscreen": "Full screen",
+  "shoppingFullscreenExit": "Exit full screen",
   "shoppingUncheckAll": "Uncheck All Items",
   "shoppingDeleteChecked": "Delete Checked",
   "shoppingCheckAllConfirm": "Are you sure you want to check all items?",
@@ -3416,7 +3423,13 @@
   "moveToListTitle": "Move to which list?",
   "@moveToListTitle": {},
   "movedToList": "Moved to {list}",
-  "@movedToList": {"placeholders": {"list": {"type": "String"}}},
+  "@movedToList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
   "moveToListOffline": "Moving needs an internet connection.",
   "@moveToListOffline": {},
   "finderOnHandModeHint": "Nothing selected – showing recipes you can make with your ingredients on hand. Select ingredients or tools to search for something specific.",

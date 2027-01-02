@@ -83,7 +83,8 @@ class _ImportLanguageSheetState extends State<_ImportLanguageSheet> {
       child: Padding(
         // Tastatur-Inset: sonst verdeckt sie das Suchfeld.
         padding:
-            EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+            EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

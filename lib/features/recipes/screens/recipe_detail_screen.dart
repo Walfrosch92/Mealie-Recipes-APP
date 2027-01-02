@@ -2291,7 +2291,8 @@ class _PlanSheetState extends ConsumerState<_PlanSheet> {
         dateFmt.format(weekStart), dateFmt.format(addDays(weekStart, 6)));
     return Padding(
       padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
+        bottom: MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom,
         left: 16,
         right: 16,
         top: 16,

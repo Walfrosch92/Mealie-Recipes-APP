@@ -84,6 +84,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get accentColor => 'Barva zvýraznění';
 
   @override
+  String get textSize => 'Velikost písma';
+
+  @override
+  String get textSizeDefault => 'Výchozí';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5297,6 +5303,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => 'Vybrat všechny položky';
+
+  @override
+  String get shoppingFullscreen => 'Celá obrazovka';
+
+  @override
+  String get shoppingFullscreenExit => 'Ukončit celou obrazovku';
 
   @override
   String get shoppingUncheckAll => 'Zrušit výběr všech položek';

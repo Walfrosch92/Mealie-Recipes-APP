@@ -84,6 +84,12 @@ class AppLocalizationsSl extends AppLocalizations {
   String get accentColor => 'Barva poudarkov';
 
   @override
+  String get textSize => 'Velikost besedila';
+
+  @override
+  String get textSizeDefault => 'Privzeto';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5305,6 +5311,12 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => 'Označi vse postavke';
+
+  @override
+  String get shoppingFullscreen => 'Celozaslonski način';
+
+  @override
+  String get shoppingFullscreenExit => 'Zapri celozaslonski način';
 
   @override
   String get shoppingUncheckAll => 'Odznači vse postavke';

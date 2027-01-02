@@ -85,6 +85,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get accentColor => 'Vurgu rengi';
 
   @override
+  String get textSize => 'Yazı boyutu';
+
+  @override
+  String get textSizeDefault => 'Varsayılan';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5247,6 +5253,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => 'Tüm Öğeleri Kontrol Et';
+
+  @override
+  String get shoppingFullscreen => 'Tam ekran';
+
+  @override
+  String get shoppingFullscreenExit => 'Tam ekrandan çık';
 
   @override
   String get shoppingUncheckAll => 'Tüm Ögelerin İşaretini Kaldır';

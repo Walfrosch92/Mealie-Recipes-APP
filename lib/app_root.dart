@@ -6,7 +6,8 @@ import 'app.dart';
 import 'core/accounts/account_storage.dart';
 import 'core/accounts/account_transition.dart';
 import 'core/api/api_service.dart';
-import 'core/providers/settings_provider.dart' show initialThemeModeProvider;
+import 'core/providers/settings_provider.dart'
+    show initialThemeModeProvider, initialTextScaleProvider, normalizeTextScale;
 import 'core/services/local_cache.dart';
 import 'core/services/recipe_image_store.dart';
 import 'features/auth/providers/biometric_lock_provider.dart';
@@ -82,6 +83,9 @@ Future<Widget> buildAppScope(
       // Gleicher Key wie settings_provider._kThemeMode.
       initialThemeModeProvider
           .overrideWithValue(prefs.getString('themeMode') ?? 'system'),
+      // Gleicher Key wie settings_provider._kTextScale.
+      initialTextScaleProvider.overrideWithValue(
+          normalizeTextScale(prefs.getDouble('textScale'))),
       initialLocationProvider.overrideWithValue(startLocation),
       initialCookingSessionsProvider.overrideWithValue(cookingSessions),
       initialCollapsedDetailSectionsProvider.overrideWithValue(

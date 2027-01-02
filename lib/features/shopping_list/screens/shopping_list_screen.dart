@@ -440,6 +440,9 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
     final isOffline = ref.watch(shoppingOfflineProvider);
     final cacheMissing = ref.watch(shoppingCacheMissingProvider);
     final listNote = ref.watch(activeShoppingListNoteProvider);
+    final fullscreen = ref.watch(shoppingFullscreenProvider);
+    // Im Vollbild ist keine Tab-Leiste da, die Platz braucht.
+    final tabBarH = fullscreen ? 0.0 : GlassTabBar.heightOf(context);
     // Kataloge für die Autovervollständigung (cache-first, offline-fähig).
     // Foods im Eingabefeld, Einheiten im aufklappbaren Detail-Feld.
     final foodOptions =
@@ -469,308 +472,354 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
       _openSyncSheet(context);
     });
 
-    return Scaffold(
-      backgroundColor: context.appBg,
-      appBar: AppBar(
-        title: Row(
-          children: [
-            // Name der aktiven Liste statt „Einkaufsliste" (Emoji bleibt).
-            Flexible(
-              child: Text(
-                shoppingTitleWithName(
-                    l.shoppingList, ref.watch(activeShoppingListNameProvider)),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            if (isOffline) ...[
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: AppTokens.accent.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(AppTokens.rXs),
+    return PopScope(
+      // Zurück (Android) beendet zuerst das Vollbild.
+      canPop: !fullscreen,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && fullscreen) {
+          ref.read(shoppingFullscreenProvider.notifier).state = false;
+        }
+      },
+      child: Scaffold(
+        backgroundColor: context.appBg,
+        appBar: AppBar(
+          title: Row(
+            children: [
+              // Name der aktiven Liste statt „Einkaufsliste" (Emoji bleibt).
+              Flexible(
+                child: Text(
+                  shoppingTitleWithName(l.shoppingList,
+                      ref.watch(activeShoppingListNameProvider)),
+                  overflow: TextOverflow.ellipsis,
                 ),
-                child: Text(l.offlineBadge,
-                    style: TextStyle(
-                        color: AppTokens.accentDeep,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600)),
               ),
+              if (isOffline) ...[
+                const SizedBox(width: 8),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: AppTokens.accent.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(AppTokens.rXs),
+                  ),
+                  child: Text(l.offlineBadge,
+                      style: TextStyle(
+                          color: AppTokens.accentDeep,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600)),
+                ),
+              ],
             ],
+          ),
+          actions: [
+            // Suche erst bei langen Listen; offen bleibt sie sichtbar, damit
+            // sie sich auch schließen lässt, wenn die Liste schrumpft.
+            if (_searchOpen ||
+                (listAsync.valueOrNull?.length ?? 0) > _kSearchMinItems)
+              IconButton(
+                tooltip: _searchOpen ? l.close : l.search,
+                icon: Icon(
+                    _searchOpen
+                        ? Icons.search_off_rounded
+                        : Icons.search_rounded,
+                    color: _searchOpen ? AppTokens.accentDeep : context.appFg),
+                onPressed: _toggleSearch,
+              ),
+            IconButton(
+              tooltip: AppLocalizations.of(context)!.reload,
+              icon: Icon(Icons.refresh_rounded, color: context.appFg),
+              onPressed: () async {
+                // Kataloge mit anstoßen (cache-first: still im Hintergrund),
+                // damit neue Webapp-Foods/-Einheiten als Vorschläge auftauchen.
+                ref.invalidate(foodsCatalogProvider);
+                ref.invalidate(unitsCatalogProvider);
+                await ref.read(shoppingLabelsProvider.notifier).reload();
+                await ref.read(shoppingListProvider.notifier).refresh();
+              },
+            ),
+            if (fullscreen)
+              IconButton(
+                tooltip: l.shoppingFullscreenExit,
+                icon: Icon(Icons.fullscreen_exit_rounded,
+                    color: AppTokens.accentDeep),
+                onPressed: () =>
+                    ref.read(shoppingFullscreenProvider.notifier).state = false,
+              ),
+            // ⋮: Liste wechseln, archivierte Listen, Import (Apple
+            // Erinnerungen bzw. Google Tasks). „Neu laden" bleibt draußen.
+            PopupMenuButton<String>(
+              icon: Icon(Icons.more_vert_rounded, color: context.appFg),
+              color: context.appCard,
+              onSelected: (v) {
+                switch (v) {
+                  case 'switch':
+                    showShoppingListSwitchSheet(context);
+                  case 'archived':
+                    context.push('/shopping/archived');
+                  case 'import':
+                    _openTaskImport(context);
+                  case 'print':
+                    printShoppingList(
+                      title: ref.read(activeShoppingListNameProvider) ??
+                          l.shoppingList.replaceFirst(RegExp(r'^\S+\s+'), ''),
+                      items: ref.read(shoppingListProvider).valueOrNull ??
+                          const [],
+                      otherLabel: l.unlabeledCategory,
+                    );
+                  case 'checkAll':
+                    _confirmSetAllChecked(context, l, true);
+                  case 'uncheckAll':
+                    _confirmSetAllChecked(context, l, false);
+                  case 'deleteChecked':
+                    _showArchiveConfirm(context, l);
+                  case 'fullscreen':
+                    FocusScope.of(context).unfocus();
+                    ref.read(shoppingFullscreenProvider.notifier).state =
+                        !fullscreen;
+                }
+              },
+              itemBuilder: (_) => [
+                // Wie das ⋮-Menü der Webapp; nur sichtbar, wenn es etwas gibt.
+                if (_hasItems(checked: false))
+                  _menuItem(context, 'checkAll', Icons.done_all_rounded,
+                      l.shoppingCheckAll),
+                if (_hasItems(checked: true)) ...[
+                  _menuItem(context, 'uncheckAll', Icons.remove_done_rounded,
+                      l.shoppingUncheckAll),
+                  _menuItem(context, 'deleteChecked',
+                      Icons.delete_sweep_outlined, l.shoppingDeleteChecked),
+                ],
+                // Vollbild zum Einkaufen: nur Liste + Abhaken, kompakte Zeilen.
+                fullscreen
+                    ? _menuItem(context, 'fullscreen',
+                        Icons.fullscreen_exit_rounded, l.shoppingFullscreenExit)
+                    : _menuItem(context, 'fullscreen', Icons.fullscreen_rounded,
+                        l.shoppingFullscreen),
+                const PopupMenuDivider(),
+                _menuItem(context, 'switch', Icons.swap_horiz_rounded,
+                    l.switchListTitle),
+                // Menü hat eigene Symbole → führendes Emoji des Titels weg.
+                _menuItem(context, 'archived', Icons.inventory_2_outlined,
+                    l.archivedLists.replaceFirst(RegExp(r'^\S+\s+'), '')),
+                // Apple Erinnerungen (iOS) / Google Tasks (Android) — unter
+                // Windows nicht verfügbar.
+                if (PlatformFeatures.taskImport)
+                  _menuItem(context, 'import', Icons.move_to_inbox_outlined,
+                      l.importMenuAction),
+                // Desktop: Einkaufsliste drucken (System-Druckdialog).
+                if (PlatformFeatures.webAppTools)
+                  _menuItem(
+                      context, 'print', Icons.print_rounded, l.printAction),
+              ],
+            ),
           ],
         ),
-        actions: [
-          // Suche erst bei langen Listen; offen bleibt sie sichtbar, damit
-          // sie sich auch schließen lässt, wenn die Liste schrumpft.
-          if (_searchOpen ||
-              (listAsync.valueOrNull?.length ?? 0) > _kSearchMinItems)
-            IconButton(
-              tooltip: _searchOpen ? l.close : l.search,
-              icon: Icon(
-                  _searchOpen ? Icons.search_off_rounded : Icons.search_rounded,
-                  color: _searchOpen ? AppTokens.accentDeep : context.appFg),
-              onPressed: _toggleSearch,
-            ),
-          IconButton(
-            tooltip: AppLocalizations.of(context)!.reload,
-            icon: Icon(Icons.refresh_rounded, color: context.appFg),
-            onPressed: () async {
-              // Kataloge mit anstoßen (cache-first: still im Hintergrund),
-              // damit neue Webapp-Foods/-Einheiten als Vorschläge auftauchen.
-              ref.invalidate(foodsCatalogProvider);
-              ref.invalidate(unitsCatalogProvider);
-              await ref.read(shoppingLabelsProvider.notifier).reload();
-              await ref.read(shoppingListProvider.notifier).refresh();
-            },
-          ),
-          // ⋮: Liste wechseln, archivierte Listen, Import (Apple
-          // Erinnerungen bzw. Google Tasks). „Neu laden" bleibt draußen.
-          PopupMenuButton<String>(
-            icon: Icon(Icons.more_vert_rounded, color: context.appFg),
-            color: context.appCard,
-            onSelected: (v) {
-              switch (v) {
-                case 'switch':
-                  showShoppingListSwitchSheet(context);
-                case 'archived':
-                  context.push('/shopping/archived');
-                case 'import':
-                  _openTaskImport(context);
-                case 'print':
-                  printShoppingList(
-                    title: ref.read(activeShoppingListNameProvider) ??
-                        l.shoppingList.replaceFirst(RegExp(r'^\S+\s+'), ''),
-                    items:
-                        ref.read(shoppingListProvider).valueOrNull ?? const [],
-                    otherLabel: l.unlabeledCategory,
-                  );
-                case 'checkAll':
-                  _confirmSetAllChecked(context, l, true);
-                case 'uncheckAll':
-                  _confirmSetAllChecked(context, l, false);
-                case 'deleteChecked':
-                  _showArchiveConfirm(context, l);
-              }
-            },
-            itemBuilder: (_) => [
-              // Wie das ⋮-Menü der Webapp; nur sichtbar, wenn es etwas gibt.
-              if (_hasItems(checked: false))
-                _menuItem(context, 'checkAll', Icons.done_all_rounded,
-                    l.shoppingCheckAll),
-              if (_hasItems(checked: true)) ...[
-                _menuItem(context, 'uncheckAll', Icons.remove_done_rounded,
-                    l.shoppingUncheckAll),
-                _menuItem(context, 'deleteChecked', Icons.delete_sweep_outlined,
-                    l.shoppingDeleteChecked),
-              ],
-              if (_hasItems(checked: false) || _hasItems(checked: true))
-                const PopupMenuDivider(),
-              _menuItem(context, 'switch', Icons.swap_horiz_rounded,
-                  l.switchListTitle),
-              // Menü hat eigene Symbole → führendes Emoji des Titels weg.
-              _menuItem(context, 'archived', Icons.inventory_2_outlined,
-                  l.archivedLists.replaceFirst(RegExp(r'^\S+\s+'), '')),
-              // Apple Erinnerungen (iOS) / Google Tasks (Android) — unter
-              // Windows nicht verfügbar.
-              if (PlatformFeatures.taskImport)
-                _menuItem(context, 'import', Icons.move_to_inbox_outlined,
-                    l.importMenuAction),
-              // Desktop: Einkaufsliste drucken (System-Druckdialog).
-              if (PlatformFeatures.webAppTools)
-                _menuItem(context, 'print', Icons.print_rounded, l.printAction),
-            ],
-          ),
-        ],
-      ),
-      body: WithCookingModeFAB(
-        fullWidth: true,
-        bottomInset: GlassTabBar.heightOf(context) + 24,
-        child: SafeArea(
-          top: false,
-          child: listAsync.when(
-            loading: () => const ListSkeleton(
-                rows: 10, thumbSize: 24, thumbRadius: 999, spacing: 22),
-            error: (e, _) => ErrorRetryView(
-              error: e,
-              onRetry: () => ref.read(shoppingListProvider.notifier).refresh(),
-            ),
-            data: (allItems) {
-              final terms = _searchOpen
-                  ? searchTerms(_searchCtrl.text)
-                  : const <String>[];
-              final items = terms.isEmpty
-                  ? allItems
-                  : allItems.where((i) => _itemMatches(i, terms)).toList();
-              return Column(
-                children: [
-                  if (_searchOpen)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                      child: AppSearchField(
-                        controller: _searchCtrl,
-                        autofocus: true,
-                        hintText: l.shoppingSearchHint,
-                        onChanged: (_) => setState(() {}),
+        body: WithCookingModeFAB(
+          fullWidth: true,
+          bottomInset: tabBarH + 24,
+          child: SafeArea(
+            top: false,
+            child: listAsync.when(
+              loading: () => const ListSkeleton(
+                  rows: 10, thumbSize: 24, thumbRadius: 999, spacing: 22),
+              error: (e, _) => ErrorRetryView(
+                error: e,
+                onRetry: () =>
+                    ref.read(shoppingListProvider.notifier).refresh(),
+              ),
+              data: (allItems) {
+                final terms = _searchOpen
+                    ? searchTerms(_searchCtrl.text)
+                    : const <String>[];
+                final items = terms.isEmpty
+                    ? allItems
+                    : allItems.where((i) => _itemMatches(i, terms)).toList();
+                return Column(
+                  children: [
+                    if (_searchOpen)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                        child: AppSearchField(
+                          controller: _searchCtrl,
+                          autofocus: true,
+                          hintText: l.shoppingSearchHint,
+                          onChanged: (_) => setState(() {}),
+                        ),
                       ),
-                    ),
-                  // Hinweis aus den Mealie-extras der Liste (Issue #56).
-                  if (listNote != null) _ListNoteBanner(text: listNote),
-                  // Item list
-                  Expanded(
-                    child: items.isEmpty
-                        ? (terms.isNotEmpty
-                            ? Center(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(32),
-                                  child: Text(l.shoppingSearchNoMatches,
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          color: context.appFgSub,
-                                          fontSize: 15)),
-                                ),
-                              )
-                            // Offline ohne Cache: Liste unbekannt, nicht
-                            // erledigt (Issue #40).
-                            : (isOffline && cacheMissing
-                                ? _ShoppingOfflineEmptyState(l: l)
-                                : _ShoppingDoneEmptyState(l: l)))
-                        : RefreshIndicator(
-                            onRefresh: () async {
-                              ref.invalidate(foodsCatalogProvider);
-                              ref.invalidate(unitsCatalogProvider);
-                              await ref
-                                  .read(shoppingLabelsProvider.notifier)
-                                  .reload();
-                              await ref
-                                  .read(shoppingListProvider.notifier)
-                                  .refresh();
-                            },
-                            child: _ShoppingItemList(
-                              items: items,
-                              labels: labels,
-                              pendingAddIds: pendingAddIds,
-                              collapsed: collapsed,
-                              categoryOrder:
-                                  settings?.shoppingCategoryOrder ?? [],
-                              exactQuantities:
-                                  settings?.addExactQuantities ?? false,
-                              onToggle: (item) {
-                                ref
+                    // Hinweis aus den Mealie-extras der Liste (Issue #56).
+                    if (listNote != null) _ListNoteBanner(text: listNote),
+                    // Item list
+                    Expanded(
+                      child: items.isEmpty
+                          ? (terms.isNotEmpty
+                              ? Center(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(32),
+                                    child: Text(l.shoppingSearchNoMatches,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            color: context.appFgSub,
+                                            fontSize: 15)),
+                                  ),
+                                )
+                              // Offline ohne Cache: Liste unbekannt, nicht
+                              // erledigt (Issue #40).
+                              : (isOffline && cacheMissing
+                                  ? _ShoppingOfflineEmptyState(l: l)
+                                  : _ShoppingDoneEmptyState(l: l)))
+                          : RefreshIndicator(
+                              onRefresh: () async {
+                                ref.invalidate(foodsCatalogProvider);
+                                ref.invalidate(unitsCatalogProvider);
+                                await ref
+                                    .read(shoppingLabelsProvider.notifier)
+                                    .reload();
+                                await ref
                                     .read(shoppingListProvider.notifier)
-                                    .toggleChecked(item);
-                                if (!item.checked) _itemCheckedToast(item);
+                                    .refresh();
                               },
-                              onQuantityChange:
-                                  (item, qty, {bool clearUnit = false}) => ref
+                              child: _ShoppingDensity(
+                                // Vollbild: Zeilen richten sich nach der
+                                // gewählten Schriftgröße (Einstellungen).
+                                factor: fullscreen
+                                    ? (settings?.textScale ?? 1.0)
+                                    : null,
+                                child: _ShoppingItemList(
+                                  items: items,
+                                  labels: labels,
+                                  pendingAddIds: pendingAddIds,
+                                  collapsed: collapsed,
+                                  categoryOrder:
+                                      settings?.shoppingCategoryOrder ?? [],
+                                  exactQuantities:
+                                      settings?.addExactQuantities ?? false,
+                                  onToggle: (item) {
+                                    ref
+                                        .read(shoppingListProvider.notifier)
+                                        .toggleChecked(item);
+                                    if (!item.checked) _itemCheckedToast(item);
+                                  },
+                                  onQuantityChange: (item, qty,
+                                          {bool clearUnit = false}) =>
+                                      ref
+                                          .read(shoppingListProvider.notifier)
+                                          .updateQuantity(item, qty,
+                                              clearUnit: clearUnit),
+                                  onDelete: (id) => ref
                                       .read(shoppingListProvider.notifier)
-                                      .updateQuantity(item, qty,
-                                          clearUnit: clearUnit),
-                              onDelete: (id) => ref
-                                  .read(shoppingListProvider.notifier)
-                                  .deleteItem(id),
-                              onCategoryChange: (item, label) => ref
-                                  .read(shoppingListProvider.notifier)
-                                  .updateItemCategory(item, label),
-                              onEdit: (item, note, qty, label, clearLabel) =>
-                                  ref
+                                      .deleteItem(id),
+                                  onCategoryChange: (item, label) => ref
                                       .read(shoppingListProvider.notifier)
-                                      .editItem(item,
-                                          note: note,
-                                          quantity: qty,
-                                          label: label,
-                                          clearLabel: clearLabel),
-                              onToggleCollapse: (category) {
-                                final s = settings;
-                                if (s == null) return;
-                                final newCollapsed =
-                                    List<String>.from(collapsed);
-                                if (newCollapsed.contains(category)) {
-                                  newCollapsed.remove(category);
-                                } else {
-                                  newCollapsed.add(category);
-                                }
-                                ref.read(settingsProvider.notifier).save(
-                                    s.copyWith(
-                                        collapsedShoppingCategories:
-                                            newCollapsed));
-                              },
-                              onReorderCategories: (newOrder) {
-                                final s = settings;
-                                if (s == null) return;
-                                // Keep positions of categories not currently shown.
-                                final merged = <String>[
-                                  ...newOrder,
-                                  ...s.shoppingCategoryOrder
-                                      .where((c) => !newOrder.contains(c)),
-                                ];
-                                ref.read(settingsProvider.notifier).save(
-                                    s.copyWith(shoppingCategoryOrder: merged));
-                                // Mealie speichert die Reihenfolge pro Liste —
-                                // dort mitziehen (Webapp zeigt sie dann genauso).
-                                ref
-                                    .read(shoppingListsProvider.notifier)
-                                    .pushOrderByNames(s.shoppingListId, merged);
-                              },
-                              availableLabels: labels,
+                                      .updateItemCategory(item, label),
+                                  onEdit: (item, note, qty, label,
+                                          clearLabel) =>
+                                      ref
+                                          .read(shoppingListProvider.notifier)
+                                          .editItem(item,
+                                              note: note,
+                                              quantity: qty,
+                                              label: label,
+                                              clearLabel: clearLabel),
+                                  onToggleCollapse: (category) {
+                                    final s = settings;
+                                    if (s == null) return;
+                                    final newCollapsed =
+                                        List<String>.from(collapsed);
+                                    if (newCollapsed.contains(category)) {
+                                      newCollapsed.remove(category);
+                                    } else {
+                                      newCollapsed.add(category);
+                                    }
+                                    ref.read(settingsProvider.notifier).save(
+                                        s.copyWith(
+                                            collapsedShoppingCategories:
+                                                newCollapsed));
+                                  },
+                                  onReorderCategories: (newOrder) {
+                                    final s = settings;
+                                    if (s == null) return;
+                                    // Keep positions of categories not currently shown.
+                                    final merged = <String>[
+                                      ...newOrder,
+                                      ...s.shoppingCategoryOrder
+                                          .where((c) => !newOrder.contains(c)),
+                                    ];
+                                    ref.read(settingsProvider.notifier).save(
+                                        s.copyWith(
+                                            shoppingCategoryOrder: merged));
+                                    // Mealie speichert die Reihenfolge pro Liste —
+                                    // dort mitziehen (Webapp zeigt sie dann genauso).
+                                    ref
+                                        .read(shoppingListsProvider.notifier)
+                                        .pushOrderByNames(
+                                            s.shoppingListId, merged);
+                                  },
+                                  availableLabels: labels,
+                                ),
+                              ),
                             ),
-                          ),
-                  ),
+                    ),
 
-                  // Bottom input bar — mirrors iOS inputSection
-                  _InputBar(
-                    ctrl: _ctrl,
-                    focusNode: _focusNode,
-                    qtyCtrl: _qtyCtrl,
-                    unitCtrl: _unitCtrl,
-                    qtyFocus: _qtyFocus,
-                    unitFocus: _unitFocus,
-                    noteCtrl: _noteCtrl,
-                    noteFocus: _noteFocus,
-                    showDetails: _showDetails,
-                    onToggleDetails: () =>
-                        setState(() => _showDetails = !_showDetails),
-                    foodOptions: foodOptions,
-                    unitOptions: unitOptions,
-                    selectedLabel: _selectedLabel,
-                    labels: labels,
-                    inputFocused: _inputFocused,
-                    onAdd: _addItem,
-                    mainSlot: (text) =>
-                        _mainSlot(text, foodOptions, unitOptions),
-                    newFoodName: _newFoodCandidate(isOffline),
-                    creatingFood: _creatingFood,
-                    onAddAsNewFood: _addAsNewFood,
-                    onLabelSelected: (label) =>
-                        setState(() => _selectedLabel = label),
-                    onCreateLabel: () async {
-                      final label =
-                          await showCreateShoppingLabelDialog(context, ref);
-                      if (label != null && context.mounted) {
-                        setState(() => _selectedLabel = label);
-                      }
-                    },
-                    onDeleteLabel: (label) async {
-                      await deleteShoppingLabelWithConfirm(context, ref, label);
-                      if (context.mounted && _selectedLabel?.id == label.id) {
-                        setState(() => _selectedLabel = null);
-                      }
-                    },
-                    onArchive: () => _showArchiveConfirm(context, l),
-                    l: l,
-                  ),
+                    // Bottom input bar — mirrors iOS inputSection
+                    // (im Vollbild ausgeblendet).
+                    if (!fullscreen)
+                      _InputBar(
+                        ctrl: _ctrl,
+                        focusNode: _focusNode,
+                        qtyCtrl: _qtyCtrl,
+                        unitCtrl: _unitCtrl,
+                        qtyFocus: _qtyFocus,
+                        unitFocus: _unitFocus,
+                        noteCtrl: _noteCtrl,
+                        noteFocus: _noteFocus,
+                        showDetails: _showDetails,
+                        onToggleDetails: () =>
+                            setState(() => _showDetails = !_showDetails),
+                        foodOptions: foodOptions,
+                        unitOptions: unitOptions,
+                        selectedLabel: _selectedLabel,
+                        labels: labels,
+                        inputFocused: _inputFocused,
+                        onAdd: _addItem,
+                        mainSlot: (text) =>
+                            _mainSlot(text, foodOptions, unitOptions),
+                        newFoodName: _newFoodCandidate(isOffline),
+                        creatingFood: _creatingFood,
+                        onAddAsNewFood: _addAsNewFood,
+                        onLabelSelected: (label) =>
+                            setState(() => _selectedLabel = label),
+                        onCreateLabel: () async {
+                          final label =
+                              await showCreateShoppingLabelDialog(context, ref);
+                          if (label != null && context.mounted) {
+                            setState(() => _selectedLabel = label);
+                          }
+                        },
+                        onDeleteLabel: (label) async {
+                          await deleteShoppingLabelWithConfirm(
+                              context, ref, label);
+                          if (context.mounted &&
+                              _selectedLabel?.id == label.id) {
+                            setState(() => _selectedLabel = null);
+                          }
+                        },
+                        onArchive: () => _showArchiveConfirm(context, l),
+                        l: l,
+                      ),
 
-                  // Die GlassTabBar schwebt jetzt als Shell-Overlay (app.dart) —
-                  // die Eingabezeile braucht deren Höhe als Abstand, sonst läge sie
-                  // hinter dem Glas. Bei offener Tastatur entfällt der Abstand
-                  // (die Leiste liegt dann eh hinter der Tastatur), damit die
-                  // Eingabezeile direkt über der Tastatur sitzt wie zuvor.
-                  SizedBox(
-                      height: MediaQuery.viewInsetsOf(context).bottom > 0
-                          ? 0
-                          : GlassTabBar.heightOf(context)),
-                ],
-              );
-            },
+                    // Die GlassTabBar schwebt jetzt als Shell-Overlay (app.dart) —
+                    // die Eingabezeile braucht deren Höhe als Abstand, sonst läge sie
+                    // hinter dem Glas. Bei offener Tastatur entfällt der Abstand
+                    // (die Leiste liegt dann eh hinter der Tastatur), damit die
+                    // Eingabezeile direkt über der Tastatur sitzt wie zuvor.
+                    SizedBox(
+                        height: MediaQuery.viewInsetsOf(context).bottom > 0
+                            ? 0
+                            : tabBarH),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -1003,7 +1052,10 @@ class _ShoppingItemList extends StatelessWidget {
       padding: EdgeInsets.only(
         left: LargeScreen.inset(context),
         right: LargeScreen.inset(context),
-        bottom: GlassTabBar.heightOf(context) + 24,
+        bottom: (_ShoppingDensity.of(context) != null
+                ? 0.0
+                : GlassTabBar.heightOf(context)) +
+            24,
       ),
       // Erledigt-Bereich + „verknüpfte Rezepte" (wie die Webapp unten).
       footer: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -1138,6 +1190,7 @@ class _CategorySection extends StatelessWidget {
   Widget build(BuildContext context) {
     final textColor =
         _brightness(labelColor) < 0.5 ? Colors.white : Colors.black87;
+    final d = _ShoppingDensity.of(context);
 
     return Column(
       children: [
@@ -1155,9 +1208,11 @@ class _CategorySection extends StatelessWidget {
                   blurRadius: 10,
                   offset: const Offset(0, 4)),
             ],
-            margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            height: 50,
+            margin: EdgeInsets.symmetric(
+                horizontal: 14, vertical: d == null ? 6 : 3),
+            padding: EdgeInsets.symmetric(
+                horizontal: 12, vertical: d == null ? 8 : 4),
+            height: d == null ? 50 : 38 * d,
             child: Row(
               children: [
                 Icon(Icons.drag_indicator,
@@ -1636,6 +1691,8 @@ class _ItemRowState extends ConsumerState<_ItemRow> {
         : stepQuantity(shownQty, direction, (!exact && hasUnit) ? 1 : _stepDen);
 
     final l = AppLocalizations.of(context)!;
+    final d = _ShoppingDensity.of(context);
+    final checkSize = d == null ? 24.0 : (22 * d).clamp(18.0, 24.0);
     final canMove =
         (ref.watch(shoppingListsProvider).valueOrNull?.length ?? 0) > 1;
     return SwipeContextMenu(
@@ -1676,7 +1733,8 @@ class _ItemRowState extends ConsumerState<_ItemRow> {
       child: TapArea(
         onLongPress: _showCategoryPicker,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: EdgeInsets.symmetric(
+              horizontal: 16, vertical: d == null ? 10 : 6 * d),
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(color: context.appSeparator, width: 0.5),
@@ -1780,8 +1838,8 @@ class _ItemRowState extends ConsumerState<_ItemRow> {
                   child: item.checked
                       ? Container(
                           key: const ValueKey(true),
-                          width: 24,
-                          height: 24,
+                          width: checkSize,
+                          height: checkSize,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: AppTokens.accentGradient,
@@ -1791,8 +1849,8 @@ class _ItemRowState extends ConsumerState<_ItemRow> {
                         )
                       : Container(
                           key: const ValueKey(false),
-                          width: 24,
-                          height: 24,
+                          width: checkSize,
+                          height: checkSize,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
@@ -1847,19 +1905,35 @@ class _CircleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final d = _ShoppingDensity.of(context);
+    final size = d == null ? 28.0 : (24 * d).clamp(20.0, 28.0);
     return TapArea(
       onTap: onTap,
       child: Container(
-        width: 28,
-        height: 28,
+        width: size,
+        height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: Theme.of(context).colorScheme.primary,
         ),
-        child: Icon(icon, color: Colors.white, size: 14),
+        child: Icon(icon, color: Colors.white, size: size / 2),
       ),
     );
   }
+}
+
+/// Kompakte Darstellung im Vollbild: [factor] = gewählte Schriftgröße
+/// (0.8–1.2) skaliert Zeilenabstände, ±-Kreise, Haken und Kategorie-Köpfe
+/// mit. `null` (normale Ansicht) = bisherige feste Maße.
+class _ShoppingDensity extends InheritedWidget {
+  const _ShoppingDensity({required this.factor, required super.child});
+  final double? factor;
+
+  static double? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ShoppingDensity>()?.factor;
+
+  @override
+  bool updateShouldNotify(_ShoppingDensity old) => old.factor != factor;
 }
 
 // ---------------------------------------------------------------------------
@@ -1972,7 +2046,8 @@ class _EditItemSheetState extends ConsumerState<_EditItemSheet> {
 
     return Padding(
       padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
+        bottom: MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom,
         left: 16,
         right: 16,
         top: 16,

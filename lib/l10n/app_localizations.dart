@@ -273,6 +273,18 @@ abstract class AppLocalizations {
   /// **'Accent color'**
   String get accentColor;
 
+  /// Settings → Personalization: app-wide text size (factor on system text size)
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSize;
+
+  /// No description provided for @textSizeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get textSizeDefault;
+
   /// No description provided for @accentColorName.
   ///
   /// In en, this message translates to:
@@ -9194,6 +9206,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check All Items'**
   String get shoppingCheckAll;
+
+  /// No description provided for @shoppingFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get shoppingFullscreen;
+
+  /// No description provided for @shoppingFullscreenExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit full screen'**
+  String get shoppingFullscreenExit;
 
   /// No description provided for @shoppingUncheckAll.
   ///

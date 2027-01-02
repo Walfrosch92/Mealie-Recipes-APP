@@ -86,6 +86,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get accentColor => 'Cor de destaque';
 
   @override
+  String get textSize => 'Tamanho do texto';
+
+  @override
+  String get textSizeDefault => 'Padrão';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5265,6 +5271,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => 'Marcar Todos os Itens';
+
+  @override
+  String get shoppingFullscreen => 'Tela cheia';
+
+  @override
+  String get shoppingFullscreenExit => 'Sair da tela cheia';
 
   @override
   String get shoppingUncheckAll => 'Desmarcar Todos os Itens';

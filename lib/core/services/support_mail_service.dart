@@ -1,9 +1,10 @@
 import 'dart:io';
-import 'dart:ui' show Rect;
+import 'dart:ui' show PlatformDispatcher, Rect;
 
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'log_manager.dart';
@@ -35,7 +36,27 @@ class SupportMailService {
       'App: ${info.appName} ${info.version} (${info.buildNumber})',
       'System: $os $osVersion',
       'Sprache: $languageCode',
+      await _display(),
     ].join('\n');
+  }
+
+  /// Darstellung für Layout-Meldungen: App-Schriftgröße, Systemschrift
+  /// (wirksam max. 135 %), Erscheinungsbild und Akzentfarbe. Gleiche Keys
+  /// wie settings_provider (_kTextScale, _kThemeMode, _kAccentColor).
+  static Future<String> _display() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final app = prefs.getDouble('textScale') ?? 1.0;
+      final sys = PlatformDispatcher.instance.textScaleFactor;
+      String pct(double v) => '${(v * 100).round()} %';
+      final eff = (app * sys).clamp(0.0, 1.35);
+      return 'Darstellung: Schrift App ${pct(app)} × System ${pct(sys)} '
+          '= ${pct(eff)}, '
+          'Design ${prefs.getString('themeMode') ?? 'system'}, '
+          'Akzent ${prefs.getString('accentColor') ?? 'orange'}';
+    } catch (_) {
+      return 'Darstellung: ?';
+    }
   }
 
   /// Mailtext mit Diagnose-Kopf und Platz für die Beschreibung des Problems.

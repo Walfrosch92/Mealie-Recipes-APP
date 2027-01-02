@@ -574,17 +574,22 @@ class _TabShell extends ConsumerWidget {
                       child: shell,
                     ),
                     // Desktop mit Seitenleiste: keine Tab-Leiste unten.
-                    bottomNavigationBar: DesktopSidebarScope.isActive(context)
-                        ? null
-                        : GlassTabBar(
-                            current: GlassTab.values[shell.currentIndex],
-                            // Start-Tab = Profilbild; nochmal tippen →
-                            // Konto-Menü.
-                            homeIcon: (active) =>
-                                AccountTabIcon(active: active),
-                            onHomeReselect: (tabCtx) =>
-                                showAccountMenu(tabCtx, ref),
-                          ),
+                    // Einkaufsliste im Vollbild: keine Tab-Leiste.
+                    bottomNavigationBar:
+                        DesktopSidebarScope.isActive(context) ||
+                                (shell.currentIndex ==
+                                        GlassTab.shopping.index &&
+                                    ref.watch(shoppingFullscreenProvider))
+                            ? null
+                            : GlassTabBar(
+                                current: GlassTab.values[shell.currentIndex],
+                                // Start-Tab = Profilbild; nochmal tippen →
+                                // Konto-Menü.
+                                homeIcon: (active) =>
+                                    AccountTabIcon(active: active),
+                                onHomeReselect: (tabCtx) =>
+                                    showAccountMenu(tabCtx, ref),
+                              ),
                   ),
                 ),
               ),
@@ -895,6 +900,9 @@ class _MealieAppState extends ConsumerState<MealieApp>
     final themeModeName = settingsAsync.valueOrNull?.themeMode ??
         ref.watch(initialThemeModeProvider);
     NativeAppearance.apply(themeModeName);
+    final double textScale =
+        ref.watch(settingsProvider.select((s) => s.valueOrNull?.textScale)) ??
+            ref.watch(initialTextScaleProvider);
 
     // Akzentfarbe geändert → alles neu bauen (Standard/Start: app_root).
     ref.listen(settingsProvider.select((s) => s.valueOrNull?.accentColor),
@@ -958,31 +966,38 @@ class _MealieAppState extends ConsumerState<MealieApp>
           // liefen bei den großen Bedienungshilfen-Größen (iOS bis ~310 %)
           // Tab-Leiste, Kacheln, Chips und Timer-Chips über bzw. wurden
           // abgeschnitten. Wer kleinere Größen nutzt, merkt nichts.
-          child: MediaQuery.withClampedTextScaling(
-            maxScaleFactor: 1.35,
-            child: _LargeScreenFrame(
-              // Querformat auf Geräten mit Notch/Kamera-Ausschnitt: seitlich
-              // den sicheren Bereich einhalten — sonst lagen Knöpfe am Rand
-              // (Zurück, ⋮, Schließen, Listen-Aktionen) halb unter der Notch.
-              // Oben/unten regeln die Screens selbst (Tab-Leiste, Edge-to-Edge).
-              child: ColoredBox(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                child: SafeArea(
-                  top: false,
-                  bottom: false,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      // Desktop: Tastenkürzel (Strg/⌘ + K, N, 1–5, …).
-                      if (child != null)
-                        Positioned.fill(
-                            child: DesktopShortcuts(
-                                router: router,
-                                // Breite Fenster: Seitenleiste links.
-                                child: DesktopShell(
-                                    router: router, child: child))),
-                      const _BiometricLockOverlay(),
-                    ],
+          //
+          // Eigene Schriftgröße (Einstellungen → Personalisierung) wirkt als
+          // Faktor auf die Systemschrift — VOR der Deckelung, damit auch
+          // „groß“ + große Systemschrift nie über 135 % hinausgeht.
+          child: _AppTextScale(
+            factor: textScale,
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.35,
+              child: _LargeScreenFrame(
+                // Querformat auf Geräten mit Notch/Kamera-Ausschnitt: seitlich
+                // den sicheren Bereich einhalten — sonst lagen Knöpfe am Rand
+                // (Zurück, ⋮, Schließen, Listen-Aktionen) halb unter der Notch.
+                // Oben/unten regeln die Screens selbst (Tab-Leiste, Edge-to-Edge).
+                child: ColoredBox(
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  child: SafeArea(
+                    top: false,
+                    bottom: false,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // Desktop: Tastenkürzel (Strg/⌘ + K, N, 1–5, …).
+                        if (child != null)
+                          Positioned.fill(
+                              child: DesktopShortcuts(
+                                  router: router,
+                                  // Breite Fenster: Seitenleiste links.
+                                  child: DesktopShell(
+                                      router: router, child: child))),
+                        const _BiometricLockOverlay(),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -1172,4 +1187,45 @@ class _BiometricLockOverlay extends ConsumerWidget {
     if (!isLocked) return const SizedBox.shrink();
     return const Positioned.fill(child: BiometricLockScreen());
   }
+}
+
+/// Schriftgröße der App: multipliziert die (System-)Schriftgröße mit
+/// [factor]. Die Systemkurve (Android 14 skaliert nicht-linear) bleibt
+/// erhalten, weil der Faktor vor dem System-Scaler angewendet wird.
+class _AppTextScale extends StatelessWidget {
+  const _AppTextScale({required this.factor, required this.child});
+  final double factor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (factor == 1.0) return child;
+    final mq = MediaQuery.of(context);
+    return MediaQuery(
+      data: mq.copyWith(textScaler: _FactorTextScaler(mq.textScaler, factor)),
+      child: child,
+    );
+  }
+}
+
+class _FactorTextScaler extends TextScaler {
+  const _FactorTextScaler(this.base, this.factor);
+  final TextScaler base;
+  final double factor;
+
+  @override
+  double scale(double fontSize) => base.scale(fontSize * factor);
+
+  @override
+  // ignore: deprecated_member_use
+  double get textScaleFactor => base.textScaleFactor * factor;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _FactorTextScaler &&
+      other.base == base &&
+      other.factor == factor;
+
+  @override
+  int get hashCode => Object.hash(base, factor);
 }

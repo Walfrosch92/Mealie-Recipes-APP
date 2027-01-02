@@ -52,6 +52,7 @@ const _kHomeTiles = 'homeTiles';
 const _kMoreTilesOrder = 'moreTilesOrder';
 const _kThemeMode = 'themeMode';
 const _kAccentColor = 'accentColor';
+const _kTextScale = 'textScale';
 const _kAddExactQuantities = 'addExactQuantities';
 const _kGuestMode = 'isGuestMode';
 const _kGeneratedApiTokenId = 'generatedApiTokenId';
@@ -77,6 +78,18 @@ const _kApiToken = 'apiToken';
 /// das System-Schema — Sheets, die in diesen ersten Frames aufgehen
 /// („Was ist neu“), bekamen dann z. B. hellen Hintergrund bei dunkler App.
 final initialThemeModeProvider = Provider<String>((ref) => 'system');
+
+/// Wählbare Schriftgrößen (Faktor auf die Systemschrift), 1.0 = Standard.
+const kTextScaleOptions = <double>[0.8, 0.9, 1.0, 1.1, 1.2];
+
+/// Gespeicherten Wert auf eine der [kTextScaleOptions] abbilden
+/// (fehlend/unbekannt → 1.0).
+double normalizeTextScale(double? v) =>
+    v != null && kTextScaleOptions.contains(v) ? v : 1.0;
+
+/// Schriftgröße schon vor dem ersten Frame (sonst springt die Schrift
+/// nach dem Laden der Einstellungen). Gleicher Key wie _kTextScale.
+final initialTextScaleProvider = Provider<double>((ref) => 1.0);
 
 final settingsProvider =
     AsyncNotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
@@ -233,6 +246,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       moreTilesOrder: _prefs.getStringList(_kMoreTilesOrder) ?? [],
       themeMode: _prefs.getString(_kThemeMode) ?? 'system',
       accentColor: _prefs.getString(_kAccentColor) ?? 'orange',
+      textScale: normalizeTextScale(_prefs.getDouble(_kTextScale)),
       addExactQuantities: _prefs.getBool(_kAddExactQuantities) ?? false,
       generatedApiTokenId: _prefs.getString(_kGeneratedApiTokenId) ?? '',
       // Gastmodus ist BEWUSST flüchtig — er übersteht keinen App-Neustart.
@@ -350,6 +364,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       _prefs.setStringList(_kMoreTilesOrder, next.moreTilesOrder),
       _prefs.setString(_kThemeMode, next.themeMode),
       _prefs.setString(_kAccentColor, next.accentColor),
+      _prefs.setDouble(_kTextScale, next.textScale),
       _prefs.setBool(_kAddExactQuantities, next.addExactQuantities),
       _prefs.setString(_kGeneratedApiTokenId, next.generatedApiTokenId),
       // Gastmodus NICHT als true persistieren — er ist flüchtig (siehe

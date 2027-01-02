@@ -9,7 +9,8 @@
         "A short note stored in the list's Mealie extras under the key \"note\" is now shown above the items, e.g. a line written by your own automation. It is read-only, wraps instead of being cut off and stays visible offline.",
         "If your household has more than one shopping list, you can now choose the target list when adding a recipe – for all ingredients at once at the top, or per ingredient with the small list icon next to it. \"Add selected ingredients\" in a recipe now opens the same screen with your ticked ingredients already selected.",
         "Items can be moved to another shopping list: swipe an item to the left and tap \"Move\", or open its edit sheet and tap \"Move to another list\" (only shown when you have more than one list).",
-        "Adding a recipe to a list other than the one currently open no longer skips ingredients just because they are already on the open list."
+        "Adding a recipe to a list other than the one currently open no longer skips ingredients just because they are already on the open list.",
+        "New full screen mode for shopping: open ⋮ → \"Full screen\" to hide the input field, categories, \"Complete shopping\" and the tab bar, leaving just the list to check off. Rows are more compact and follow your text size setting, so much more fits on screen. Leave it with the button at the top, the menu or Back."
       ]
     },
     {
@@ -34,7 +35,8 @@
       "icon": "personalization",
       "title": "Personalization",
       "items": [
-        "You can now choose the app's accent color under Settings → Personalization: orange (default), red, pink, purple, blue, teal, green, graphite, or your own color with hue and saturation sliders – brightness is adjusted automatically so text stays readable. The change applies right away. Warning, delete and success colors, shopping categories, widgets, the watch app and PDFs keep their colors. Thanks to Tom Parkinson for the contribution!"
+        "You can now choose the app's accent color under Settings → Personalization: orange (default), red, pink, purple, blue, teal, green, graphite, or your own color with hue and saturation sliders – brightness is adjusted automatically so text stays readable. The change applies right away. Warning, delete and success colors, shopping categories, widgets, the watch app and PDFs keep their colors. Thanks to Tom Parkinson for the contribution!",
+        "New text size setting under Settings → Personalization: 80 %, 90 %, 100 % (default, the current size), 110 % or 120 %. It applies to the whole app right away and works on top of your system text size – smaller text fits more items on screen, for example in the shopping list."
       ]
     },
     {
@@ -46,7 +48,8 @@
         "With a separate home Wi-Fi address set up, recipe share links, QR codes, invite and password reset links and the meal plan calendar feed now always use your regular server address instead of the local one, so they also work outside your home network.",
         "Android: home screen widgets no longer stay stuck on the white \"Mealie\" placeholder and show their content again.",
         "The AI ingredient parser is offered again on Mealie 3.19 or newer when your group has an AI provider set up – also for regular members. If it is available, it is now preselected, so ingredients parsed right after an AI import go to the AI instead of the Brute parser.",
-        "AI import: turning off translation (and the other import options in the gear menu) now takes effect immediately. Before, photo and link imports kept translating into the app language until the app was restarted."
+        "AI import: turning off translation (and the other import options in the gear menu) now takes effect immediately. Before, photo and link imports kept translating into the app language until the app was restarted.",
+        "Android with three-button navigation: the Save button in \"Plan meal\" and the bottom of several other sheets (edit shopping item, renew token, add reminder location, import language, cook-with-friends recipe picker) are no longer hidden behind the navigation buttons."
       ]
     }
   ]

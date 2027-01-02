@@ -84,6 +84,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accentColor => '强调色';
 
   @override
+  String get textSize => '文字大小';
+
+  @override
+  String get textSizeDefault => '默认';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5021,6 +5027,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shoppingCheckAll => '勾选所有项目';
 
   @override
+  String get shoppingFullscreen => '全屏';
+
+  @override
+  String get shoppingFullscreenExit => '退出全屏';
+
+  @override
   String get shoppingUncheckAll => '取消勾选所有项目';
 
   @override
@@ -5194,6 +5206,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accentColor => '強調色';
+
+  @override
+  String get textSize => '文字大小';
+
+  @override
+  String get textSizeDefault => '預設';
 
   @override
   String accentColorName(String color) {
@@ -10135,6 +10153,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get shoppingCheckAll => '勾選所有項目';
+
+  @override
+  String get shoppingFullscreen => '全螢幕';
+
+  @override
+  String get shoppingFullscreenExit => '結束全螢幕';
 
   @override
   String get shoppingUncheckAll => '取消勾選所有項目';

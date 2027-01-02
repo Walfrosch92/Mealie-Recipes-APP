@@ -1235,6 +1235,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       },
                     ),
                     const SizedBox(height: 16),
+                    // Schriftgröße der ganzen App (wirkt sofort)
+                    _TextScaleRow(
+                      current: ref.watch(settingsProvider
+                              .select((s) => s.valueOrNull?.textScale)) ??
+                          1.0,
+                      onSelect: (v) {
+                        HapticFeedback.selectionClick();
+                        final cur = ref.read(settingsProvider).valueOrNull ??
+                            const AppSettings();
+                        ref
+                            .read(settingsProvider.notifier)
+                            .save(cur.copyWith(textScale: v));
+                      },
+                    ),
+                    const SizedBox(height: 16),
                     // Akzentfarbe (wirkt sofort)
                     _AccentRow(
                       current: ref.watch(settingsProvider
@@ -2222,7 +2237,8 @@ class _AddReminderLocationSheetState extends State<_AddReminderLocationSheet> {
     final l = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
+        bottom: MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom,
         left: 16,
         right: 16,
         top: 16,
@@ -2691,6 +2707,86 @@ class _ThemeModeRow extends StatelessWidget {
                           ),
                         ),
                       ],
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Schriftgröße: fünf Stufen (80–120 %), das „A“ wächst mit. Die Vorschau
+/// selbst skaliert nicht mit, damit die Zeile beim Umschalten nicht springt.
+class _TextScaleRow extends StatelessWidget {
+  final double current;
+  final ValueChanged<double> onSelect;
+  const _TextScaleRow({required this.current, required this.onSelect});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final pct = '${(current * 100).round()} %';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.format_size_rounded,
+                size: 18, color: context.appFgSub),
+            const SizedBox(width: 8),
+            Expanded(
+                child: Text(l.textSize,
+                    style: TextStyle(
+                        color: context.appFg,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis)),
+            Text(current == 1.0 ? '${l.textSizeDefault} ($pct)' : pct,
+                style: TextStyle(color: context.appFgSub, fontSize: 13)),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Container(
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            color: context.appSurface2,
+            borderRadius: BorderRadius.circular(AppTokens.rSm),
+          ),
+          child: Row(
+            children: kTextScaleOptions.map((v) {
+              final active = current == v;
+              return Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: active,
+                  label: '${l.textSize} ${(v * 100).round()} %',
+                  child: TapArea(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: active ? null : () => onSelect(v),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: active ? context.appCard : Colors.transparent,
+                        borderRadius: BorderRadius.circular(AppTokens.rXs),
+                        boxShadow: active ? context.appShadowSm : null,
+                      ),
+                      child: Text('A',
+                          textScaler: TextScaler.noScaling,
+                          style: TextStyle(
+                            fontSize: 17 * v,
+                            color: active
+                                ? AppTokens.accentDeep
+                                : context.appFgSub,
+                            fontWeight:
+                                active ? FontWeight.w700 : FontWeight.w500,
+                          )),
                     ),
                   ),
                 ),

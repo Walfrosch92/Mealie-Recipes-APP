@@ -84,6 +84,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get accentColor => 'Kiemelőszín';
 
   @override
+  String get textSize => 'Betűméret';
+
+  @override
+  String get textSizeDefault => 'Alapértelmezett';
+
+  @override
   String accentColorName(String color) {
     String _temp0 = intl.Intl.selectLogic(
       color,
@@ -5250,6 +5256,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get shoppingCheckAll => 'Minden tétel kijelölése';
+
+  @override
+  String get shoppingFullscreen => 'Teljes képernyő';
+
+  @override
+  String get shoppingFullscreenExit => 'Kilépés a teljes képernyőből';
 
   @override
   String get shoppingUncheckAll => 'Kijelölés megszüntetése';
